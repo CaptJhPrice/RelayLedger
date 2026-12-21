@@ -25,3 +25,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - Local profiles demo and migration bootstrapped with marked DBs and five separate restricted service logins each. Demo head 0002_identity; migration profile dedicated to rollback checks. Bootstrap and role credentials under ignored local storage.
 
 - Confirmed owner-approved named GitHub repository PRIVATE. origin main matched local commit 24005b2 after first push. No workflows or deployment configured.
+
+- Demo/test migration 0005_receiver, receiver role and independent receipt/booking schemas. Existing signing material copied into distinct ignored ingest and delivery stores; prior ignored signing file preserved for recovery.

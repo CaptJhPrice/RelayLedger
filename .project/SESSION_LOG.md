@@ -175,3 +175,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-03-03: VERIFIED. HTTP contract test real PostgreSQL and managed producer CLI succeeded, 202 then 200 duplicate then 200 status. Current regression 33 passed. Demo/test schema 0004, seed tenants present.
 - Previous HEAD: 929d340. Branch: main.
 - Next: RL-04-01. Implement isolated receiver signing and independent receipt schema.
+
+## P04-001 • 2026-12-21T15:01:37+00:00
+
+- RL-04-01: IN_PROGRESS. Phase 3 verified and pushed. Building isolated booking receiver and scoped credential schema.
+- Previous HEAD: c3c6c09. Branch: main.
+- Next: RL-04-01. Implement receiver auth, separate process, receipt/business keys and permission checks.
+
+## P04-002 • 2026-12-21T15:04:58+00:00
+
+- RL-04-01: VERIFIED. Receiver auth/health 2 passed, sender contract regression passed; separate managed receiver process verified and stopped. Demo/test schema 0005_receiver.
+- Previous HEAD: c3c6c09. Branch: main.
+- Next: RL-04-02. Implement atomic receipt, reservation, and response with duplicate/conflict race verification.

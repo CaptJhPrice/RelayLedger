@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P03-006 • 2026-12-21T15:01:31+00:00. Task transitions below.
+Checkpoint P04-002 • 2026-12-21T15:04:58+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -136,11 +136,11 @@ Checkpoint P03-006 • 2026-12-21T15:01:31+00:00. Task transitions below.
 
 - Dependencies — RL-03-03
 - Acceptance — Other tenant keys denied and sender credentials cannot read sink DB
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/receiver/ migrations/sink/ tests/receiver/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement separate sink process, mapped signing key and receipt constraints. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:04:58+00:00. Receiver auth/health 2 passed, sender contract regression passed; separate managed receiver process verified and stopped. Demo/test schema 0005_receiver.
+- Remaining — None.
 
 ## RL-04-02 • Store deterministic response and booking atomically
 

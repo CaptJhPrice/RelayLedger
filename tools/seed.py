@@ -14,8 +14,10 @@ from relayledger.profiles import Profile
 def seed(profile: Profile) -> None:
     if profile.name == "migration":
         raise ValueError("Migration profile is reserved for schema checks")
-    path = profile.credential_path.with_suffix(".signing.json")
-    material: dict[str, str] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    legacy_path = profile.credential_path.with_suffix(".signing.json")
+    legacy: dict[str, str] = (
+        json.loads(legacy_path.read_text(encoding="utf-8")) if legacy_path.exists() else {}
+    )
     with profile.connect("migrator") as db:
         existing_refs = {
             row[0]
@@ -23,18 +25,24 @@ def seed(profile: Profile) -> None:
                 "SELECT secret_ref FROM sender.credentials UNION SELECT secret_ref FROM sink.credentials"
             ).fetchall()
         }
-    for tenant_label in ("a", "b"):
-        for purpose in ("ingest", "deliver"):
-            key = f"{profile.name}-{tenant_label}-{purpose}"
+    for direction in ("ingest", "deliver"):
+        path = profile.credential_path.with_suffix(f".{direction}.json")
+        material: dict[str, str] = (
+            json.loads(path.read_text(encoding="utf-8"))
+            if path.exists()
+            else {name: secret for name, secret in legacy.items() if name.endswith(f"-{direction}")}
+        )
+        for tenant_label in ("a", "b"):
+            key = f"{profile.name}-{tenant_label}-{direction}"
             if key not in material:
                 if key in existing_refs:
                     raise ValueError(
-                        "Existing signing credential material is absent; recover the private store"
+                        "Existing signing credential material is absent; recover private store"
                     )
                 material[key] = secrets.token_hex(32)
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(material), encoding="utf-8")
-    os.replace(temp, path)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(material), encoding="utf-8")
+        os.replace(temp, path)
     with profile.connect("migrator") as db:
         for label in ("a", "b"):
             tenant = uuid5(NAMESPACE_URL, f"relayledger/{profile.name}/{label}")

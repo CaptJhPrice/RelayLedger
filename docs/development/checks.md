@@ -34,3 +34,5 @@ RL-03-01: test profile migrated, tools/rl.py check RL-03-01 exercises signing, s
 RL-03-02: tools/rl.py check RL-03-02 runs real five-case transaction suite. Test and demo profiles use 0004_delivery_queue.
 
 RL-03-03: bootstrap/migrate/seed test then check RL-03-03 exercises signed HTTP ingestion and status with real PostgreSQL. Actual loopback CLI smoke additionally recorded.
+
+RL-04-01: migrate/seed test profile, then check RL-04-01 verifies separate credential mapping, wrong-key refusal, role isolation and receiver health; separate process launch observed.

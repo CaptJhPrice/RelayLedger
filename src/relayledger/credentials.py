@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import Literal
 from uuid import UUID
 
 from sqlalchemy import text
@@ -36,10 +37,12 @@ async def load_credential(connection: AsyncConnection, key_id: str) -> Credentia
     )
 
 
-def resolve_secret(profile: Profile, reference: str) -> bytes:
+def resolve_secret(
+    profile: Profile, reference: str, *, direction: Literal["ingest", "deliver"] = "ingest"
+) -> bytes:
     if re.fullmatch(r"[A-Za-z0-9_-]{1,100}", reference) is None:
         raise invalid_signature()
-    path = profile.credential_path.with_suffix(".signing.json")
+    path = profile.credential_path.with_suffix(f".{direction}.json")
     try:
         secrets = json.loads(path.read_text(encoding="utf-8"))
         value = bytes.fromhex(secrets[reference])
