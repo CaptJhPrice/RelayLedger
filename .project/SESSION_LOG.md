@@ -423,3 +423,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-09-03: VERIFIED. 7 monitor/health/outage tests passed, actual stale after 13.11s with DB ready. Two owned lab teardown regressions passed; Windows launcher identity fix. No managed children remain.
 - Previous HEAD: 8d6195b. Branch: main.
 - Next: RL-10-01. Build original frontend design tokens, navigation, auth shell and typed OpenAPI client.
+
+## P10-001 • 2026-12-21T18:46:53+00:00
+
+- RL-10-01: IN_PROGRESS. Phase 9 verified and pushed. Building original responsive console shell, real session integration and typed OpenAPI client.
+- Previous HEAD: 341cd5f. Branch: main.
+- Next: RL-10-01. Install pinned frontend router/icons/type generator, create shell and theme, then browser test.
+
+## P10-002 • 2026-12-21T19:00:12+00:00
+
+- RL-10-01: VERIFIED. Actual responsive original shell and typed client built; fresh npm ci, build and Chromium 2 tests passed. Landing screenshot visually reviewed. TypeScript 5.9 pin resolved generator peer.
+- Previous HEAD: 341cd5f. Branch: main.
+- Next: RL-10-02. Build real overview dashboard, event search/details/attempts and live polling.

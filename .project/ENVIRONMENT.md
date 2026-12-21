@@ -33,3 +33,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - Dedicated lab profile with separate lab-only runtime role, independently marked database, synthetic accounts/keys, routes select fixed fault_proxy alias. Ordinary profiles disabled by default. Lab schema 0015.
 
 - Ignored runs/ ACL now restricted to local owner and SYSTEM; project-local only. Demo/test/queue/lab head 0016_worker_health. Pinned psutil type stubs for strict mypy.
+
+- Playwright Chromium 161.0.8219.4 installed locally; frontend typed OpenAPI generator and router/icon packages pinned. Fresh npm ci and production build verified.

@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P09-006 • 2026-12-21T18:46:46+00:00. Task transitions below.
+Checkpoint P10-002 • 2026-12-21T19:00:12+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -326,11 +326,11 @@ Checkpoint P09-006 • 2026-12-21T18:46:46+00:00. Task transitions below.
 
 - Dependencies — RL-09-03
 - Acceptance — Keyboard theme switch, login expiry, landing and safe docs navigation tested
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/design/ web/src/api/ web/src/routes/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build original logo, tokens, navigation, auth shell and typed client. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T19:00:12+00:00. Actual responsive original shell and typed client built; fresh npm ci, build and Chromium 2 tests passed. Landing screenshot visually reviewed. TypeScript 5.9 pin resolved generator peer.
+- Remaining — None.
 
 ## RL-10-02 • Implement overview, explorer, details and attempts
 

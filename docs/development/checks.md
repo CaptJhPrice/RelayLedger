@@ -71,3 +71,5 @@ RL-09-01: check RL-09-01 verifies structured logs, actual heartbeat and role acc
 RL-09-02: check RL-09-02 verifies independent totals and sample/history, search/facet/date range, keyset cursor under active insert, actual receipt trace, tenant worker scope and platform resource detail.
 
 RL-09-03: check RL-09-03 measures actual stopped worker becoming stale, real DB health/marker and controlled unavailable-connection recovery, using local read-only monitor.
+
+RL-10-01: check RL-10-01 builds the frontend and runs ESLint, Prettier and actual Chromium shell tests against the test API. Regenerate types from actual OpenAPI after server contract edits.
