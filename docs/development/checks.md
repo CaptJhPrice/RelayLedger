@@ -44,3 +44,5 @@ RL-04-03: tools/rl.py check RL-04-03 starts owned receiver process, discards fir
 RL-05-01: bootstrap/migrate/seed queue profile (disposable queue tests), then check RL-05-01 proves competing SKIP LOCKED claims and attempt persistence.
 
 RL-05-02: check RL-05-02 runs controlled real loopback HTTP peer with DB transaction probe and fenced dispatch.
+
+RL-05-03: check RL-05-03 verifies unexpired fence, expired-before-reclaim rejection/late evidence, and drain at a real controlled response barrier. Actual three-process smoke additionally verified.

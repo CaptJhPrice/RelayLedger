@@ -27,3 +27,23 @@ The sender API runs in the foreground on 127.0.0.1:8000. In a second terminal ru
 ```
 
 Expected HTTP 200 for a marked available demo database. Ctrl+C in the API terminal shuts down the server. The health endpoints are /health/live and /health/ready; availability errors expose no database details. Swagger UI is /docs and schema /openapi.json. Worker and receiver launch will arrive in subsequent phases. The Windows selector event loop is explicitly selected for psycopg asynchronous I/O.
+
+## Local vertical slice
+
+Run three separate PowerShell terminals from repository root after the demo database is upgraded and seeded.
+
+```powershell
+.\.venv\Scripts\python.exe tools/rl.py db upgrade --profile demo
+.\.venv\Scripts\python.exe tools/rl.py seed --profile demo
+.\.venv\Scripts\python.exe -m tools.receiver --profile demo
+```
+
+```powershell
+.\.venv\Scripts\python.exe tools/rl.py start --profile demo
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.worker --profile demo --concurrency 2
+```
+
+Use a fourth terminal for the signed producer from docs/api/contracts.md. Ctrl+C in the worker terminal requests drain, then stop the API and receiver via their foreground terminals. Delivery checks use real database claims and receipt matching; automatic expired-lease reclamation is the next milestone.

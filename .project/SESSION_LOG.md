@@ -235,3 +235,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-05-02: VERIFIED. Three controlled real HTTP tests passed: no sender DB transaction during slow I/O, immutable signed bytes, invalid success rejected and expired lease does not dispatch. DB head 0008.
 - Previous HEAD: 612dcac. Branch: main.
 - Next: RL-05-03. Implement fenced finalize and bounded coordinated worker drain.
+
+## P05-005 • 2026-12-21T15:14:16+00:00
+
+- RL-05-03: IN_PROGRESS. Bounded dispatch verified. Implementing fenced state updates and worker draining.
+- Previous HEAD: db13f50. Branch: main.
+- Next: RL-05-03. Implement finalize, append-only late evidence and managed worker process.
+
+## P05-006 • 2026-12-21T15:17:57+00:00
+
+- RL-05-03: VERIFIED. Three real fence/drain tests passed and actual three-process signed ingestion delivered in one claim with independently one reservation. Managed processes stopped. DB head 0009.
+- Previous HEAD: db13f50. Branch: main.
+- Next: RL-06-01. Verify retry classification, jitter, Retry-After constraints and attempt budget.

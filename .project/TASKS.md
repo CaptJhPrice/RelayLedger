@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P05-004 • 2026-12-21T15:14:14+00:00. Task transitions below.
+Checkpoint P05-006 • 2026-12-21T15:17:57+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -186,11 +186,11 @@ Checkpoint P05-004 • 2026-12-21T15:14:14+00:00. Task transitions below.
 
 - Dependencies — RL-05-02
 - Acceptance — Expired owner updates zero rows even before reclaim and drain stops new claims
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/worker/finalize.py tests/worker/test_fencing.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Finalize with fenced writes and coordinated shutdown. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:17:57+00:00. Three real fence/drain tests passed and actual three-process signed ingestion delivered in one claim with independently one reservation. Managed processes stopped. DB head 0009.
+- Remaining — None.
 
 ## RL-06-01 • Implement jitter, Retry-After, classification, backpressure and attempt budget
 

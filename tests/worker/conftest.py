@@ -52,7 +52,7 @@ async def worker_fixture() -> AsyncIterator[WorkerFixture]:
         yield WorkerFixture(profile, owner, worker, claim)
     finally:
         async with owner.begin() as connection:
-            for table in ("attempts", "transitions"):
+            for table in ("late_observations", "attempts", "transitions"):
                 await connection.execute(
                     text(f"""
                     DELETE FROM sender.{table} c USING sender.jobs j,sender.events e
