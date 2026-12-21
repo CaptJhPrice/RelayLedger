@@ -1,0 +1,613 @@
+# Task register
+
+Checkpoint P00-006 • 2026-12-21T14:35:23+00:00. Task transitions below.
+
+## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
+
+- Dependencies — none
+- Acceptance — Record versions or blockers with no secrets and select native or justified fallback
+- Status — VERIFIED
+- Paths — .project/ENVIRONMENT.md
+- Verification — `Get-Command git, py, node, npm.cmd, psql, gh, codex.cmd -ErrorAction Continue`
+- Result and evidence — 2026-12-21T14:34:51+00:00. Sanitized environment inventory recorded. Native tools available; isolated PostgreSQL 17/18 needed for DB phase; owner confirmed GitHub account.
+- Remaining — None.
+
+## RL-00-02 • Protect private paths and establish local Git baseline
+
+- Dependencies — RL-00-01
+- Acceptance — git check-ignore protects sample secrets and private notes but allows .env.example
+- Status — VERIFIED
+- Paths — .gitignore AGENTS.md .env.example
+- Verification — `git check-ignore -v --no-index .env .private/probe docs/interview-preparation/probe.md`
+- Result and evidence — 2026-12-21T14:34:53+00:00. git check-ignore confirmed secret, private teaching, and run paths ignored; .env.example returned 1 (trackable). Git main initialized.
+- Remaining — None.
+
+## RL-00-03 • Initialize ledger, readme, docs and recovery drill
+
+- Dependencies — RL-00-02
+- Acceptance — All tracking paths exist and an interrupted dummy task resumes without losing edits
+- Status — VERIFIED
+- Paths — .project/ README.md CHANGELOG.md docs/
+- Verification — `Get-ChildItem -Force .project`
+- Result and evidence — 2026-12-21T14:35:23+00:00. All tracker files and documentation indexes present; recovery drill detected incomplete note, matched checkpoint, preserved and resolved it. Private notes ignored.
+- Remaining — None.
+
+## RL-01-01 • Map user journeys, non-goals, threat boundaries and integration contracts
+
+- Dependencies — RL-00-03
+- Acceptance — Trace booking through separate commits and identify ambiguous outcome
+- Status — TODO
+- Paths — docs/architecture/context.md docs/security/threat-model.md
+- Verification — `Get-Content docs/architecture/context.md`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Map user journeys, non-goals, threat boundaries and integration contracts. Verify acceptance and attach evidence.
+
+## RL-01-02 • Design relational keys, access policies, state machine and lock order
+
+- Dependencies — RL-01-01
+- Acceptance — Every transition has actor, predicate and rollback rule including stale replies
+- Status — TODO
+- Paths — docs/architecture/schema.md docs/architecture/states.md
+- Verification — `Get-Content docs/architecture/schema.md`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Design relational keys, access policies, state machine and lock order. Verify acceptance and attach evidence.
+
+## RL-01-03 • Record ADRs, test IDs and API examples
+
+- Dependencies — RL-01-02
+- Acceptance — Show two-tenant examples and map every invariant to a planned test
+- Status — TODO
+- Paths — docs/architecture/decisions/ docs/api/contracts.md
+- Verification — `Get-ChildItem docs/architecture/decisions, docs/api`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Record ADRs, test IDs and API examples. Verify acceptance and attach evidence.
+
+## RL-02-01 • Pin Python and frontend tools and implement verification entry point
+
+- Dependencies — RL-01-03
+- Acceptance — Fresh install, format, lint, type checks and unknown check fails closed
+- Status — TODO
+- Paths — pyproject.toml requirements.lock web/package-lock.json tools/rl.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Pin Python and frontend tools and implement verification entry point. Verify acceptance and attach evidence.
+
+## RL-02-02 • Bootstrap roles and independent schemas with Alembic
+
+- Dependencies — RL-02-01
+- Acceptance — Fresh upgrade, previous revision and disposable rollback tested with permissions
+- Status — TODO
+- Paths — migrations/ tools/db/ tests/migrations/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Bootstrap roles and independent schemas with Alembic. Verify acceptance and attach evidence.
+
+## RL-02-03 • Set up FastAPI, typed settings, health, fixtures and local launchers
+
+- Dependencies — RL-02-02
+- Acceptance — Live and unavailable DB readiness differ correctly and test profiles reject unsafe DB names
+- Status — TODO
+- Paths — src/relayledger/ tests/integration/ tools/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Set up FastAPI, typed settings, health, fixtures and local launchers. Verify acceptance and attach evidence.
+
+## RL-02-04 • Configure private remote and community files
+
+- Dependencies — RL-02-03
+- Acceptance — Confirm authenticated owner, PRIVATE visibility and safe first push or record remote blocker
+- Status — TODO
+- Paths — .github/ CONTRIBUTING.md SECURITY.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Configure private remote and community files. Verify acceptance and attach evidence.
+
+## RL-03-01 • Implement signed byte contract, timestamp, nonce and payload bounds
+
+- Dependencies — RL-02-03
+- Acceptance — Known vectors, tamper, oversized chunked input, skew and reused nonce rejected as specified
+- Status — TODO
+- Paths — src/relayledger/signing.py tests/unit/test_signing.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement signed byte contract, timestamp, nonce and payload bounds. Verify acceptance and attach evidence.
+
+## RL-03-02 • Implement event and job transaction with conflict semantics
+
+- Dependencies — RL-03-01
+- Acceptance — Parallel duplicate creates one event per scoped identity and no partial jobs after injected failure
+- Status — TODO
+- Paths — src/relayledger/ingestion/ tests/integration/test_ingest.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement event and job transaction with conflict semantics. Verify acceptance and attach evidence.
+
+## RL-03-03 • Build status, error mapping, correlation and sample producer
+
+- Dependencies — RL-03-02
+- Acceptance — Verify 202 only after commit, same identity retry 200, changed bytes 409 and OpenAPI examples
+- Status — TODO
+- Paths — src/relayledger/api/ tools/producer.py tests/contract/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build status, error mapping, correlation and sample producer. Verify acceptance and attach evidence.
+
+## RL-04-01 • Implement separate sink process, mapped signing key and receipt constraints
+
+- Dependencies — RL-03-03
+- Acceptance — Other tenant keys denied and sender credentials cannot read sink DB
+- Status — TODO
+- Paths — src/receiver/ migrations/sink/ tests/receiver/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement separate sink process, mapped signing key and receipt constraints. Verify acceptance and attach evidence.
+
+## RL-04-02 • Store deterministic response and booking atomically
+
+- Dependencies — RL-04-01
+- Acceptance — Concurrent redelivery returns same receipt and conflicting booking rolls back both inserts
+- Status — TODO
+- Paths — src/receiver/booking.py tests/receiver/test_atomic.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Store deterministic response and booking atomically. Verify acceptance and attach evidence.
+
+## RL-04-03 • Prove lost result with manual resend before automation
+
+- Dependencies — RL-04-02
+- Acceptance — Discard first response, re-sign and verify one independent effect
+- Status — TODO
+- Paths — tests/receiver/test_lost_result.py docs/architecture/receipt.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Prove lost result with manual resend before automation. Verify acceptance and attach evidence.
+
+## RL-05-01 • Implement bounded due-job claim and attempt creation
+
+- Dependencies — RL-04-03
+- Acceptance — Two connections skip held row and never concurrently own same generation
+- Status — TODO
+- Paths — src/relayledger/queue/ tests/queue/test_claim.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement bounded due-job claim and attempt creation. Verify acceptance and attach evidence.
+
+## RL-05-02 • Run pooled HTTPX dispatch with signed immutable payload and hard deadlines
+
+- Dependencies — RL-05-01
+- Acceptance — Probe no open sender transaction during slow I/O and reject invalid response shape
+- Status — TODO
+- Paths — src/relayledger/worker/ tests/worker/test_dispatch.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Run pooled HTTPX dispatch with signed immutable payload and hard deadlines. Verify acceptance and attach evidence.
+
+## RL-05-03 • Finalize with fenced writes and coordinated shutdown
+
+- Dependencies — RL-05-02
+- Acceptance — Expired owner updates zero rows even before reclaim and drain stops new claims
+- Status — TODO
+- Paths — src/relayledger/worker/finalize.py tests/worker/test_fencing.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Finalize with fenced writes and coordinated shutdown. Verify acceptance and attach evidence.
+
+## RL-06-01 • Implement jitter, Retry-After, classification, backpressure and attempt budget
+
+- Dependencies — RL-05-03
+- Acceptance — Boundary clock, malformed header, overload and excessive delays follow recorded policy
+- Status — TODO
+- Paths — src/relayledger/retry.py tests/unit/test_retry.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement jitter, Retry-After, classification, backpressure and attempt budget. Verify acceptance and attach evidence.
+
+## RL-06-02 • Run reclaim loop and crash barriers
+
+- Dependencies — RL-06-01
+- Acceptance — Crash around claim, dispatch and commit, race two reapers and reject stale completion
+- Status — TODO
+- Paths — src/relayledger/reaper.py tests/recovery/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Run reclaim loop and crash barriers. Verify acceptance and attach evidence.
+
+## RL-06-03 • Add DLQ and command-idempotent audited replay
+
+- Dependencies — RL-06-02
+- Acceptance — Replay race creates one cycle and preserves old receipts and generation
+- Status — TODO
+- Paths — src/relayledger/replay.py tests/recovery/test_replay.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Add DLQ and command-idempotent audited replay. Verify acceptance and attach evidence.
+
+## RL-06-04 • Run first full reliability gate
+
+- Dependencies — RL-06-03
+- Acceptance — All applicable lifecycle tests pass against real PostgreSQL with bounded waits
+- Status — TODO
+- Paths — tests/reliability/ docs/development/reliability.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Run first full reliability gate. Verify acceptance and attach evidence.
+
+## RL-07-01 • Implement sessions, membership, keys, rotation and audit
+
+- Dependencies — RL-06-04
+- Acceptance — Logout, CSRF, revoked role, last admin and key overlap cases verified
+- Status — TODO
+- Paths — src/relayledger/auth/ tests/security/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement sessions, membership, keys, rotation and audit. Verify acceptance and attach evidence.
+
+## RL-07-02 • Enforce scoped SQL, RLS, fixed local destinations and safe rendering
+
+- Dependencies — RL-07-01
+- Acceptance — Connection reuse, hidden ID, export, redirect, proxy and cross-tenant negative cases pass
+- Status — TODO
+- Paths — migrations/ src/relayledger/policies/ tests/security/test_isolation.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Enforce scoped SQL, RLS, fixed local destinations and safe rendering. Verify acceptance and attach evidence.
+
+## RL-07-03 • Implement quota locks and fair turn scheduling after safety gate
+
+- Dependencies — RL-07-02
+- Acceptance — No lost permits after death, no silent drops under load and quiet tenant progresses
+- Status — TODO
+- Paths — src/relayledger/scheduler.py tests/tenancy/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement quota locks and fair turn scheduling after safety gate. Verify acceptance and attach evidence.
+
+## RL-08-01 • Build isolated coordinator, run manifests, typed controls and teardown
+
+- Dependencies — RL-07-03
+- Acceptance — Disabled by default, invalid targets and unrelated process controls denied
+- Status — TODO
+- Paths — src/lab/ tests/lab/test_scope.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build isolated coordinator, run manifests, typed controls and teardown. Verify acceptance and attach evidence.
+
+## RL-08-02 • Implement commit-aware proxy and seeded status schedules
+
+- Dependencies — RL-08-01
+- Acceptance — Receipt confirmed upstream before downstream loss, 429 and timeout triggers recorded
+- Status — TODO
+- Paths — src/lab/proxy.py tests/lab/test_proxy.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement commit-aware proxy and seeded status schedules. Verify acceptance and attach evidence.
+
+## RL-08-03 • Automate full fault matrix including restart and compound races
+
+- Dependencies — RL-08-02
+- Acceptance — Every section 6 scenario produces observed evidence and leaves no orphan process
+- Status — TODO
+- Paths — tests/lab/scenarios/ docs/demonstrations/matrix.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Automate full fault matrix including restart and compound races. Verify acceptance and attach evidence.
+
+## RL-09-01 • Implement structured redacted trace events and worker health
+
+- Dependencies — RL-08-03
+- Acceptance — Follow one retry across process boundaries without raw data and detect stale boot ID
+- Status — TODO
+- Paths — src/relayledger/telemetry/ tests/telemetry/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement structured redacted trace events and worker health. Verify acceptance and attach evidence.
+
+## RL-09-02 • Build scoped aggregates, search, stable cursors and freshness
+
+- Dependencies — RL-09-01
+- Acceptance — Independent fixture totals match, repeated pages stable with active inserts
+- Status — TODO
+- Paths — src/relayledger/analytics/ tests/analytics/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build scoped aggregates, search, stable cursors and freshness. Verify acceptance and attach evidence.
+
+## RL-09-03 • Ship resource monitoring and incident runbooks
+
+- Dependencies — RL-09-02
+- Acceptance — Measured worker outage and DB readiness match documented triage steps
+- Status — TODO
+- Paths — tools/monitor/ docs/development/runbooks/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Ship resource monitoring and incident runbooks. Verify acceptance and attach evidence.
+
+## RL-10-01 • Build original logo, tokens, navigation, auth shell and typed client
+
+- Dependencies — RL-09-03
+- Acceptance — Keyboard theme switch, login expiry, landing and safe docs navigation tested
+- Status — TODO
+- Paths — web/src/design/ web/src/api/ web/src/routes/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build original logo, tokens, navigation, auth shell and typed client. Verify acceptance and attach evidence.
+
+## RL-10-02 • Implement overview, explorer, details and attempts
+
+- Dependencies — RL-10-01
+- Acceptance — Live updates preserve filters and expanded trace matches DB history
+- Status — TODO
+- Paths — web/src/features/events/ web/tests/events/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement overview, explorer, details and attempts. Verify acceptance and attach evidence.
+
+## RL-10-03 • Implement workers, queues and dead-letter workflows
+
+- Dependencies — RL-10-02
+- Acceptance — Stale heartbeat, delayed job drilldown and double-click replay verified
+- Status — TODO
+- Paths — web/src/features/operations/ web/tests/operations/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement workers, queues and dead-letter workflows. Verify acceptance and attach evidence.
+
+## RL-10-04 • Implement tenant, audit, API and settings journeys
+
+- Dependencies — RL-10-03
+- Acceptance — Forbidden direct links and invalid changes rejected, valid changes persist
+- Status — TODO
+- Paths — web/src/features/admin/ web/tests/admin/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement tenant, audit, API and settings journeys. Verify acceptance and attach evidence.
+
+## RL-10-05 • Review shared states and responsive design
+
+- Dependencies — RL-10-04
+- Acceptance — Non-lab routes reviewed at three widths, both themes and keyboard with defects recorded
+- Status — TODO
+- Paths — web/tests/accessibility/ docs/development/ui-review.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-05`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Review shared states and responsive design. Verify acceptance and attach evidence.
+
+## RL-11-01 • Connect lab page and one-click flagship run to real barriers
+
+- Dependencies — RL-10-05
+- Acceptance — Eleven observed facts, stable receipt and single reservation on clean run
+- Status — TODO
+- Paths — web/src/features/lab/ tests/e2e/demo.spec.ts
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Connect lab page and one-click flagship run to real barriers. Verify acceptance and attach evidence.
+
+## RL-11-02 • Implement replay controls, reset and sanitized exports
+
+- Dependencies — RL-11-01
+- Acceptance — Pause and resume preserve ordering, owned reset safe, offline replay makes no backend calls
+- Status — TODO
+- Paths — web/src/features/replay/ tools/export/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement replay controls, reset and sanitized exports. Verify acceptance and attach evidence.
+
+## RL-11-03 • Rehearse short and long scripts and alternate failures
+
+- Dependencies — RL-11-02
+- Acceptance — Four timed walkthroughs include fallback and verified receiver evidence
+- Status — TODO
+- Paths — docs/demonstrations/ tests/e2e/scenarios.spec.ts
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Rehearse short and long scripts and alternate failures. Verify acceptance and attach evidence.
+
+## RL-12-01 • Implement bounded driver, manifest generator and isolated naive schema
+
+- Dependencies — RL-11-03
+- Acceptance — Exactly 10000 inputs and 9000 identities, identical paired schedules and no baseline route in normal profile
+- Status — TODO
+- Paths — src/evaluation/ tests/evaluation/test_manifest.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement bounded driver, manifest generator and isolated naive schema. Verify acceptance and attach evidence.
+
+## RL-12-02 • Implement metrics, reconciliation and output validators
+
+- Dependencies — RL-12-01
+- Acceptance — Hand-counted missing and extra effects, zero denominators and CSV JSON Markdown agreement pass
+- Status — TODO
+- Paths — src/evaluation/reports/ tests/evaluation/test_metrics.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Implement metrics, reconciliation and output validators. Verify acceptance and attach evidence.
+
+## RL-12-03 • Build benchmark and comparison pages plus paired demo lanes
+
+- Dependencies — RL-12-02
+- Acceptance — Show provenance and real extra effect, prevent mismatched comparisons, export reports
+- Status — TODO
+- Paths — web/src/features/benchmarks/ tests/e2e/comparison.spec.ts
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build benchmark and comparison pages plus paired demo lanes. Verify acceptance and attach evidence.
+
+## RL-12-04 • Execute smoke and repeated reference runs
+
+- Dependencies — RL-12-03
+- Acceptance — Record at least three complete pairs with actual fault counts, variability and independent outcome audits
+- Status — TODO
+- Paths — docs/benchmarks/ .project/BENCHMARK_STATUS.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Execute smoke and repeated reference runs. Verify acceptance and attach evidence.
+
+## RL-13-01 • Run exhaustive real-DB races, security, recovery and migration regression
+
+- Dependencies — RL-12-04
+- Acceptance — Matrix complete, no skipped critical checks and all critical findings resolved
+- Status — TODO
+- Paths — tests/system/ docs/security/review.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Run exhaustive real-DB races, security, recovery and migration regression. Verify acceptance and attach evidence.
+
+## RL-13-02 • Review all 16 pages, browser contracts and accessibility
+
+- Dependencies — RL-13-01
+- Acceptance — Screens reviewed and all actions, errors, focus, dark theme and small widths work
+- Status — TODO
+- Paths — tests/e2e/ docs/development/ui-review.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Review all 16 pages, browser contracts and accessibility. Verify acceptance and attach evidence.
+
+## RL-13-03 • Measure capacity, queue contention and fairness, profile bottlenecks
+
+- Dependencies — RL-13-02
+- Acceptance — Bounded stress ends safely, compare plans and explain measured limits or regressions
+- Status — TODO
+- Paths — docs/benchmarks/analysis.md tests/load/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Measure capacity, queue contention and fairness, profile bottlenecks. Verify acceptance and attach evidence.
+
+## RL-13-04 • Apply justified fixes and rerun affected comparison and full suite
+
+- Dependencies — RL-13-03
+- Acceptance — Evidence matches release candidate behavior, no unsupported improvement claims
+- Status — TODO
+- Paths — tests/regression/ docs/benchmarks/regression.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Apply justified fixes and rerun affected comparison and full suite. Verify acceptance and attach evidence.
+
+## RL-14-01 • Define minimal private workflows and local equivalent
+
+- Dependencies — RL-13-04
+- Acceptance — Pinned permissions and services, no paid runners, local pipeline passes, remote status separately verified
+- Status — TODO
+- Paths — .github/workflows/ tools/rl.py
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Define minimal private workflows and local equivalent. Verify acceptance and attach evidence.
+
+## RL-14-02 • Build versioned distribution, health-gated switch and rollback
+
+- Dependencies — RL-14-01
+- Acceptance — Fail a smoke test deliberately and restore matching prior code and DB snapshot
+- Status — TODO
+- Paths — tools/release/ docs/development/deployment.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Build versioned distribution, health-gated switch and rollback. Verify acceptance and attach evidence.
+
+## RL-14-03 • Perform clean native installation and offline restart
+
+- Dependencies — RL-14-02
+- Acceptance — Fresh dependency install, seed, demo, stop, restore, relaunch without internet and no ignored prerequisites
+- Status — TODO
+- Paths — docs/development/windows.md tests/install/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Perform clean native installation and offline restart. Verify acceptance and attach evidence.
+
+## RL-15-01 • Produce README, Mermaid diagrams, API usage and actual captures
+
+- Dependencies — RL-14-03
+- Acceptance — Links, commands, source numbers and redactions verified with 30-second reviewer test
+- Status — TODO
+- Paths — README.md docs/api/ docs/architecture/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Produce README, Mermaid diagrams, API usage and actual captures. Verify acceptance and attach evidence.
+
+## RL-15-02 • Finalize replay bundle and sanitized case study
+
+- Dependencies — RL-15-01
+- Acceptance — Static preview tested, limitations and verified evidence included without publication
+- Status — TODO
+- Paths — docs/demonstrations/ docs/benchmarks/ CHANGELOG.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Finalize replay bundle and sanitized case study. Verify acceptance and attach evidence.
+
+## RL-15-03 • Audit Git history, metadata and private synchronization
+
+- Dependencies — RL-15-02, RL-02-04
+- Acceptance — No secrets or private notes in tracked history and remote status explicitly recorded
+- Status — TODO
+- Paths — SECURITY.md .project/KNOWN_ISSUES.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Audit Git history, metadata and private synchronization. Verify acceptance and attach evidence.
+
+## RL-16-01 • Freeze candidate and reverify on matching revision
+
+- Dependencies — RL-15-02
+- Acceptance — All applicable checks, comparison reports, manifest hashes and clean setup evidence current
+- Status — TODO
+- Paths — .project/TEST_STATUS.md .project/BENCHMARK_STATUS.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Freeze candidate and reverify on matching revision. Verify acceptance and attach evidence.
+
+## RL-16-02 • Deliver exact owner walkthrough and resolve reported defects
+
+- Dependencies — RL-16-01
+- Acceptance — Owner has runbook, commands and expected results. Reopen affected gates for changes
+- Status — TODO
+- Paths — docs/development/acceptance.md .project/USER_ACTIONS.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Deliver exact owner walkthrough and resolve reported defects. Verify acceptance and attach evidence.
+
+## RL-16-03 • Record explicit owner confirmation for tested revision
+
+- Dependencies — RL-16-02, explicit owner confirmation
+- Acceptance — Dated explicit confirmation captured without private transcript. No inference from silence
+- Status — TODO
+- Paths — .project/CURRENT_STATE.md .project/USER_ACTIONS.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Record explicit owner confirmation for tested revision. Verify acceptance and attach evidence.
+
+## RL-17-01 • Expand all conceptual chapters and factual implementation history
+
+- Dependencies — RL-16-03
+- Acceptance — All 23 chapters linked to real code, tests and actual commits
+- Status — TODO
+- Paths — docs/interview-preparation/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-17-01`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Expand all conceptual chapters and factual implementation history. Verify acceptance and attach evidence.
+
+## RL-17-02 • Audit every human-authored file and symbol explanation
+
+- Dependencies — RL-17-01
+- Acceptance — Inventory coverage checked against Git, generated artifacts classified, omissions resolved
+- Status — TODO
+- Paths — docs/interview-preparation/file-by-file/
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-17-02`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Audit every human-authored file and symbol explanation. Verify acceptance and attach evidence.
+
+## RL-17-03 • Write and review at least 150 detailed questions, answers and follow-ups
+
+- Dependencies — RL-17-02
+- Acceptance — Unique IDs, distinct concepts, traceable answers, limitations and AI involvement verified
+- Status — TODO
+- Paths — docs/interview-preparation/19-interview-questions.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-17-03`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Write and review at least 150 detailed questions, answers and follow-ups. Verify acceptance and attach evidence.
+
+## RL-17-04 • Finish scripts, STAR examples, resume versions and final gate review
+
+- Dependencies — RL-17-03
+- Acceptance — Evidence-only claims and private delivery verified, final status reflects all four gates
+- Status — TODO
+- Paths — docs/interview-preparation/20-resume-preparation.md .project/CURRENT_STATE.md
+- Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-17-04`
+- Result and evidence — NOT_RUN. No commit yet.
+- Remaining — Finish scripts, STAR examples, resume versions and final gate review. Verify acceptance and attach evidence.

@@ -1,0 +1,21 @@
+# Environment inventory
+
+Verified on target Windows host (native PowerShell), 2026-12-21 UTC.
+
+| Tool or service | Result |
+|---|---|
+| OS / CPU | Windows 11 Home Single Language 10.0.26300; Ryzen 5 3550H, 4 cores / 8 threads |
+| RAM / disk | 14,554,448 KiB visible RAM; D: 124.59 GB free; target aggregate workload <6 GB |
+| PowerShell | 7.6.9 |
+| Git | 2.56.1.windows.2; author name and email configured; initial project has no Git worktree |
+| Python | Launcher available, 3.13.5 selected explicitly. Bare python resolves to 3.10.11 |
+| Node / npm | 25.1.0 / 11.6.2; native |
+| PostgreSQL | 19.0 client under Program Files, not on PATH; existing postgresql-x64-19 service running, port 5432 listens on IPv4/IPv6 wildcard. Ownership and DB identities not verified. Do not alter that service. Spec targets 17/18; isolate a supported separate cluster before DB verification. |
+| HTTP ports | 8000, 8001, 8002, 5173 not listening at observation |
+| GitHub CLI | 2.96.0 authenticated; owner explicitly confirmed intended account. Repository lookup reports absent. Private remote pending RL-02-04. |
+| Codex | codex.exe present, codex.cmd absent |
+| Browsers | Chrome and Edge executable present; Playwright Chromium not checked |
+| CI | No execution authorized until zero-billing verified |
+| Database schemas / lockfiles | None created |
+
+Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --version, npm.cmd --version, psql --version (explicit installed path), Get-Service, Get-NetTCPConnection, Get-CimInstance, Get-PSDrive, gh auth status (filtered), gh api user and gh repo view (private account confirmation). Use native Windows tooling, no GPU or elevation.
