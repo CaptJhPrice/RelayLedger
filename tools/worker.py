@@ -33,9 +33,15 @@ def main() -> None:
     parser.add_argument("--profile", choices=PROFILES, required=True)
     parser.add_argument("--sink-port", type=int, default=8001)
     parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument("--proxy-port", type=int, default=8002)
+    parser.add_argument("--lab", action="store_true")
     args = parser.parse_args()
     settings = Settings(
-        profile=args.profile, sink_port=args.sink_port, worker_concurrency=args.concurrency
+        profile=args.profile,
+        sink_port=args.sink_port,
+        worker_concurrency=args.concurrency,
+        proxy_port=args.proxy_port,
+        lab_enabled=args.lab,
     )
     asyncio.run(run(settings), loop_factory=asyncio.SelectorEventLoop)
 

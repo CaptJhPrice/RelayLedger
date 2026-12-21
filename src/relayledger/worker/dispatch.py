@@ -100,7 +100,7 @@ async def dispatch(
     elif (
         claim.alias == "fault_proxy"
         and settings.lab_enabled
-        and settings.profile in ("baseline", "candidate", "queue", "test")
+        and settings.profile in ("lab", "baseline", "candidate")
     ):
         port = settings.proxy_port
     else:

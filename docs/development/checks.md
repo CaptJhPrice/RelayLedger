@@ -60,3 +60,5 @@ RL-07-01: migrate/seed test profile then check RL-07-01 verifies login, logout/r
 RL-07-02: check RL-07-02 executes tenant isolation, safe exports, platform and route admin, RLS, fixed transport/redirect/proxy, scoped replay and real migration tests.
 
 RL-07-03: check RL-07-03 runs noisy/quiet fairness, token bucket contention/backpressure, competing claims and actual crash recovery. Full regression after schema 0014 separately recorded.
+
+RL-08-01: bootstrap/migrate/seed lab profile, check RL-08-01 verifies disabled scope, lab role separation, owner state and process ownership.

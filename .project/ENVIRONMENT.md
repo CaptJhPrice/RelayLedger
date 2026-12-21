@@ -29,3 +29,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - Demo/test migration 0005_receiver, receiver role and independent receipt/booking schemas. Existing signing material copied into distinct ignored ingest and delivery stores; prior ignored signing file preserved for recovery.
 
 - Private project-local ACLs restricted to current owner and SYSTEM (no global changes); profile console credential file verified inherited only two allow grants. Demo/test/queue synthetic console accounts seeded; secrets ignored and never printed.
+
+- Dedicated lab profile with separate lab-only runtime role, independently marked database, synthetic accounts/keys, routes select fixed fault_proxy alias. Ordinary profiles disabled by default. Lab schema 0015.

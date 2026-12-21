@@ -343,3 +343,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-07-03: VERIFIED. 6 fairness/claim/crash checks and full 101-test regression passed. Persistent token bucket and derived in-flight cap verified. Schema 0014.
 - Previous HEAD: 8e3557c. Branch: main.
 - Next: RL-08-01. Implement the isolated lab coordinator, manifest, typed controls and owned teardown.
+
+## P08-001 • 2026-12-21T15:46:58+00:00
+
+- RL-08-01: IN_PROGRESS. Phase 7 verified, 101 tests and private sync. Implementing dedicated controlled fault lab.
+- Previous HEAD: deeda7a. Branch: main.
+- Next: RL-08-01. Create isolated lab profile and durable run/control coordinator with bounded process ownership.
+
+## P08-002 • 2026-12-21T15:51:22+00:00
+
+- RL-08-01: VERIFIED. Three lab control/scope tests passed, manifest checksum and bounded journal verified, actual owned child teardown. Dedicated lab profile at 0015.
+- Previous HEAD: deeda7a. Branch: main.
+- Next: RL-08-02. Implement real commit-aware lost-response proxy and deterministic status schedules.

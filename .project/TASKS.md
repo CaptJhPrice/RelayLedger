@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P07-007 • 2026-12-21T15:46:51+00:00. Task transitions below.
+Checkpoint P08-002 • 2026-12-21T15:51:22+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -266,11 +266,11 @@ Checkpoint P07-007 • 2026-12-21T15:46:51+00:00. Task transitions below.
 
 - Dependencies — RL-07-03
 - Acceptance — Disabled by default, invalid targets and unrelated process controls denied
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/lab/ tests/lab/test_scope.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build isolated coordinator, run manifests, typed controls and teardown. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:51:22+00:00. Three lab control/scope tests passed, manifest checksum and bounded journal verified, actual owned child teardown. Dedicated lab profile at 0015.
+- Remaining — None.
 
 ## RL-08-02 • Implement commit-aware proxy and seeded status schedules
 

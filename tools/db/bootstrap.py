@@ -11,7 +11,7 @@ from typing import cast
 import psycopg
 from psycopg import sql
 
-from relayledger.profiles import PORT, PROFILES, ROLES, ROOT, Profile, Role
+from relayledger.profiles import PORT, PROFILES, ROOT, Profile, Role
 
 
 def bootstrap(profile: Profile) -> None:
@@ -40,8 +40,8 @@ def bootstrap(profile: Profile) -> None:
                 raise ValueError("Pre-existing database without local ownership record")
             credential_path.parent.mkdir(parents=True, exist_ok=True)
             with credential_path.open("x", encoding="utf-8") as output:
-                json.dump({role: secrets.token_urlsafe(40) for role in ROLES}, output)
-        for role_value in ROLES:
+                json.dump({role: secrets.token_urlsafe(40) for role in profile.roles}, output)
+        for role_value in profile.roles:
             role = cast(Role, role_value)
             name = profile.role(role)
             found = conn.execute(
@@ -70,7 +70,7 @@ def bootstrap(profile: Profile) -> None:
             if owner != (profile.role("migrator"),):
                 raise ValueError("Database ownership mismatch")
         conn.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(database))
-        for role_value in ROLES:
+        for role_value in profile.roles:
             conn.execute(
                 sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
                     database, sql.Identifier(profile.role(cast(Role, role_value)))
@@ -85,7 +85,7 @@ def bootstrap(profile: Profile) -> None:
             conn.execute("INSERT INTO rl_meta.profile VALUES (%s)", (profile.name,))
         elif marker != [(profile.name,)]:
             raise ValueError("Profile marker mismatch")
-        for role_value in ROLES:
+        for role_value in profile.roles:
             role_identifier = sql.Identifier(profile.role(cast(Role, role_value)))
             conn.execute(sql.SQL("GRANT USAGE ON SCHEMA rl_meta TO {}").format(role_identifier))
             conn.execute(sql.SQL("GRANT SELECT ON rl_meta.profile TO {}").format(role_identifier))

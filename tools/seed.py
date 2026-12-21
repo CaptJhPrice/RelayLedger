@@ -85,10 +85,15 @@ def seed(profile: Profile) -> None:
                 """
                 INSERT INTO sender.destinations
                     (id,tenant_id,consumer_id,alias,version,signing_key_ref)
-                VALUES (%s,%s,'bookings','receiver',1,%s)
+                VALUES (%s,%s,'bookings',%s,1,%s)
                 ON CONFLICT(id) DO NOTHING
             """,
-                (destination, tenant, deliver_key),
+                (
+                    destination,
+                    tenant,
+                    "fault_proxy" if profile.name == "lab" else "receiver",
+                    deliver_key,
+                ),
             )
             db.execute(
                 """

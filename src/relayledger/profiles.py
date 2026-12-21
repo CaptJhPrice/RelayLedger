@@ -11,9 +11,9 @@ import psycopg
 from sqlalchemy import URL
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILES = ("demo", "test", "baseline", "candidate", "migration", "queue")
+PROFILES = ("demo", "test", "baseline", "candidate", "migration", "queue", "lab")
 ROLES = ("migrator", "api", "worker", "sink", "evaluator")
-Role = Literal["migrator", "api", "worker", "sink", "evaluator"]
+Role = Literal["migrator", "api", "worker", "sink", "evaluator", "lab"]
 PORT = 55432
 
 
@@ -33,8 +33,12 @@ class Profile:
     def credential_path(self) -> Path:
         return ROOT / ".private" / "profiles" / f"{self.name}.json"
 
+    @property
+    def roles(self) -> tuple[str, ...]:
+        return (*ROLES, "lab") if self.name == "lab" else ROLES
+
     def role(self, role: Role) -> str:
-        if role not in ROLES:
+        if role not in self.roles:
             raise ValueError("Unknown service role")
         return f"{self.database}_{role}"
 
