@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P04-004 • 2026-12-21T15:07:33+00:00. Task transitions below.
+Checkpoint P04-006 • 2026-12-21T15:08:34+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -156,11 +156,11 @@ Checkpoint P04-004 • 2026-12-21T15:07:33+00:00. Task transitions below.
 
 - Dependencies — RL-04-02
 - Acceptance — Discard first response, re-sign and verify one independent effect
-- Status — TODO
+- Status — VERIFIED
 - Paths — tests/receiver/test_lost_result.py docs/architecture/receipt.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Prove lost result with manual resend before automation. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:08:34+00:00. Manual lost-result process test passed. Real receiver commit observed independently before response discard; fresh signed resend returned stored receipt, one reservation, two observations. Child stopped.
+- Remaining — None.
 
 ## RL-05-01 • Implement bounded due-job claim and attempt creation
 

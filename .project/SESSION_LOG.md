@@ -199,3 +199,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-04-02: VERIFIED. 3 receiver atomicity tests and full 38-test regression passed. Exact receipt reuse, business collision rollback and injected fault verified. Demo/test at 0006_receipt_journal.
 - Previous HEAD: 7d89847. Branch: main.
 - Next: RL-04-03. Manually demonstrate lost receiver result and re-sign resend on independent HTTP process.
+
+## P04-005 • 2026-12-21T15:07:35+00:00
+
+- RL-04-03: IN_PROGRESS. Atomic receipt tests verified. Implementing manual discarded response demonstration.
+- Previous HEAD: 5b87161. Branch: main.
+- Next: RL-04-03. Run managed actual HTTP receiver; discard initial response after independent commit; resend same bytes with new nonce.
+
+## P04-006 • 2026-12-21T15:08:34+00:00
+
+- RL-04-03: VERIFIED. Manual lost-result process test passed. Real receiver commit observed independently before response discard; fresh signed resend returned stored receipt, one reservation, two observations. Child stopped.
+- Previous HEAD: 5b87161. Branch: main.
+- Next: RL-05-01. Implement worker due-job claiming and attempt creation with real row lock tests.

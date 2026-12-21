@@ -1,6 +1,6 @@
-# Next session • P04-004
-- Saved UTC — 2026-12-21T15:07:33+00:00. Branch main, previous HEAD 7d89847.
-- Latest task RL-04-02 (VERIFIED): 3 receiver atomicity tests and full 38-test regression passed. Exact receipt reuse, business collision rollback and injected fault verified. Demo/test at 0006_receipt_journal.
-- Next candidate RL-04-03. Manually demonstrate lost receiver result and re-sign resend on independent HTTP process.
+# Next session • P04-006
+- Saved UTC — 2026-12-21T15:08:34+00:00. Branch main, previous HEAD 5b87161.
+- Latest task RL-04-03 (VERIFIED): Manual lost-result process test passed. Real receiver commit observed independently before response discard; fresh signed resend returned stored receipt, one reservation, two observations. Child stopped.
+- Next candidate RL-05-01. Implement worker due-job claiming and attempt creation with real row lock tests.
 - From repository root in PowerShell inspect git status --short --branch; git log -5 --oneline; read task acceptance and check actual environment.
 - Isolated PostgreSQL 18.7 on port 55432. Inspect actual schema revision and processes before retry. Keep teaching notes private.

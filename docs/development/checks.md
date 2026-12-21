@@ -38,3 +38,5 @@ RL-03-03: bootstrap/migrate/seed test then check RL-03-03 exercises signed HTTP 
 RL-04-01: migrate/seed test profile, then check RL-04-01 verifies separate credential mapping, wrong-key refusal, role isolation and receiver health; separate process launch observed.
 
 RL-04-02: test profile upgraded to 0006, tools/rl.py check RL-04-02 runs three actual receipt and booking transaction cases.
+
+RL-04-03: tools/rl.py check RL-04-03 starts owned receiver process, discards first response after independent commit, retries signed immutable bytes and reconciles one reservation.
