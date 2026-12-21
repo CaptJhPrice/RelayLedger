@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P02-009 • 2026-12-21T14:50:13+00:00. Task transitions below.
+Checkpoint P03-002 • 2026-12-21T14:53:33+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -106,11 +106,11 @@ Checkpoint P02-009 • 2026-12-21T14:50:13+00:00. Task transitions below.
 
 - Dependencies — RL-02-03
 - Acceptance — Known vectors, tamper, oversized chunked input, skew and reused nonce rejected as specified
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/signing.py tests/unit/test_signing.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement signed byte contract, timestamp, nonce and payload bounds. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:53:33+00:00. 18 signing and nonce tests passed including real DB race and independent HMAC vector. Test schema 0003_signed_requests.
+- Remaining — None.
 
 ## RL-03-02 • Implement event and job transaction with conflict semantics
 

@@ -28,3 +28,5 @@ RL-02-01: tools/rl.py check RL-02-01 invokes actual pip, Ruff, mypy, pytest tool
 RL-02-02: bootstrap the dedicated migration profile, then tools/rl.py check RL-02-02 runs two real PostgreSQL tests for migration roundtrip/permissions and unknown profile.
 
 RL-02-03: bootstrap and migrate test profile, then tools/rl.py check RL-02-03 exercises real async readiness, dependency loss, marker mismatch, invalid settings and managed loopback process launch.
+
+RL-03-01: test profile migrated, tools/rl.py check RL-03-01 exercises signing, strict request body and real nonce race.

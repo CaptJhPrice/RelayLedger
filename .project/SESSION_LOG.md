@@ -139,3 +139,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-02-04: VERIFIED. Confirmed PRIVATE remote identity and first push; ls-remote matched local HEAD 24005b2. No workflows or deployment configured.
 - Previous HEAD: 24005b2. Branch: main.
 - Next: RL-03-01. Implement strict signed event exchange and nonce protection using real PostgreSQL.
+
+## P03-001 • 2026-12-21T14:50:17+00:00
+
+- RL-03-01: IN_PROGRESS. Phase 2 complete, private sync verified. Begin signed ingestion byte contract.
+- Previous HEAD: 0b5aa24. Branch: main.
+- Next: RL-03-01. Implement strict schema, HMAC, request bounds, credential lookup and nonce race tests.
+
+## P03-002 • 2026-12-21T14:53:33+00:00
+
+- RL-03-01: VERIFIED. 18 signing and nonce tests passed including real DB race and independent HMAC vector. Test schema 0003_signed_requests.
+- Previous HEAD: 0b5aa24. Branch: main.
+- Next: RL-03-02. Implement atomic event and route-snapshot jobs, conflict semantics and rollback/parallel tests.

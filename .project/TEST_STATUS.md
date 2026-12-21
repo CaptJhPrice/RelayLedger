@@ -22,3 +22,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-02-03 P02-005, b604f37 dirty: first collection failed missing greenlet; added SQLAlchemy async extra and locked greenlet 3.5.6. Next test ready failed because Windows Proactor loop is incompatible with psycopg; switched test and uvicorn to selector loop. Rerun check RL-02-03: 5 passed, 0 failed/skipped including actual managed process. Ruff/mypy pass.
 
 - RL-02-04 P02-008: gh repo view verified PRIVATE and intended owner, first git push succeeded, git ls-remote matched full local HEAD 24005b2. CI not configured or run.
+
+- RL-03-01 P03-001, previous 0b5aa24 dirty: check RL-03-01 18 passed, 0 failed/skipped. Independent Node crypto fixed HMAC vector, body/purpose tamper, timestamp ±300 boundaries, duplicate headers/query, max chunked body, strict payload and two concurrent PostgreSQL nonce reservations (one winner). Ruff/mypy passed. Test head 0003_signed_requests.
