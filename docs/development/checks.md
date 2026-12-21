@@ -30,3 +30,5 @@ RL-02-02: bootstrap the dedicated migration profile, then tools/rl.py check RL-0
 RL-02-03: bootstrap and migrate test profile, then tools/rl.py check RL-02-03 exercises real async readiness, dependency loss, marker mismatch, invalid settings and managed loopback process launch.
 
 RL-03-01: test profile migrated, tools/rl.py check RL-03-01 exercises signing, strict request body and real nonce race.
+
+RL-03-02: tools/rl.py check RL-03-02 runs real five-case transaction suite. Test and demo profiles use 0004_delivery_queue.

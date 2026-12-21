@@ -24,3 +24,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-02-04 P02-008: gh repo view verified PRIVATE and intended owner, first git push succeeded, git ls-remote matched full local HEAD 24005b2. CI not configured or run.
 
 - RL-03-01 P03-001, previous 0b5aa24 dirty: check RL-03-01 18 passed, 0 failed/skipped. Independent Node crypto fixed HMAC vector, body/purpose tamper, timestamp ±300 boundaries, duplicate headers/query, max chunked body, strict payload and two concurrent PostgreSQL nonce reservations (one winner). Ruff/mypy passed. Test head 0003_signed_requests.
+
+- RL-03-02 P03-003, previous c7ea64a dirty, test DB 0004_delivery_queue: five real integration tests passed: concurrent identical requests create one event/job; two tenants independently accept same identity; changed bytes conflict; after-event injected failure rolls back event/job/journal/nonce; no active route rolls back. Quota rejects new work yet permits duplicate. Migration regression 2 passed, signing regression 18 passed. Demo upgraded to 0004.

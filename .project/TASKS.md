@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P03-002 • 2026-12-21T14:53:33+00:00. Task transitions below.
+Checkpoint P03-004 • 2026-12-21T14:56:59+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -116,11 +116,11 @@ Checkpoint P03-002 • 2026-12-21T14:53:33+00:00. Task transitions below.
 
 - Dependencies — RL-03-01
 - Acceptance — Parallel duplicate creates one event per scoped identity and no partial jobs after injected failure
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/ingestion/ tests/integration/test_ingest.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement event and job transaction with conflict semantics. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:56:59+00:00. 5 actual transactional tests passed; 2 migration and 18 signing regression checks also passed. Test/demo at 0004_delivery_queue.
+- Remaining — None.
 
 ## RL-03-03 • Build status, error mapping, correlation and sample producer
 

@@ -151,3 +151,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-03-01: VERIFIED. 18 signing and nonce tests passed including real DB race and independent HMAC vector. Test schema 0003_signed_requests.
 - Previous HEAD: 0b5aa24. Branch: main.
 - Next: RL-03-02. Implement atomic event and route-snapshot jobs, conflict semantics and rollback/parallel tests.
+
+## P03-003 • 2026-12-21T14:53:36+00:00
+
+- RL-03-02: IN_PROGRESS. Signed byte and nonce checks passed. Implementing durable ingestion transaction.
+- Previous HEAD: c7ea64a. Branch: main.
+- Next: RL-03-02. Add relational routing and queue tables, transaction service and concurrency rollback tests.
+
+## P03-004 • 2026-12-21T14:56:59+00:00
+
+- RL-03-02: VERIFIED. 5 actual transactional tests passed; 2 migration and 18 signing regression checks also passed. Test/demo at 0004_delivery_queue.
+- Previous HEAD: c7ea64a. Branch: main.
+- Next: RL-03-03. Expose real HTTP acceptance/status, safe errors, local seed and producer.
