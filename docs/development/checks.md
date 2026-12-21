@@ -52,3 +52,5 @@ RL-06-01: check RL-06-01 invokes retry/rate-limit units, schedule persisted agai
 RL-06-02: check RL-06-02 runs bounded actual child crash barriers, two-reaper race and stale acknowledgment checks on queue profile.
 
 RL-06-03: check RL-06-03 exercises scoped durable DLQ, audited replay command race and revoked key denial.
+
+RL-06-04: check RL-06-04 runs Ruff format/lint, mypy and the complete current pytest suite. tools/rl.py verify --suite full additionally invokes the locked toolchain checks.

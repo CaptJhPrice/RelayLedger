@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-06-04": (
+        (PY, "-m", "ruff", "format", "--check", "src", "tools", "tests", "migrations"),
+        (PY, "-m", "ruff", "check", "src", "tools", "tests", "migrations"),
+        (PY, "-m", "mypy", "src", "tools"),
+        (PY, "-m", "pytest", "-q"),
+    ),
     "RL-06-03": ((PY, "-m", "pytest", "tests/worker/test_replay.py"),),
     "RL-06-02": ((PY, "-m", "pytest", "tests/worker/test_recovery.py"),),
     "RL-06-01": (
@@ -99,7 +105,12 @@ def main() -> int:
     status.add_argument("--port", type=int, default=8000)
     seed = commands.add_parser("seed")
     seed.add_argument("--profile", choices=PROFILES, required=True)
+    verify = commands.add_parser("verify")
+    verify.add_argument("--suite", choices=("full",), required=True)
     args = parser.parse_args()
+    if args.command == "verify":
+        result = check("RL-06-04")
+        return result or check("RL-02-01")
     if args.command == "seed":
         return execute((PY, "-m", "tools.seed", "--profile", args.profile))
     if args.command == "start":

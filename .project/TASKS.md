@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P06-006 • 2026-12-21T15:25:40+00:00. Task transitions below.
+Checkpoint P06-009 • 2026-12-21T15:27:32+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -226,11 +226,11 @@ Checkpoint P06-006 • 2026-12-21T15:25:40+00:00. Task transitions below.
 
 - Dependencies — RL-06-03
 - Acceptance — All applicable lifecycle tests pass against real PostgreSQL with bounded waits
-- Status — TODO
+- Status — VERIFIED
 - Paths — tests/reliability/ docs/development/reliability.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-04`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Run first full reliability gate. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:27:32+00:00. Full current gate exit 0: 84 pytest passed in 50.59 seconds, Ruff format/lint and mypy passed; no failures/skips. Manifest hash recorded. Phase 6 core lifecycle complete.
+- Remaining — None.
 
 ## RL-07-01 • Implement sessions, membership, keys, rotation and audit
 

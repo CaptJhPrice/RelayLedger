@@ -5,9 +5,9 @@ Initial state open. Append evidence link, revision and UTC before checking any i
 ## Implementation
 
 - [ ] Native clean setup, locked dependencies, PostgreSQL migrations and working integrated frontend/backend
-- [ ] Signed, scoped ingestion and durable routing with duplicate/conflict protection
-- [ ] Independent receipt and reservation atomicity under concurrent retries
-- [ ] Claims, leases, stale acknowledgment rejection, crash recovery, backpressure, DLQ and audited replay
+- [x] Signed, scoped ingestion and durable routing with duplicate/conflict protection — initial implementation evidence P06-008, previous b524062 dirty, 2026-12-21 UTC, tests/integration/test_ingest.py and tests/contract/test_events.py. Reverify at release.
+- [x] Independent receipt and reservation atomicity under concurrent retries — P06-008, previous b524062 dirty, 2026-12-21 UTC, tests/receiver/test_atomic.py and tests/receiver/test_lost_result.py. Reverify at release.
+- [x] Claims, leases, stale acknowledgment rejection, crash recovery, backpressure, DLQ and audited replay — core lifecycle P06-008, previous b524062 dirty, 2026-12-21 UTC, tests/queue and tests/worker. Full matrix and operator UI still open.
 - [ ] Authentication, tenant isolation, rate limits, fair scheduling and observability
 - [ ] All controlled simulations, eleven-step demonstration, comparison, reset and offline replay
 - [ ] Automatic metric calculation, dashboards, export validation and reproducibility

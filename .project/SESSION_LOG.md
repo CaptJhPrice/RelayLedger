@@ -283,3 +283,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-06-03: VERIFIED. Two real replay tests passed, one audit/one cycle on command race, version conflict, retained attempts/generation and revoked-key denial. DB head 0011.
 - Previous HEAD: d60cf98. Branch: main.
 - Next: RL-06-04. Run full current reliability gate and record observed evidence.
+
+## P06-007 • 2026-12-21T15:25:43+00:00
+
+- RL-06-04: IN_PROGRESS. Replay verified. Running first complete applicable lifecycle gate.
+- Previous HEAD: b524062. Branch: main.
+- Next: RL-06-04. Execute full tests, static checks and record evidence.
+
+## P06-008 • 2026-12-21T15:26:11+00:00
+
+- RL-06-04: IN_PROGRESS. Reliability gate in progress; run full static and pytest suite on marked demo/test/queue/migration profiles.
+- Previous HEAD: b524062. Branch: main.
+- Next: RL-06-04. Wait for tools/rl.py check RL-06-04; verify summary and record results.
+
+## P06-009 • 2026-12-21T15:27:32+00:00
+
+- RL-06-04: VERIFIED. Full current gate exit 0: 84 pytest passed in 50.59 seconds, Ruff format/lint and mypy passed; no failures/skips. Manifest hash recorded. Phase 6 core lifecycle complete.
+- Previous HEAD: b524062. Branch: main.
+- Next: RL-07-01. Implement scoped console sessions, CSRF, memberships, key lifecycle and audits.
