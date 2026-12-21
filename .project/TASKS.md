@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P07-004 • 2026-12-21T15:42:35+00:00. Task transitions below.
+Checkpoint P07-007 • 2026-12-21T15:46:51+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -256,11 +256,11 @@ Checkpoint P07-004 • 2026-12-21T15:42:35+00:00. Task transitions below.
 
 - Dependencies — RL-07-02
 - Acceptance — No lost permits after death, no silent drops under load and quiet tenant progresses
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/scheduler.py tests/tenancy/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement quota locks and fair turn scheduling after safety gate. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:46:51+00:00. 6 fairness/claim/crash checks and full 101-test regression passed. Persistent token bucket and derived in-flight cap verified. Schema 0014.
+- Remaining — None.
 
 ## RL-08-01 • Build isolated coordinator, run manifests, typed controls and teardown
 

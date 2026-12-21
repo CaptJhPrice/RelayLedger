@@ -57,8 +57,9 @@ async def prepare_dispatch(engine: AsyncEngine, claim: Claim) -> str | None:
         )
         valid = await connection.execute(
             text("""
-            SELECT d.enabled, k.key_id IS NOT NULL AS key_active FROM sender.jobs j JOIN sender.destinations d
+            SELECT d.enabled, k.key_id IS NOT NULL AS key_active,t.state AS tenant_state FROM sender.jobs j JOIN sender.destinations d
               ON (j.tenant_id,j.destination_id)=(d.tenant_id,d.id)
+            JOIN sender.tenants t ON t.id=j.tenant_id
             LEFT JOIN sender.delivery_credentials k ON k.tenant_id=j.tenant_id
               AND k.key_id=d.signing_key_ref AND k.consumer_id=j.consumer_id
               AND k.producer_id=:producer AND k.revoked_at IS NULL
@@ -72,6 +73,8 @@ async def prepare_dispatch(engine: AsyncEngine, claim: Claim) -> str | None:
         route = valid.mappings().one_or_none()
         if route is None:
             return "stale_lease"
+        if route["tenant_state"] != "active":
+            return "tenant_disabled"
         if not route["enabled"]:
             return "destination_disabled"
         if not route["key_active"]:

@@ -1,0 +1,176 @@
+import asyncio
+import time
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import text
+
+from relayledger.credentials import load_credential
+from relayledger.database import make_engine
+from relayledger.ingestion import accept_event
+from relayledger.profiles import Profile
+from relayledger.queue import claim_one
+from relayledger.reaper import reclaim_expired
+from relayledger.signing import SignedHeaders, WireError, parse_event
+from tools.producer import booking_bytes
+
+
+async def cleanup(owner, prefix):
+    async with owner.begin() as db:
+        for table in ("late_observations", "attempts", "transitions"):
+            await db.execute(
+                text(f"""
+                DELETE FROM sender.{table} c USING sender.jobs j,sender.events e
+                WHERE (c.tenant_id,c.job_id)=(j.tenant_id,j.id)
+                  AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id) AND e.external_event_id LIKE :prefix
+            """),
+                {"prefix": prefix + "%"},
+            )
+        await db.execute(
+            text("""
+            DELETE FROM sender.jobs j USING sender.events e
+            WHERE (j.tenant_id,j.event_id)=(e.tenant_id,e.id) AND e.external_event_id LIKE :prefix
+        """),
+            {"prefix": prefix + "%"},
+        )
+        await db.execute(
+            text("DELETE FROM sender.events WHERE external_event_id LIKE :prefix"),
+            {"prefix": prefix + "%"},
+        )
+
+
+async def submit(api, credential, event_id):
+    body = booking_bytes(event_id)
+    headers = SignedHeaders(credential.key_id, int(time.time()), uuid4().hex, "unused")
+    return await accept_event(api, credential, headers, body, parse_event(body), uuid4())
+
+
+@pytest.mark.asyncio
+async def test_quiet_tenant_progress_and_reclaimed_capacity() -> None:
+    profile = Profile("queue")
+    owner, api, worker = (
+        make_engine(profile, "migrator"),
+        make_engine(profile, "api"),
+        make_engine(profile, "worker"),
+    )
+    prefix = f"fair-{uuid4().hex}"
+    try:
+        async with api.begin() as db:
+            a = await load_credential(db, "queue-a-ingest")
+            b = await load_credential(db, "queue-b-ingest")
+        for index in range(5):
+            await submit(api, a, f"{prefix}-a-{index}")
+        await submit(api, b, f"{prefix}-b")
+        first = await claim_one(worker, uuid4())
+        second = await claim_one(worker, uuid4())
+        assert (
+            first and second and {first.tenant_id, second.tenant_id} == {a.tenant_id, b.tenant_id}
+        )
+        third = await claim_one(worker, uuid4())
+        assert third and third.tenant_id == a.tenant_id
+        assert await claim_one(worker, uuid4()) is None
+        a_claim = next(item for item in (first, second) if item.tenant_id == a.tenant_id)
+        async with owner.begin() as db:
+            await db.execute(
+                text("""
+                UPDATE sender.jobs SET lease_until=clock_timestamp()-interval '1 second'
+                WHERE tenant_id=:tenant AND id=:job
+            """),
+                {"tenant": a.tenant_id, "job": a_claim.job_id},
+            )
+        assert await reclaim_expired(worker, uuid4(), uniform=lambda low, high: 0) == 1
+        replacement = await claim_one(worker, uuid4())
+        assert replacement and replacement.tenant_id == a.tenant_id
+        async with owner.connect() as db:
+            counts = (
+                await db.execute(
+                    text("""
+                SELECT tenant_id,count(*) FILTER(WHERE state='leased'),count(*)
+                FROM sender.jobs GROUP BY tenant_id
+            """)
+                )
+            ).all()
+        assert {row[0]: (row[1], row[2]) for row in counts} == {
+            a.tenant_id: (2, 5),
+            b.tenant_id: (1, 1),
+        }
+    finally:
+        await cleanup(owner, prefix)
+        await owner.dispose()
+        await api.dispose()
+        await worker.dispose()
+
+
+@pytest.mark.asyncio
+async def test_concurrent_token_budget_and_duplicate_recovery() -> None:
+    profile = Profile("test")
+    owner, api = make_engine(profile, "migrator"), make_engine(profile, "api")
+    prefix = f"quota-{uuid4().hex}"
+    saved = None
+    tenant = None
+    try:
+        async with api.begin() as db:
+            credential = await load_credential(db, "test-a-ingest")
+        tenant = credential.tenant_id
+        async with owner.begin() as db:
+            saved = (
+                await db.execute(
+                    text("""
+                SELECT capacity,refill_per_second,balance_milli,refill_at FROM sender.limits
+                WHERE tenant_id=:tenant
+            """),
+                    {"tenant": tenant},
+                )
+            ).one()
+            await db.execute(
+                text("""
+                UPDATE sender.limits SET capacity=1,refill_per_second=1,balance_milli=1000,
+                    refill_at=clock_timestamp()+interval '10 minutes'
+                WHERE tenant_id=:tenant
+            """),
+                {"tenant": tenant},
+            )
+        gate = asyncio.Event()
+
+        async def contender(suffix):
+            await gate.wait()
+            try:
+                result = await submit(api, credential, f"{prefix}-{suffix}")
+                return result
+            except WireError as error:
+                return error.code
+
+        tasks = [asyncio.create_task(contender(suffix)) for suffix in ("a", "b")]
+        gate.set()
+        results = await asyncio.wait_for(asyncio.gather(*tasks), timeout=10)
+        assert results.count("tenant_rate_limit") == 1
+        accepted = next(item for item in results if not isinstance(item, str))
+        duplicate = await submit(api, credential, accepted.event_id)
+        assert duplicate.duplicate and duplicate.event_ref == accepted.event_ref
+        async with owner.connect() as db:
+            count = (
+                await db.execute(
+                    text("SELECT count(*) FROM sender.events WHERE external_event_id LIKE :prefix"),
+                    {"prefix": prefix + "%"},
+                )
+            ).scalar_one()
+        assert count == 1
+    finally:
+        if saved is not None and tenant is not None:
+            async with owner.begin() as db:
+                await db.execute(
+                    text("""
+                    UPDATE sender.limits SET capacity=:capacity,refill_per_second=:rate,
+                        balance_milli=:balance,refill_at=:refill WHERE tenant_id=:tenant
+                """),
+                    {
+                        "tenant": tenant,
+                        "capacity": saved[0],
+                        "rate": saved[1],
+                        "balance": saved[2],
+                        "refill": saved[3],
+                    },
+                )
+        await cleanup(owner, prefix)
+        await api.dispose()
+        await owner.dispose()

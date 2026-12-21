@@ -76,6 +76,11 @@ def test_migration_roundtrip_and_service_permissions() -> None:
                 text("DELETE FROM sender.credentials WHERE tenant_id IN (:a,:b)"),
                 {"a": tenant_a, "b": tenant_b},
             )
+            for table in ("scheduler", "limits"):
+                owner.execute(
+                    text(f"DELETE FROM sender.{table} WHERE tenant_id IN (:a,:b)"),
+                    {"a": tenant_a, "b": tenant_b},
+                )
             owner.execute(
                 text("DELETE FROM sender.tenants WHERE id IN (:a,:b)"),
                 {"a": tenant_a, "b": tenant_b},

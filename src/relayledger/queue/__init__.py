@@ -39,15 +39,41 @@ async def claim_one(
         raise ValueError("Lease duration outside bounded policy")
     trace = uuid4()
     async with engine.begin() as connection:
-        candidate = await connection.execute(
-            text("""
-            SELECT tenant_id,id,event_id,state FROM sender.jobs
-            WHERE state IN ('ready','retry_wait') AND available_at<=clock_timestamp()
-            ORDER BY available_at,id
-            FOR UPDATE SKIP LOCKED LIMIT 1
-        """)
-        )
-        due = candidate.mappings().one_or_none()
+        skipped: list[UUID] = []
+        due = None
+        for _ in range(8):
+            turn = await connection.execute(
+                text("""
+                SELECT s.tenant_id,s.in_flight_limit FROM sender.scheduler s
+                JOIN sender.tenants t ON t.id=s.tenant_id
+                WHERE t.state='active' AND NOT(s.tenant_id=ANY(CAST(:skipped AS uuid[])))
+                  AND EXISTS (SELECT 1 FROM sender.jobs j WHERE j.tenant_id=s.tenant_id
+                      AND j.state IN ('ready','retry_wait') AND j.available_at<=clock_timestamp())
+                  AND (SELECT count(*) FROM sender.jobs j WHERE j.tenant_id=s.tenant_id
+                      AND j.state='leased')<s.in_flight_limit
+                ORDER BY s.last_served,s.tenant_id FOR UPDATE OF s SKIP LOCKED LIMIT 1
+            """),
+                {"skipped": skipped},
+            )
+            tenant = turn.mappings().one_or_none()
+            if tenant is None:
+                return None
+            candidate = await connection.execute(
+                text("""
+                SELECT tenant_id,id,event_id,state FROM sender.jobs j
+                WHERE tenant_id=:tenant AND state IN ('ready','retry_wait')
+                  AND available_at<=clock_timestamp()
+                  AND EXISTS (SELECT 1 FROM sender.tenants t WHERE t.id=:tenant AND t.state='active')
+                  AND (SELECT count(*) FROM sender.jobs other WHERE other.tenant_id=:tenant
+                       AND other.state='leased')<:limit
+                ORDER BY available_at,id FOR UPDATE OF j SKIP LOCKED LIMIT 1
+            """),
+                {"tenant": tenant["tenant_id"], "limit": tenant["in_flight_limit"]},
+            )
+            due = candidate.mappings().one_or_none()
+            if due is not None:
+                break
+            skipped.append(tenant["tenant_id"])
         if due is None:
             return None
         result = await connection.execute(
@@ -109,6 +135,12 @@ async def claim_one(
                 "before": due["state"],
                 "trace": trace,
             },
+        )
+        await connection.execute(
+            text("""
+            UPDATE sender.scheduler SET last_served=clock_timestamp() WHERE tenant_id=:tenant
+        """),
+            {"tenant": due["tenant_id"]},
         )
         return Claim(
             tenant_id=due["tenant_id"],

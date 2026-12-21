@@ -325,3 +325,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-07-02: VERIFIED. 16 scoped resource, authorization, RLS, export, approved-route, proxy/redirect and migration tests passed; session rechecked at resource access. DB head 0013.
 - Previous HEAD: 44b9813. Branch: main.
 - Next: RL-07-03. Implement fair tenant scheduling and token buckets with real contention and crash capacity checks.
+
+## P07-005 • 2026-12-21T15:42:38+00:00
+
+- RL-07-03: IN_PROGRESS. Tenant isolation gate verified. Adding fair scheduling and bounded tenant token limits.
+- Previous HEAD: 8e3557c. Branch: main.
+- Next: RL-07-03. Implement scheduler turn locks and persistent quotas, then test noisy/quiet tenants and crash release.
+
+## P07-006 • 2026-12-21T15:45:25+00:00
+
+- RL-07-03: IN_PROGRESS. Fairness and quota tests passed; running full regression after scheduler and auth changes.
+- Previous HEAD: 8e3557c. Branch: main.
+- Next: RL-07-03. Wait for full pytest and inspect results before verification.
+
+## P07-007 • 2026-12-21T15:46:51+00:00
+
+- RL-07-03: VERIFIED. 6 fairness/claim/crash checks and full 101-test regression passed. Persistent token bucket and derived in-flight cap verified. Schema 0014.
+- Previous HEAD: 8e3557c. Branch: main.
+- Next: RL-08-01. Implement the isolated lab coordinator, manifest, typed controls and owned teardown.

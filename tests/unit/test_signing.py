@@ -187,6 +187,10 @@ async def test_nonce_race_real_postgres() -> None:
             await connection.execute(
                 text("DELETE FROM sender.credentials WHERE id=:id"), {"id": credential_id}
             )
+            for table in ("scheduler", "limits"):
+                await connection.execute(
+                    text(f"DELETE FROM sender.{table} WHERE tenant_id=:id"), {"id": tenant}
+                )
             await connection.execute(
                 text("DELETE FROM sender.tenants WHERE id=:id"), {"id": tenant}
             )

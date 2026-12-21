@@ -185,7 +185,7 @@ async def test_platform_tenant_create_and_explicit_lifecycle() -> None:
     finally:
         if tenant:
             async with owner.begin() as db:
-                for table in ("audit", "memberships"):
+                for table in ("audit", "memberships", "scheduler", "limits"):
                     await db.execute(
                         text(f"DELETE FROM sender.{table} WHERE tenant_id=:tenant"),
                         {"tenant": UUID(tenant)},

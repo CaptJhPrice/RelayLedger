@@ -103,6 +103,8 @@ async def create_fixture() -> AsyncIterator[Fixture]:
                 "destinations",
                 "signed_requests",
                 "credentials",
+                "scheduler",
+                "limits",
                 "tenants",
             ):
                 column = "id" if table == "tenants" else "tenant_id"

@@ -23,6 +23,7 @@ TRANSIENT_ERRORS = frozenset(
         "dispatch_already_recorded",
         "stale_lease",
         "lease_expired",
+        "tenant_disabled",
     }
 )
 

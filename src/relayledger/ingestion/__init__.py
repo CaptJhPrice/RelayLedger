@@ -95,6 +95,11 @@ async def accept_event(
             )
             if backlog_result.scalar_one() + len(routes) > backlog_limit:
                 raise WireError("backlog_limit", 429, "Tenant backlog limit reached")
+            permit = await connection.execute(
+                text("SELECT sender.consume_ingress(:tenant)"), {"tenant": credential.tenant_id}
+            )
+            if not permit.scalar_one():
+                raise WireError("tenant_rate_limit", 429, "Tenant acceptance rate exceeded")
             inserted = await connection.execute(
                 text("""
                 INSERT INTO sender.events
