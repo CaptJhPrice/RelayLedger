@@ -8,6 +8,7 @@ import os
 import secrets
 from uuid import NAMESPACE_URL, uuid5
 
+from relayledger.auth import HASHER
 from relayledger.profiles import Profile
 
 
@@ -98,7 +99,53 @@ def seed(profile: Profile) -> None:
             """,
                 (uuid5(tenant, "subscription-v1"), tenant, destination),
             )
+    seed_console(profile)
     print(f"Synthetic tenants provisioned for {profile.name}; signing material stored locally")
+
+
+def seed_console(profile: Profile) -> None:
+    path = profile.credential_path.with_suffix(".console.json")
+    material: dict[str, str] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    accounts = [
+        ("platform", None, "admin"),
+        ("a-admin", "a", "admin"),
+        ("a-operator", "a", "operator"),
+        ("a-viewer", "a", "viewer"),
+        ("b-admin", "b", "admin"),
+        ("b-viewer", "b", "viewer"),
+    ]
+    with profile.connect("migrator") as db:
+        existing = {row[0] for row in db.execute("SELECT login FROM sender.principals").fetchall()}
+    for alias, _, _ in accounts:
+        login = f"{profile.name}-{alias}"
+        if login not in material:
+            if login in existing:
+                raise ValueError("Existing console password absent; recover private store")
+            material[login] = secrets.token_urlsafe(24)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(material), encoding="utf-8")
+    os.replace(temp, path)
+    with profile.connect("migrator") as db:
+        for alias, label, role in accounts:
+            login = f"{profile.name}-{alias}"
+            principal = uuid5(NAMESPACE_URL, f"relayledger/{profile.name}/principal/{alias}")
+            if login not in existing:
+                db.execute(
+                    """
+                    INSERT INTO sender.principals(id,login,password_hash,platform_admin)
+                    VALUES (%s,%s,%s,%s) ON CONFLICT(login) DO NOTHING
+                """,
+                    (principal, login, HASHER.hash(material[login]), alias == "platform"),
+                )
+            if label is not None:
+                tenant = uuid5(NAMESPACE_URL, f"relayledger/{profile.name}/{label}")
+                db.execute(
+                    """
+                    INSERT INTO sender.memberships(tenant_id,principal_id,role)
+                    VALUES (%s,%s,%s) ON CONFLICT(tenant_id,principal_id) DO NOTHING
+                """,
+                    (tenant, principal, role),
+                )
 
 
 def main() -> None:

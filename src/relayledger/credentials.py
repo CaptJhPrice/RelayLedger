@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Literal
@@ -42,6 +43,17 @@ def resolve_secret(
 ) -> bytes:
     if re.fullmatch(r"[A-Za-z0-9_-]{1,100}", reference) is None:
         raise invalid_signature()
+    individual = (
+        profile.credential_path.parent / f"{profile.name}-secrets" / direction / f"{reference}.key"
+    )
+    if individual.is_file():
+        try:
+            value = bytes.fromhex(individual.read_text(encoding="ascii"))
+            if len(value) < 32:
+                raise ValueError("Short secret")
+            return value
+        except (OSError, ValueError) as exc:
+            raise WireError("credential_unavailable", 503, "Credential unavailable") from exc
     path = profile.credential_path.with_suffix(f".{direction}.json")
     try:
         secrets = json.loads(path.read_text(encoding="utf-8"))
@@ -81,3 +93,14 @@ async def reserve_nonce(
     )
     if result.scalar_one_or_none() is None:
         raise WireError("nonce_reused", 401, "Signed request already used")
+
+
+def provision_ingest_secret(profile: Profile, reference: str) -> str:
+    if re.fullmatch(r"[A-Za-z0-9_-]{1,100}", reference) is None:
+        raise ValueError("Invalid secret reference")
+    directory = profile.credential_path.parent / f"{profile.name}-secrets" / "ingest"
+    directory.mkdir(parents=True, exist_ok=True)
+    value = secrets.token_hex(32)
+    with (directory / f"{reference}.key").open("x", encoding="ascii") as file:
+        file.write(value)
+    return value

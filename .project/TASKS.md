@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P06-009 • 2026-12-21T15:27:32+00:00. Task transitions below.
+Checkpoint P07-002 • 2026-12-21T15:35:15+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -236,11 +236,11 @@ Checkpoint P06-009 • 2026-12-21T15:27:32+00:00. Task transitions below.
 
 - Dependencies — RL-06-04
 - Acceptance — Logout, CSRF, revoked role, last admin and key overlap cases verified
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/auth/ tests/security/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement sessions, membership, keys, rotation and audit. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:35:15+00:00. Three real console auth cases passed after project-local private ACL protection. Session/CSRF, two-tenant membership, revocation, last admin and key overlap/revoke verified. DB head 0012.
+- Remaining — None.
 
 ## RL-07-02 • Enforce scoped SQL, RLS, fixed local destinations and safe rendering
 

@@ -301,3 +301,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-06-04: VERIFIED. Full current gate exit 0: 84 pytest passed in 50.59 seconds, Ruff format/lint and mypy passed; no failures/skips. Manifest hash recorded. Phase 6 core lifecycle complete.
 - Previous HEAD: b524062. Branch: main.
 - Next: RL-07-01. Implement scoped console sessions, CSRF, memberships, key lifecycle and audits.
+
+## P07-001 • 2026-12-21T15:27:38+00:00
+
+- RL-07-01: IN_PROGRESS. Phase 6 full 84-test gate passed and pushed. Implementing console security and tenancy.
+- Previous HEAD: b150bc4. Branch: main.
+- Next: RL-07-01. Add principal/member/session tables and explicit session authorization and lifecycle operations.
+
+## P07-002 • 2026-12-21T15:35:15+00:00
+
+- RL-07-01: VERIFIED. Three real console auth cases passed after project-local private ACL protection. Session/CSRF, two-tenant membership, revocation, last admin and key overlap/revoke verified. DB head 0012.
+- Previous HEAD: b150bc4. Branch: main.
+- Next: RL-07-02. Enforce scoped console queries and security controls; verify tenant policies and fixed local transport.

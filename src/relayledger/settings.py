@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RL_", extra="ignore")
     profile: Literal["demo", "test", "baseline", "candidate", "migration", "queue"]
     api_port: int = Field(default=8000, ge=1024, le=65535)
+    web_port: int = Field(default=5173, ge=1024, le=65535)
     sink_port: int = Field(default=8001, ge=1024, le=65535)
     proxy_port: int = Field(default=8002, ge=1024, le=65535)
     worker_concurrency: int = Field(default=2, ge=1, le=4)

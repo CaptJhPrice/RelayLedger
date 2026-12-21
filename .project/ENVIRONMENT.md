@@ -27,3 +27,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - Confirmed owner-approved named GitHub repository PRIVATE. origin main matched local commit 24005b2 after first push. No workflows or deployment configured.
 
 - Demo/test migration 0005_receiver, receiver role and independent receipt/booking schemas. Existing signing material copied into distinct ignored ingest and delivery stores; prior ignored signing file preserved for recovery.
+
+- Private project-local ACLs restricted to current owner and SYSTEM (no global changes); profile console credential file verified inherited only two allow grants. Demo/test/queue synthetic console accounts seeded; secrets ignored and never printed.
