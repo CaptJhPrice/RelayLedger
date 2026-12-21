@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P10-007 • 2026-12-21T19:19:26+00:00. Task transitions below.
+Checkpoint P10-009 • 2026-12-21T19:26:55+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -356,11 +356,11 @@ Checkpoint P10-007 • 2026-12-21T19:19:26+00:00. Task transitions below.
 
 - Dependencies — RL-10-03
 - Acceptance — Forbidden direct links and invalid changes rejected, valid changes persist
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/features/admin/ web/tests/admin/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-04`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement tenant, audit, API and settings journeys. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T19:26:55+00:00. Registry passed: 14 real DB security tests, 3 actual Chromium journeys, production build and static checks. Tenant, membership, key rotation, audit/filter/export and direct denial proven.
+- Remaining — None.
 
 ## RL-10-05 • Review shared states and responsive design
 

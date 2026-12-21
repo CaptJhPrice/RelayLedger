@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import csv
+import io
 from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
@@ -20,6 +22,7 @@ from relayledger.auth import (
     require_tenant_role,
 )
 from relayledger.credentials import set_tenant
+from relayledger.policies import safe_csv_cell
 from relayledger.settings import Settings
 from relayledger.signing import WireError
 from relayledger.wire import Identifier
@@ -349,20 +352,110 @@ def admin_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
             )
             return await route_snapshot(connection, tenant_id, route_id)
 
-    @router.get("/audit", response_model=list[AuditInfo])
-    async def audit_list(
-        request: Request, tenant_id: UUID, limit: int = Query(25, ge=1, le=100)
+    async def audit_rows(
+        request: Request,
+        tenant_id: UUID,
+        actor_id: UUID | None,
+        target_id: UUID | None,
+        reason: str | None,
+        date_from: datetime | None,
+        date_to: datetime | None,
+        before_at: datetime | None,
+        before_id: int | None,
+        limit: int,
     ) -> list[AuditInfo]:
         actor = await request_actor(engine, request, settings)
+        clauses = ["tenant_id=:tenant"]
+        params: dict[str, object] = {"tenant": tenant_id, "limit": limit}
+        for field, value in (("actor_id", actor_id), ("target_id", target_id)):
+            if value is not None:
+                clauses.append(f"{field}=:{field}")
+                params[field] = value
+        if reason:
+            clauses.append("strpos(lower(reason),lower(:reason))>0")
+            params["reason"] = reason
+        for field, instant, operator in (
+            ("date_from", date_from, ">="),
+            ("date_to", date_to, "<="),
+        ):
+            if instant:
+                if instant.tzinfo is None:
+                    raise WireError("invalid_date_range", 400, "Date must include timezone")
+                clauses.append(f"recorded_at{operator}:{field}")
+                params[field] = instant
+        if date_from and date_to and date_from > date_to:
+            raise WireError("invalid_date_range", 400, "Invalid date range")
+        if (before_at is None) != (before_id is None):
+            raise WireError("invalid_cursor", 400, "Expected audit cursor")
+        if before_at is not None:
+            if before_at.tzinfo is None:
+                raise WireError("invalid_cursor", 400, "Invalid audit cursor")
+            clauses.append("(recorded_at,id)<(:before_at,:before_id)")
+            params.update(before_at=before_at, before_id=before_id)
         async with engine.begin() as connection:
             await require_tenant_role(connection, actor, tenant_id, "admin")
             result = await connection.execute(
-                text("""
-                SELECT id,actor_id,action,target_id,reason,request_id,recorded_at FROM sender.audit
-                WHERE tenant_id=:tenant ORDER BY recorded_at DESC,id DESC LIMIT :limit
-            """),
-                {"tenant": tenant_id, "limit": limit},
+                text(
+                    """
+                SELECT id,actor_id,action,target_id,reason,request_id,recorded_at FROM sender.audit WHERE
+            """
+                    + " AND ".join(clauses)
+                    + " ORDER BY recorded_at DESC,id DESC LIMIT :limit"
+                ),
+                params,
             )
             return [AuditInfo.model_validate(dict(row)) for row in result.mappings()]
+
+    @router.get("/audit", response_model=list[AuditInfo])
+    async def audit_list(
+        request: Request,
+        tenant_id: UUID,
+        limit: int = Query(25, ge=1, le=100),
+        actor_id: UUID | None = None,
+        target_id: UUID | None = None,
+        reason: str | None = Query(None, max_length=256),
+        date_from: datetime | None = None,
+        date_to: datetime | None = None,
+        before_at: datetime | None = None,
+        before_id: int | None = None,
+    ) -> list[AuditInfo]:
+        return await audit_rows(
+            request,
+            tenant_id,
+            actor_id,
+            target_id,
+            reason,
+            date_from,
+            date_to,
+            before_at,
+            before_id,
+            limit,
+        )
+
+    @router.get("/audit/export.csv", response_class=Response)
+    async def audit_export(
+        request: Request,
+        tenant_id: UUID,
+        actor_id: UUID | None = None,
+        target_id: UUID | None = None,
+        reason: str | None = Query(None, max_length=256),
+        date_from: datetime | None = None,
+        date_to: datetime | None = None,
+    ) -> Response:
+        rows = await audit_rows(
+            request, tenant_id, actor_id, target_id, reason, date_from, date_to, None, None, 1000
+        )
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        columns = ["id", "actor_id", "action", "target_id", "reason", "request_id", "recorded_at"]
+        writer.writerow(columns)
+        for row in rows:
+            values = row.model_dump()
+            writer.writerow([safe_csv_cell(str(values[column])) for column in columns])
+        return Response(
+            buffer.getvalue(),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="relayledger-audit.csv"'},
+        )
 
     return router

@@ -11,9 +11,11 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
     Record<string, unknown>
   > | null>(null);
   const [error, setError] = useState(false);
+  const [revision, setRevision] = useState(0);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
+    setError(false);
     fetch("/openapi.json", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("API unavailable");
@@ -26,7 +28,7 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
         if (!controller.signal.aborted) setError(true);
       });
     return () => controller.abort();
-  }, []);
+  }, [revision]);
   const example =
     '{"event_id":"evt_demo_1","type":"booking.created","schema_version":1,"occurred_at":"2026-12-21T08:00:00Z","data":{"booking_ref":"B-1","check_in":"2027-02-01","check_out":"2027-02-03","guest_ref":"fictional-1"}}';
   async function copy() {
@@ -75,24 +77,66 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
       </section>
       <section className="panel">
         <div className="panel-header">
+          <h2>Signing a local request</h2>
+        </div>
+        <p>
+          The native producer reads the local profile key, computes SHA-256 over
+          the exact request bytes and creates a fresh HMAC signature for each
+          submission.
+        </p>
+        <pre className="code-block">
+          {
+            ".\\.venv\\Scripts\\python.exe -m tools.producer --profile demo --event-id evt_demo_1"
+          }
+        </pre>
+        <dl className="detail-list">
+          <dt>Canonical input</dt>
+          <dd>
+            v1, purpose, method, path, key ID, Unix timestamp, nonce, body
+            SHA-256 (newline separated)
+          </dd>
+          <dt>202</dt>
+          <dd>Durably accepted event and jobs</dd>
+          <dt>200</dt>
+          <dd>Existing acceptance or authorized status read</dd>
+          <dt>401 / 403</dt>
+          <dd>Authentication or authorization denied</dd>
+          <dt>409</dt>
+          <dd>Conflicting identity, route or version</dd>
+          <dt>429 / 503</dt>
+          <dd>
+            Rate limit or temporary unavailability. Observe retry guidance.
+          </dd>
+        </dl>
+      </section>
+      <section className="panel">
+        <div className="panel-header">
           <h2>Endpoint inventory</h2>
         </div>
         {error ? (
-          <ErrorState message="OpenAPI schema unavailable." />
+          <ErrorState
+            message="OpenAPI schema unavailable."
+            retry={() => setRevision((value) => value + 1)}
+          />
         ) : paths === null ? (
           <Loading />
         ) : (
           <div className="endpoint-list">
             {Object.entries(paths).map(([path, methods]) => (
-              <div key={path}>
-                <span className="method">
-                  {Object.keys(methods)
-                    .filter((method) => method !== "parameters")
-                    .join(" / ")
-                    .toUpperCase()}
-                </span>
-                <code>{path}</code>
-              </div>
+              <details key={path} className="attempt-card">
+                <summary>
+                  <span className="method">
+                    {Object.keys(methods)
+                      .filter((method) => method !== "parameters")
+                      .join(" / ")
+                      .toUpperCase()}
+                  </span>
+                  <code>{path}</code>
+                </summary>
+                <pre className="code-block">
+                  {JSON.stringify(methods, null, 2)}
+                </pre>
+              </details>
             ))}
           </div>
         )}

@@ -3,6 +3,9 @@ import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Webhook,
+  Users,
+  ScrollText,
+  Settings,
   ServerCog,
   Layers,
   AlertTriangle,
@@ -60,6 +63,14 @@ const navigation = [
       { to: "/workers", label: "Workers", icon: ServerCog },
       { to: "/queues", label: "Queues", icon: Layers },
       { to: "/dead-letters", label: "Dead letters", icon: AlertTriangle },
+    ],
+  },
+  {
+    heading: "Administration",
+    items: [
+      { to: "/tenants", label: "Tenants", icon: Users },
+      { to: "/audit", label: "Audit", icon: ScrollText },
+      { to: "/settings", label: "Settings", icon: Settings },
     ],
   },
   {

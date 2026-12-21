@@ -465,3 +465,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-10-03: VERIFIED. Registry passed: 4 DB tests and real Chromium operations journey; production build and format/lint passed. Actual single replay and audit verified.
 - Previous HEAD: 8326a2c. Branch: main.
 - Next: RL-10-04. Implement scoped tenant membership, credential and route settings controls; filtered audit and offline API signing documentation; verify forbidden and persisting changes.
+
+## P10-008 • 2026-12-21T19:19:34+00:00
+
+- RL-10-04: IN_PROGRESS. RL-10-03 operations verified and committed d76295b.
+- Previous HEAD: d76295b. Branch: main.
+- Next: RL-10-04. Implement tenants, audit, route and theme settings and actual signing examples; test persistent updates and denied direct URLs.
+
+## P10-009 • 2026-12-21T19:26:55+00:00
+
+- RL-10-04: VERIFIED. Registry passed: 14 real DB security tests, 3 actual Chromium journeys, production build and static checks. Tenant, membership, key rotation, audit/filter/export and direct denial proven.
+- Previous HEAD: d76295b. Branch: main.
+- Next: RL-10-05. Capture and review all implemented non-lab routes at 360/768/1440 CSS pixels, light/dark, keyboard and axe; repair findings.

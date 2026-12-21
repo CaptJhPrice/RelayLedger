@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -186,13 +187,56 @@ def cleanup(event_id: str) -> None:
         db.execute("DELETE FROM sink.receipts WHERE tenant_id=%s AND external_event_id=%s", params)
 
 
+def cleanup_tenant(slug: str) -> None:
+    if not slug.startswith("ui-tenant-") or len(slug) != 28:
+        raise ValueError("Expected an owned UI tenant slug")
+    profile = Profile("test")
+    with profile.connect("migrator") as db:
+        tenant = db.execute("SELECT id FROM sender.tenants WHERE slug=%s", (slug,)).fetchone()
+        if tenant is None:
+            return
+        params = (tenant[0],)
+        secrets = db.execute(
+            "SELECT secret_ref FROM sender.credentials WHERE tenant_id=%s", params
+        ).fetchall()
+        count = db.execute(
+            "SELECT count(*) FROM sender.events WHERE tenant_id=%s", params
+        ).fetchone()
+        if count is None or count[0]:
+            raise RuntimeError("UI tenant contains events; manual investigation required")
+        if any(re.fullmatch(r"k-[0-9a-f]{32}", reference) is None for (reference,) in secrets):
+            raise ValueError("Unexpected credential reference")
+        for table in (
+            "signed_requests",
+            "credentials",
+            "audit",
+            "memberships",
+            "scheduler",
+            "limits",
+        ):
+            db.execute(f"DELETE FROM sender.{table} WHERE tenant_id=%s", params)
+        db.execute("DELETE FROM sender.tenants WHERE id=%s", params)
+    for (reference,) in secrets:
+        (profile.credential_path.parent / "test-secrets" / "ingest" / f"{reference}.key").unlink(
+            missing_ok=True
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("submit", "cleanup"))
-    parser.add_argument("--event-id", required=True)
+    parser.add_argument("action", choices=("submit", "cleanup", "cleanup-tenant"))
+    parser.add_argument("--event-id")
+    parser.add_argument("--slug")
     parser.add_argument("--deliver", action="store_true")
     parser.add_argument("--outcome", choices=("dead", "retry_wait"))
     args = parser.parse_args()
+    if args.action == "cleanup-tenant":
+        if args.slug is None:
+            parser.error("--slug required")
+        cleanup_tenant(args.slug)
+        return
+    if args.event_id is None:
+        parser.error("--event-id required")
     if args.action == "submit":
         print(json.dumps(submit(args.event_id, args.deliver, args.outcome)))
     else:
