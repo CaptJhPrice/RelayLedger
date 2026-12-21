@@ -163,3 +163,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-03-02: VERIFIED. 5 actual transactional tests passed; 2 migration and 18 signing regression checks also passed. Test/demo at 0004_delivery_queue.
 - Previous HEAD: c7ea64a. Branch: main.
 - Next: RL-03-03. Expose real HTTP acceptance/status, safe errors, local seed and producer.
+
+## P03-005 • 2026-12-21T14:57:01+00:00
+
+- RL-03-03: IN_PROGRESS. Atomic ingestion tested. Exposing signed HTTP endpoint and status, adding fixture provisioning and producer.
+- Previous HEAD: 929d340. Branch: main.
+- Next: RL-03-03. Implement routes, error mapping and contract tests.
+
+## P03-006 • 2026-12-21T15:01:31+00:00
+
+- RL-03-03: VERIFIED. HTTP contract test real PostgreSQL and managed producer CLI succeeded, 202 then 200 duplicate then 200 status. Current regression 33 passed. Demo/test schema 0004, seed tenants present.
+- Previous HEAD: 929d340. Branch: main.
+- Next: RL-04-01. Implement isolated receiver signing and independent receipt schema.

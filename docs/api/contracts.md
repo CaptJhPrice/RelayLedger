@@ -13,3 +13,27 @@ Worker delivers original bytes to /internal/v1/bookings, purpose deliver, receiv
 Console session authorizes role for every scoped action. Replay accepts expected_version, reason and Idempotency-Key; same command returns prior result, different command at a stale version returns 409. Errors carry code, message, request_id, retryable and optional field_errors. Cursor pages use accepted_at and id with tenant filter.
 
 All examples are plans until implementation and contract tests run.
+
+## Executable signed producer
+
+After bootstrapping and upgrading the demo profile, run the local sender:
+
+```powershell
+.\.venv\Scripts\python.exe tools/rl.py seed --profile demo
+.\.venv\Scripts\python.exe tools/rl.py start --profile demo
+```
+
+In a second terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.producer --profile demo --event-id evt_example_1
+.\.venv\Scripts\python.exe -m tools.producer --profile demo --event-id evt_example_1
+```
+
+The first submission of a new ID returns 202 when its event and job commit. The next returns 200, same reference, duplicate true and zero jobs. The stored job remains ready until workers are implemented. Copy its event_ref into:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.producer --profile demo --status-ref <event_ref>
+```
+
+The signed GET purpose is status and path /api/v1/events/{event_ref}/status with empty-body SHA256. Re-sign each transport request with a new nonce. The producer uses original deterministic bytes and local private signing material. A 409 means conflicting bytes or missing active route; a 429 means bounded request/backlog capacity. OpenAPI includes strict event schema, signing header parameters and response examples.

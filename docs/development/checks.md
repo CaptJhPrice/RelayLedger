@@ -32,3 +32,5 @@ RL-02-03: bootstrap and migrate test profile, then tools/rl.py check RL-02-03 ex
 RL-03-01: test profile migrated, tools/rl.py check RL-03-01 exercises signing, strict request body and real nonce race.
 
 RL-03-02: tools/rl.py check RL-03-02 runs real five-case transaction suite. Test and demo profiles use 0004_delivery_queue.
+
+RL-03-03: bootstrap/migrate/seed test then check RL-03-03 exercises signed HTTP ingestion and status with real PostgreSQL. Actual loopback CLI smoke additionally recorded.

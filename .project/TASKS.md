@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P03-004 • 2026-12-21T14:56:59+00:00. Task transitions below.
+Checkpoint P03-006 • 2026-12-21T15:01:31+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -126,11 +126,11 @@ Checkpoint P03-004 • 2026-12-21T14:56:59+00:00. Task transitions below.
 
 - Dependencies — RL-03-02
 - Acceptance — Verify 202 only after commit, same identity retry 200, changed bytes 409 and OpenAPI examples
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/api/ tools/producer.py tests/contract/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-03-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build status, error mapping, correlation and sample producer. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:01:31+00:00. HTTP contract test real PostgreSQL and managed producer CLI succeeded, 202 then 200 duplicate then 200 status. Current regression 33 passed. Demo/test schema 0004, seed tenants present.
+- Remaining — None.
 
 ## RL-04-01 • Implement separate sink process, mapped signing key and receipt constraints
 

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-03-03": ((PY, "-m", "pytest", "tests/contract/test_events.py"),),
     "RL-03-02": ((PY, "-m", "pytest", "tests/integration/test_ingest.py"),),
     "RL-03-01": ((PY, "-m", "pytest", "tests/unit/test_signing.py"),),
     "RL-02-03": ((PY, "-m", "pytest", "tests/integration/test_health.py"),),
@@ -78,7 +79,11 @@ def main() -> int:
     status = commands.add_parser("status")
     status.add_argument("--profile", choices=PROFILES, required=True)
     status.add_argument("--port", type=int, default=8000)
+    seed = commands.add_parser("seed")
+    seed.add_argument("--profile", choices=PROFILES, required=True)
     args = parser.parse_args()
+    if args.command == "seed":
+        return execute((PY, "-m", "tools.seed", "--profile", args.profile))
     if args.command == "start":
         print("Sender API foreground; use a second terminal for health/status; Ctrl+C to stop.")
         return execute(

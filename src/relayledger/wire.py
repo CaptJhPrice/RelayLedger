@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal, Self
 
@@ -45,7 +46,13 @@ class BookingEvent(BaseModel):
     @field_validator("occurred_at", mode="before")
     @classmethod
     def parse_utc(cls, value: object) -> datetime:
-        if not isinstance(value, str) or "T" not in value or not value.endswith("Z"):
+        if (
+            not isinstance(value, str)
+            or re.fullmatch(
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?Z", value
+            )
+            is None
+        ):
             raise ValueError("Expected UTC ISO instant ending in Z")
         if len(value) < 20 or len(value) > 27:
             raise ValueError("Invalid instant length")
