@@ -22,6 +22,7 @@ TRANSIENT_ERRORS = frozenset(
         "invalid_receipt",
         "dispatch_already_recorded",
         "stale_lease",
+        "lease_expired",
     }
 )
 

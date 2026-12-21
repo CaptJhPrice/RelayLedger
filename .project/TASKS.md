@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P06-002 • 2026-12-21T15:19:39+00:00. Task transitions below.
+Checkpoint P06-004 • 2026-12-21T15:22:47+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -206,11 +206,11 @@ Checkpoint P06-002 • 2026-12-21T15:19:39+00:00. Task transitions below.
 
 - Dependencies — RL-06-01
 - Acceptance — Crash around claim, dispatch and commit, race two reapers and reject stale completion
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/reaper.py tests/recovery/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Run reclaim loop and crash barriers. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:22:47+00:00. 3 actual crash/reclaim tests passed including exit after claim, two-reaper race and old ACK, exit after committed receipt and single reservation after replacement. No child processes remain.
+- Remaining — None.
 
 ## RL-06-03 • Add DLQ and command-idempotent audited replay
 

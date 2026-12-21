@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from relayledger.queue import claim_one
+from relayledger.reaper import reclaim_expired
 from relayledger.retry import decide
 from relayledger.settings import Settings
 from relayledger.worker.dispatch import delivery_client, dispatch
@@ -49,6 +50,17 @@ class Worker:
                 # guessed or retried as an unbounded network operation.
                 await self.idle()
 
+    async def reap(self) -> None:
+        while not self.draining.is_set():
+            try:
+                await reclaim_expired(self.engine, self.boot_id)
+            except SQLAlchemyError:
+                pass
+            try:
+                await asyncio.wait_for(self.draining.wait(), timeout=1)
+            except TimeoutError:
+                pass
+
     async def run(self) -> None:
         async with (
             delivery_client(self.settings.worker_concurrency) as client,
@@ -58,6 +70,7 @@ class Worker:
                 group.create_task(self.slot(client))
                 for _ in range(self.settings.worker_concurrency)
             ]
+            group.create_task(self.reap())
             await self.draining.wait()
             try:
                 async with asyncio.timeout(15):

@@ -259,3 +259,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-06-01: VERIFIED. 36 retry, clock, backpressure and real schedule tests passed, no fails/skips. Retry horizon and bounded attempts documented.
 - Previous HEAD: 472a437. Branch: main.
 - Next: RL-06-02. Implement automatic expiry reaper and prove crash/reclaim/stale acknowledgment races.
+
+## P06-003 • 2026-12-21T15:19:41+00:00
+
+- RL-06-02: IN_PROGRESS. Verified retry policy. Implementing expiry recovery and process crash tests.
+- Previous HEAD: 8da024f. Branch: main.
+- Next: RL-06-02. Implement reaper, actual child exit barriers and recovery tests.
+
+## P06-004 • 2026-12-21T15:22:47+00:00
+
+- RL-06-02: VERIFIED. 3 actual crash/reclaim tests passed including exit after claim, two-reaper race and old ACK, exit after committed receipt and single reservation after replacement. No child processes remain.
+- Previous HEAD: 8da024f. Branch: main.
+- Next: RL-06-03. Implement durable DLQ view and audited command-idempotent replay.

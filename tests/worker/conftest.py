@@ -3,7 +3,7 @@
 import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import text
@@ -19,6 +19,15 @@ from tools.producer import booking_bytes
 
 
 @dataclass
+class QueueFixture:
+    profile: Profile
+    owner: AsyncEngine
+    worker: AsyncEngine
+    event_id: str
+    event_ref: UUID
+
+
+@dataclass
 class WorkerFixture:
     profile: Profile
     owner: AsyncEngine
@@ -27,7 +36,7 @@ class WorkerFixture:
 
 
 @pytest.fixture
-async def worker_fixture() -> AsyncIterator[WorkerFixture]:
+async def queued_fixture() -> AsyncIterator[QueueFixture]:
     profile = Profile("queue")
     owner, api, worker = (
         make_engine(profile, "migrator"),
@@ -47,9 +56,7 @@ async def worker_fixture() -> AsyncIterator[WorkerFixture]:
         body = booking_bytes(event_id)
         headers = SignedHeaders(credential.key_id, int(time.time()), uuid4().hex, "unused")
         accepted = await accept_event(api, credential, headers, body, parse_event(body), uuid4())
-        claim = await claim_one(worker, uuid4())
-        assert claim is not None and claim.event_ref == accepted.event_ref
-        yield WorkerFixture(profile, owner, worker, claim)
+        yield QueueFixture(profile, owner, worker, event_id, accepted.event_ref)
     finally:
         async with owner.begin() as connection:
             for table in ("late_observations", "attempts", "transitions"):
@@ -74,6 +81,27 @@ async def worker_fixture() -> AsyncIterator[WorkerFixture]:
                 text("DELETE FROM sender.events WHERE external_event_id=:event"),
                 {"event": event_id},
             )
+            for table in ("observations", "reservations"):
+                await connection.execute(
+                    text(f"""
+                    DELETE FROM sink.{table} c USING sink.receipts r
+                    WHERE (c.tenant_id,c.receipt_id)=(r.tenant_id,r.receipt_id)
+                      AND r.external_event_id=:event
+                """),
+                    {"event": event_id},
+                )
+            await connection.execute(
+                text("DELETE FROM sink.receipts WHERE external_event_id=:event"),
+                {"event": event_id},
+            )
         await worker.dispose()
         await api.dispose()
         await owner.dispose()
+
+
+@pytest.fixture
+async def worker_fixture(queued_fixture: QueueFixture) -> AsyncIterator[WorkerFixture]:
+    f = queued_fixture
+    claim = await claim_one(f.worker, uuid4())
+    assert claim is not None and claim.event_ref == f.event_ref
+    yield WorkerFixture(f.profile, f.owner, f.worker, claim)
