@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P02-006 • 2026-12-21T14:49:01+00:00. Task transitions below.
+Checkpoint P02-008 • 2026-12-21T14:49:51+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -96,11 +96,11 @@ Checkpoint P02-006 • 2026-12-21T14:49:01+00:00. Task transitions below.
 
 - Dependencies — RL-02-03
 - Acceptance — Confirm authenticated owner, PRIVATE visibility and safe first push or record remote blocker
-- Status — TODO
+- Status — IMPLEMENTED
 - Paths — .github/ CONTRIBUTING.md SECURITY.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-04`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Configure private remote and community files. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:49:51+00:00. Private repository created and gh repo view confirmed intended owner and PRIVATE. History path and credential pattern scan clean; first push pending.
+- Remaining — Commit community docs, push and verify matching remote head.
 
 ## RL-03-01 • Implement signed byte contract, timestamp, nonce and payload bounds
 
