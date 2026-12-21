@@ -191,10 +191,6 @@ def console_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
     async def me(request: Request) -> Me:
         return await me_view(await actor_for(request))
 
-    @router.get("/tenants", response_model=list[Membership])
-    async def visible_tenants(request: Request) -> list[Membership]:
-        return (await me_view(await actor_for(request))).memberships
-
     @router.get("/tenants/{tenant_id}/members", response_model=list[MemberInfo])
     async def members(tenant_id: UUID, request: Request) -> list[MemberInfo]:
         actor = await actor_for(request)

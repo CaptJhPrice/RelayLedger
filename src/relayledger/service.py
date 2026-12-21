@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response, status
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -33,7 +33,8 @@ def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
     app = FastAPI(
         title=title,
         version="0.1.0",
-        docs_url="/docs",
+        docs_url=None,
+        redoc_url=None,
         openapi_url="/openapi.json",
         lifespan=lifespan,
     )
@@ -46,6 +47,13 @@ def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
         request.state.request_id = uuid4()
         response = await call_next(request)
         response.headers["X-Request-Id"] = str(request.state.request_id)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        )
         return response
 
     def error_response(request: Request, error: WireError) -> JSONResponse:
@@ -79,6 +87,12 @@ def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, error: RequestValidationError) -> JSONResponse:
         return error_response(request, WireError("invalid_request", 422, "Invalid request"))
+
+    @app.get("/docs", response_class=HTMLResponse, include_in_schema=False)
+    async def docs() -> HTMLResponse:
+        return HTMLResponse(
+            "<!doctype html><html lang='en'><head><meta charset='utf-8'><title>RelayLedger API</title></head><body><main><h1>RelayLedger API contract</h1><p><a href='/openapi.json'>OpenAPI JSON schema</a></p></main></body></html>"
+        )
 
     @app.get("/health/live", response_model=Health)
     async def live() -> Health:

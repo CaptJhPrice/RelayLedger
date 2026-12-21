@@ -138,9 +138,29 @@ async def authenticate_session(connection: AsyncConnection, request: Request) ->
     )
 
 
+async def recheck_actor(connection: AsyncConnection, actor: Actor) -> None:
+    valid = await connection.execute(
+        text("""
+        SELECT 1 FROM sender.sessions s JOIN sender.principals p ON p.id=s.principal_id
+          WHERE s.token_hash=:token AND s.principal_id=:principal AND p.state='active'
+          AND p.platform_admin=:platform
+          AND revoked_at IS NULL AND expires_at>clock_timestamp()
+          AND last_seen_at>clock_timestamp()-interval '30 minutes'
+    """),
+        {
+            "token": actor.token_hash,
+            "principal": actor.principal_id,
+            "platform": actor.platform_admin,
+        },
+    )
+    if valid.scalar_one_or_none() is None:
+        raise unauthorized()
+
+
 async def require_tenant_role(
     connection: AsyncConnection, actor: Actor, tenant_id: UUID, minimum: str
 ) -> str:
+    await recheck_actor(connection, actor)
     await set_tenant(connection, tenant_id)
     result = await connection.execute(
         text("""
@@ -166,16 +186,6 @@ async def lock_admin(connection: AsyncConnection, actor: Actor, tenant_id: UUID)
     if result.scalar_one_or_none() is None:
         raise WireError("not_found", 404, "Tenant not found")
     await require_tenant_role(connection, actor, tenant_id, "admin")
-    valid = await connection.execute(
-        text("""
-        SELECT 1 FROM sender.sessions WHERE token_hash=:token AND principal_id=:principal
-          AND revoked_at IS NULL AND expires_at>clock_timestamp()
-          AND last_seen_at>clock_timestamp()-interval '30 minutes'
-    """),
-        {"token": actor.token_hash, "principal": actor.principal_id},
-    )
-    if valid.scalar_one_or_none() is None:
-        raise unauthorized()
 
 
 async def audit(
@@ -201,3 +211,13 @@ async def audit(
             "request": request_id,
         },
     )
+
+
+async def request_actor(
+    engine: AsyncEngine, request: Request, settings: Settings, *, mutation: bool = False
+) -> Actor:
+    async with engine.begin() as connection:
+        actor = await authenticate_session(connection, request)
+    if mutation:
+        check_csrf(request, actor, settings)
+    return actor

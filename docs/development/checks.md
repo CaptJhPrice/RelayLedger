@@ -56,3 +56,5 @@ RL-06-03: check RL-06-03 exercises scoped durable DLQ, audited replay command ra
 RL-06-04: check RL-06-04 runs Ruff format/lint, mypy and the complete current pytest suite. tools/rl.py verify --suite full additionally invokes the locked toolchain checks.
 
 RL-07-01: migrate/seed test profile then check RL-07-01 verifies login, logout/revoked token, CSRF, scoped admin roles, membership revocation/last admin, key rotation overlap and revoke.
+
+RL-07-02: check RL-07-02 executes tenant isolation, safe exports, platform and route admin, RLS, fixed transport/redirect/proxy, scoped replay and real migration tests.

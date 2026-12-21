@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P07-002 • 2026-12-21T15:35:15+00:00. Task transitions below.
+Checkpoint P07-004 • 2026-12-21T15:42:35+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -246,11 +246,11 @@ Checkpoint P07-002 • 2026-12-21T15:35:15+00:00. Task transitions below.
 
 - Dependencies — RL-07-01
 - Acceptance — Connection reuse, hidden ID, export, redirect, proxy and cross-tenant negative cases pass
-- Status — TODO
+- Status — VERIFIED
 - Paths — migrations/ src/relayledger/policies/ tests/security/test_isolation.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-07-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Enforce scoped SQL, RLS, fixed local destinations and safe rendering. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:42:35+00:00. 16 scoped resource, authorization, RLS, export, approved-route, proxy/redirect and migration tests passed; session rechecked at resource access. DB head 0013.
+- Remaining — None.
 
 ## RL-07-03 • Implement quota locks and fair turn scheduling after safety gate
 

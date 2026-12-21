@@ -313,3 +313,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-07-01: VERIFIED. Three real console auth cases passed after project-local private ACL protection. Session/CSRF, two-tenant membership, revocation, last admin and key overlap/revoke verified. DB head 0012.
 - Previous HEAD: b150bc4. Branch: main.
 - Next: RL-07-02. Enforce scoped console queries and security controls; verify tenant policies and fixed local transport.
+
+## P07-003 • 2026-12-21T15:35:17+00:00
+
+- RL-07-02: IN_PROGRESS. Console authentication verified. Enforcing scoped console resources, RLS and safe target/export controls.
+- Previous HEAD: 44b9813. Branch: main.
+- Next: RL-07-02. Implement resource queries and authorization tests, explicit loopback and rendering headers.
+
+## P07-004 • 2026-12-21T15:42:35+00:00
+
+- RL-07-02: VERIFIED. 16 scoped resource, authorization, RLS, export, approved-route, proxy/redirect and migration tests passed; session rechecked at resource access. DB head 0013.
+- Previous HEAD: 44b9813. Branch: main.
+- Next: RL-07-03. Implement fair tenant scheduling and token buckets with real contention and crash capacity checks.

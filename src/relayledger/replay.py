@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from uuid import UUID
 
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from relayledger.credentials import resolve_secret, set_tenant
 from relayledger.profiles import Profile
@@ -32,6 +33,7 @@ async def replay_job(
     command_id: UUID,
     expected_version: int,
     reason: str,
+    authorize: Callable[[AsyncConnection], Awaitable[None]] | None = None,
 ) -> ReplayResult:
     if not 1 <= len(reason.strip()) <= 256 or not reason.isprintable() or expected_version < 1:
         raise WireError("invalid_replay", 422, "Invalid replay command")
@@ -62,6 +64,8 @@ async def replay_job(
         )
         if permitted.scalar_one_or_none() is None:
             raise WireError("not_found", 404, "Job not found")
+        if authorize is not None:
+            await authorize(connection)
         existing = await connection.execute(
             text("""
             SELECT job_id,digest,cycle,row_version,audit_id FROM sender.replay_commands
