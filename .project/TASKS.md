@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P05-006 • 2026-12-21T15:17:57+00:00. Task transitions below.
+Checkpoint P06-002 • 2026-12-21T15:19:39+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -196,11 +196,11 @@ Checkpoint P05-006 • 2026-12-21T15:17:57+00:00. Task transitions below.
 
 - Dependencies — RL-05-03
 - Acceptance — Boundary clock, malformed header, overload and excessive delays follow recorded policy
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/retry.py tests/unit/test_retry.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement jitter, Retry-After, classification, backpressure and attempt budget. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:19:39+00:00. 36 retry, clock, backpressure and real schedule tests passed, no fails/skips. Retry horizon and bounded attempts documented.
+- Remaining — None.
 
 ## RL-06-02 • Run reclaim loop and crash barriers
 

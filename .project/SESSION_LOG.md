@@ -247,3 +247,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-05-03: VERIFIED. Three real fence/drain tests passed and actual three-process signed ingestion delivered in one claim with independently one reservation. Managed processes stopped. DB head 0009.
 - Previous HEAD: db13f50. Branch: main.
 - Next: RL-06-01. Verify retry classification, jitter, Retry-After constraints and attempt budget.
+
+## P06-001 • 2026-12-21T15:18:03+00:00
+
+- RL-06-01: IN_PROGRESS. Phase 5 verified and pushed. Validating retry policy including Retry-After and bounded budget.
+- Previous HEAD: 472a437. Branch: main.
+- Next: RL-06-01. Add boundary tests and actual schedule assertions; verify current ingress backpressure.
+
+## P06-002 • 2026-12-21T15:19:39+00:00
+
+- RL-06-01: VERIFIED. 36 retry, clock, backpressure and real schedule tests passed, no fails/skips. Retry horizon and bounded attempts documented.
+- Previous HEAD: 472a437. Branch: main.
+- Next: RL-06-02. Implement automatic expiry reaper and prove crash/reclaim/stale acknowledgment races.

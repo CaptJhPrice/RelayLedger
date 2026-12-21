@@ -40,9 +40,10 @@ def parse_retry_after(raw: str | None, now: datetime) -> float | None:
         return None
     value = raw.strip()
     if value.isascii() and value.isdecimal():
-        if len(value) > 9:
+        digits = value.lstrip("0") or "0"
+        if len(digits) > 9:
             return float("inf")
-        return float(int(value))
+        return float(int(digits))
     try:
         date = parsedate_to_datetime(value)
         if date.tzinfo is None:
@@ -64,6 +65,8 @@ def decide(
     if observation.receipt is not None and observation.error_code is None:
         return Decision("delivered", "receipt_valid", "success", "acknowledged")
     reason = observation.error_code or "unknown"
+    if reason == "http_status" and observation.status_code is not None:
+        reason = f"http_{observation.status_code}"
     transient = reason in TRANSIENT_ERRORS or observation.status_code in TRANSIENT_STATUSES
     if not transient:
         return Decision("dead", reason, "permanent", "uncertain")
