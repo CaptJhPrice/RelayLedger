@@ -64,3 +64,4 @@ RL-07-03: check RL-07-03 runs noisy/quiet fairness, token bucket contention/back
 RL-08-01: bootstrap/migrate/seed lab profile, check RL-08-01 verifies disabled scope, lab role separation, owner state and process ownership.
 
 RL-08-02: check RL-08-02 starts real receiver and bounded loopback proxy with commit-aware lost result and deterministic response schedule.
+\nRL-08-03: check RL-08-03 verifies run manifest/report hashes, complete actual scenario keys and independent DB counts via tools.lab_matrix verify, then runs lab scope, proxy, dependency outage/recovery and revoked-session cached-result tests. Rebuild matrix via tools/rl.py demo <scenario> and tools.lab_matrix collect. Local evidence is required for this expensive gate.

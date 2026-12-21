@@ -367,3 +367,23 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-08-02: VERIFIED. Three actual commit-aware proxy and status schedule tests passed. Independent receipt observed before one downstream close, and re-sign returns same receipt. No orphan children.
 - Previous HEAD: cea75c5. Branch: main.
 - Next: RL-08-03. Automate controlled fault matrix, including full lost-ack worker run and recovery combinations.
+
+## P08-005 • 2026-12-21T15:54:33+00:00
+
+- RL-08-03: IN_PROGRESS. Proxy tests passed. Implement full managed run and additional controlled failure evidence.
+- Previous HEAD: cc0b41c. Branch: main.
+- Next: RL-08-03. Build isolated run driver, independent reconciliation and scenario tests.
+
+- P08-005: managed lab scenario matrix begins; exact commands tools/rl.py demo <scenario>. Each creates unique lab namespace and managed child processes. Safe cancel: Ctrl+C for owned runner and inspect lab.control, sender jobs and managed child state before retry. Report output runs/lab/<run-id>/report.json.
+
+## P08-006 • 2026-12-21T18:26:56+00:00
+
+- RL-08-03: IN_PROGRESS. Resumed from cc0b41c, eight completed manifests and independent DB counts verified; no active lab run or managed child, 13 delivered jobs. Main ahead of origin by 2; active work preserved.
+- Previous HEAD: cc0b41c. Branch: main.
+- Next: RL-08-03. Run remaining eleven scenario schedules, validate matrix, add revoked-session cached-result test; normal profiles upgrade to current head before regression.
+
+## P08-008 • 2026-12-21T18:32:20+00:00
+
+- RL-08-03: VERIFIED. 19 real controlled scenarios reconciled and complete matrix verified; 8 focused tests passed plus one failure-report/teardown regression. No orphan children; demo/test/queue/lab head 0015.
+- Previous HEAD: cc0b41c. Branch: main.
+- Next: RL-09-01. Implement structured redacted trace events and worker health.

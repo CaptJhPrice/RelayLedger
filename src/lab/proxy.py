@@ -168,12 +168,16 @@ class FaultProxy:
             )
             await asyncio.sleep(6)
             return
-        if self.scenario == Scenario.RATE_LIMIT and call == 1:
+        if self.scenario in (Scenario.RATE_LIMIT, Scenario.RATE_LIMIT_RESTART) and call == 1:
             retry_after = str(1 + self.seed % 2)
             await observe(
                 self.journal, self.run_id, "proxy_429", {"call": call, "retry_after": retry_after}
             )
             await self.respond(writer, 429, b'{"code":"synthetic_rate_limit"}', retry_after)
+            return
+        if self.scenario == Scenario.REPLAY_RACE and call <= 5:
+            await observe(self.journal, self.run_id, "proxy_status", {"call": call, "status": 503})
+            await self.respond(writer, 503, b'{"code":"synthetic_error"}')
             return
         if self.scenario == Scenario.SERVER_ERROR and call <= 2:
             status = 500 if call == 1 else 503
@@ -207,7 +211,7 @@ class FaultProxy:
                     "reservation_id": str(receipt.reservation_id),
                 },
             )
-            if self.scenario == Scenario.LOST_ACK and not self.drop_done:
+            if self.scenario in (Scenario.LOST_ACK, Scenario.LOST_ACK_CRASH) and not self.drop_done:
                 self.drop_done = True
                 await observe(
                     self.journal,

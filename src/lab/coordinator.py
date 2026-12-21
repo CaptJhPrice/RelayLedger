@@ -36,6 +36,8 @@ class Scenario(StrEnum):
     ATOMICITY = "atomicity"
     REPLAY_RACE = "replay_race"
     TENANT_CONTENTION = "tenant_contention"
+    LOST_ACK_CRASH = "lost_ack_crash"
+    RATE_LIMIT_RESTART = "rate_limit_restart"
 
 
 class Action(StrEnum):
@@ -244,6 +246,13 @@ class ChildRole(StrEnum):
     RECEIVER = "receiver"
     WORKER = "worker"
     PROXY = "proxy"
+    BARRIER = "barrier"
+
+
+class BarrierStage(StrEnum):
+    CLAIM = "claim"
+    COMMIT = "commit"
+    LOST_ACK = "lost_ack"
 
 
 class OwnedChildren:
@@ -280,7 +289,33 @@ class OwnedChildren:
                 str(self.settings.sink_port),
             ),
         }
+        if role not in commands:
+            raise ValueError("Use explicit managed barrier launch")
         module, *args = commands[role]
+        return self._spawn(role, module, args)
+
+    def launch_barrier(self, stage: BarrierStage) -> subprocess.Popen[bytes]:
+        if not isinstance(stage, BarrierStage):
+            raise TypeError("Unknown crash barrier")
+        return self._spawn(
+            ChildRole.BARRIER,
+            "tools.lab_worker",
+            [
+                "--run-id",
+                str(self.run_id),
+                "--stage",
+                stage.value,
+                "--sink-port",
+                str(self.settings.sink_port),
+                "--proxy-port",
+                str(self.settings.proxy_port),
+            ],
+        )
+
+    def _spawn(self, role: ChildRole, module: str, args: list[str]) -> subprocess.Popen[bytes]:
+        existing = self.children.get(role)
+        if existing is not None and existing.poll() is None:
+            raise ValueError("Role already running")
         process = subprocess.Popen(
             [sys.executable, "-m", module, "--profile", "lab", *args],
             cwd=ROOT,
@@ -304,5 +339,24 @@ class OwnedChildren:
                 process.wait(timeout=5)
 
     def close(self) -> None:
+        failures = []
         for role in reversed(tuple(self.children)):
-            self.stop(role)
+            try:
+                self.stop(role)
+            except (OSError, subprocess.TimeoutExpired):
+                failures.append(role.value)
+        if failures:
+            raise RuntimeError("Owned teardown failed: " + ", ".join(failures))
+
+
+async def finish_run(engine: AsyncEngine, run_id: UUID, owner: UUID, success: bool) -> None:
+    async with engine.begin() as connection:
+        result = await connection.execute(
+            text("""
+            UPDATE lab.control SET status=:status,control_version=control_version+1,updated_at=clock_timestamp()
+            WHERE run_id=:run AND owner_id=:owner AND status IN ('running','paused','created') RETURNING run_id
+        """),
+            {"run": run_id, "owner": owner, "status": "completed" if success else "failed"},
+        )
+        if result.scalar_one_or_none() is None:
+            raise WireError("lab_transition", 409, "Run no longer active")

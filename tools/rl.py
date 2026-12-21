@@ -12,6 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-08-03": (
+        (PY, "-m", "tools.lab_matrix", "verify"),
+        (
+            PY,
+            "-m",
+            "pytest",
+            "tests/lab/test_scope.py",
+            "tests/lab/test_proxy.py",
+            "tests/contract/test_events.py::test_ingestion_dependency_outage_no_false_acceptance_and_recovery",
+            "tests/security/test_isolation.py::test_revoked_membership_cannot_reuse_cached_event",
+        ),
+    ),
     "RL-08-02": ((PY, "-m", "pytest", "tests/lab/test_proxy.py"),),
     "RL-08-01": ((PY, "-m", "pytest", "tests/lab/test_scope.py"),),
     "RL-07-03": (
@@ -131,7 +143,45 @@ def main() -> int:
     seed.add_argument("--profile", choices=PROFILES, required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("--suite", choices=("full",), required=True)
+    demo = commands.add_parser("demo")
+    demo.add_argument(
+        "scenario",
+        choices=(
+            "lost-ack",
+            "network-timeout",
+            "outage",
+            "slow-reply",
+            "duplicates",
+            "rate-limit",
+            "server-error",
+            "crash-after-claim",
+            "crash-after-commit",
+            "lease-expiry",
+            "invalid-signature",
+            "conflicting-id",
+            "restart",
+            "atomicity",
+            "replay-race",
+            "tenant-contention",
+            "lost-ack-crash",
+            "rate-limit-restart",
+        ),
+    )
+    demo.add_argument("--seed", type=int, default=41)
     args = parser.parse_args()
+    if args.command == "demo":
+        return execute(
+            (
+                PY,
+                "-m",
+                "tools.lab_run",
+                "--scenario",
+                args.scenario.replace("-", "_"),
+                "--seed",
+                str(args.seed),
+            ),
+            timeout=180,
+        )
     if args.command == "verify":
         result = check("RL-06-04")
         return result or check("RL-02-01")

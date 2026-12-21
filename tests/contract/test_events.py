@@ -109,3 +109,72 @@ async def test_signed_ingestion_contract_and_durable_status() -> None:
             )
         await engine.dispose()
         await owner.dispose()
+
+
+@pytest.mark.asyncio
+async def test_ingestion_dependency_outage_no_false_acceptance_and_recovery() -> None:
+    from uuid import uuid4
+
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    from relayledger.credentials import resolve_secret
+    from relayledger.signing import sign
+    from tools.producer import booking_bytes
+
+    profile = Profile("test")
+    good = make_engine(profile, "api")
+    owner = make_engine(profile, "migrator")
+    unavailable = create_async_engine(
+        profile.url("api").set(database="rl_missing_fixture"), connect_args={"connect_timeout": 2}
+    )
+    event_id = f"dboutage-{uuid4().hex}"
+    body = booking_bytes(event_id)
+    key = "test-a-ingest"
+    secret = resolve_secret(profile, key)
+    path = "/api/v1/events"
+
+    def headers() -> dict[str, str]:
+        return {
+            "Content-Type": "application/json",
+            **sign(secret, "ingest", "POST", path, key, body),
+        }
+
+    try:
+        app = create_app(Settings(profile="test"), unavailable)
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1"
+        ) as client:
+            response = await client.post(path, headers=headers(), content=body)
+            assert response.status_code == 503 and response.json()["retryable"]
+        async with owner.connect() as db:
+            count = (
+                await db.execute(
+                    text("SELECT count(*) FROM sender.events WHERE external_event_id=:event"),
+                    {"event": event_id},
+                )
+            ).scalar_one()
+            assert count == 0
+        recovered = create_app(Settings(profile="test"), good)
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=recovered), base_url="http://127.0.0.1"
+        ) as client:
+            response = await client.post(path, headers=headers(), content=body)
+            assert response.status_code == 202
+            assert response.json()["jobs_created"] == 1
+    finally:
+        async with owner.begin() as db:
+            for table in ("transitions", "jobs"):
+                await db.execute(
+                    text(f"""
+                    DELETE FROM sender.{table} child USING sender.events e
+                    WHERE (child.tenant_id,child.event_id)=(e.tenant_id,e.id) AND e.external_event_id=:event
+                """),
+                    {"event": event_id},
+                )
+            await db.execute(
+                text("DELETE FROM sender.events WHERE external_event_id=:event"),
+                {"event": event_id},
+            )
+        await good.dispose()
+        await unavailable.dispose()
+        await owner.dispose()

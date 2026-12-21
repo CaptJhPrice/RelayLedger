@@ -315,3 +315,69 @@ async def test_rls_denies_cross_tenant_write_and_offline_docs_headers() -> None:
     finally:
         await engine.dispose()
         await owner.dispose()
+
+
+@pytest.mark.asyncio
+async def test_revoked_membership_cannot_reuse_cached_event() -> None:
+    profile = Profile("test")
+    engine = make_engine(profile, "api")
+    owner = make_engine(profile, "migrator")
+    app = create_app(Settings(profile="test"), engine)
+    event_id = f"cached-{uuid4().hex}"
+    member_id = None
+    try:
+        async with (
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8000"
+            ) as admin,
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8000"
+            ) as viewer,
+        ):
+            me = await login(admin, "test-a-admin")
+            await login(viewer, "test-a-viewer")
+            tenant = me["memberships"][0]["tenant_id"]
+            accepted = await send(admin, event_id, "a")
+            assert accepted.status_code == 202
+            path = f"/api/v1/events/{accepted.json()['event_ref']}"
+            params = {"tenant_id": tenant}
+            cached = await viewer.get(path, params=params)
+            assert cached.status_code == 200 and cached.json()["event_id"] == event_id
+            assert cached.headers["cache-control"] == "no-store"
+            base = f"/api/v1/tenants/{tenant}/members"
+            members = (await admin.get(base)).json()
+            member_id = next(row["id"] for row in members if row["login"] == "test-a-viewer")
+            revoked = await admin.patch(
+                f"{base}/{member_id}", headers=mutation(admin), json={"state": "disabled"}
+            )
+            assert revoked.status_code == 200
+            assert (await viewer.get(path, params=params)).status_code == 401
+            login_result = await login(viewer, "test-a-viewer")
+            assert login_result["memberships"] == []
+            assert (await viewer.get(path, params=params)).status_code == 404
+            assert (
+                await admin.patch(
+                    f"{base}/{member_id}", headers=mutation(admin), json={"state": "active"}
+                )
+            ).status_code == 200
+    finally:
+        async with owner.begin() as connection:
+            if member_id is not None:
+                await connection.execute(
+                    text("UPDATE sender.memberships SET state='active' WHERE id=:id"),
+                    {"id": UUID(member_id)},
+                )
+            for table in ("transitions", "jobs"):
+                await connection.execute(
+                    text(f"""
+                    DELETE FROM sender.{table} child USING sender.events e
+                    WHERE (child.tenant_id,child.event_id)=(e.tenant_id,e.id) AND e.external_event_id=:event
+                """),
+                    {"event": event_id},
+                )
+            await connection.execute(
+                text("DELETE FROM sender.events WHERE external_event_id=:event"),
+                {"event": event_id},
+            )
+        await engine.dispose()
+        await owner.dispose()

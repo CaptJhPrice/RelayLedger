@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P08-004 • 2026-12-21T15:54:31+00:00. Task transitions below.
+Checkpoint P08-008 • 2026-12-21T18:32:20+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -286,11 +286,11 @@ Checkpoint P08-004 • 2026-12-21T15:54:31+00:00. Task transitions below.
 
 - Dependencies — RL-08-02
 - Acceptance — Every section 6 scenario produces observed evidence and leaves no orphan process
-- Status — TODO
+- Status — VERIFIED
 - Paths — tests/lab/scenarios/ docs/demonstrations/matrix.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Automate full fault matrix including restart and compound races. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T18:32:20+00:00. 19 real controlled scenarios reconciled and complete matrix verified; 8 focused tests passed plus one failure-report/teardown regression. No orphan children; demo/test/queue/lab head 0015.
+- Remaining — None.
 
 ## RL-09-01 • Implement structured redacted trace events and worker health
 

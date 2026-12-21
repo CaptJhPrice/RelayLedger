@@ -157,3 +157,42 @@ async def test_owned_child_only_and_teardown() -> None:
     finally:
         await asyncio.to_thread(children.close)
     assert child.poll() is not None
+
+
+@pytest.mark.asyncio
+async def test_failed_owned_start_records_failure_and_tears_down() -> None:
+    import json
+
+    from lab.runner import free_ports, run_scenario
+
+    api_port, sink_port, proxy_port = free_ports()
+    settings = Settings(
+        profile="lab",
+        lab_enabled=True,
+        api_port=api_port,
+        sink_port=sink_port,
+        proxy_port=proxy_port,
+    )
+    owner = uuid4()
+    with socket.socket() as occupied:
+        occupied.bind(("127.0.0.1", api_port))
+        occupied.listen(1)
+        with pytest.raises(RuntimeError, match="Owned service exited"):
+            await run_scenario(settings, owner, RunRequest(scenario=Scenario.LOST_ACK))
+    engine = make_engine(settings.database, "lab")
+    try:
+        async with engine.connect() as db:
+            row = (
+                await db.execute(
+                    text("SELECT run_id,status FROM lab.control WHERE owner_id=:owner"),
+                    {"owner": owner},
+                )
+            ).one()
+        assert row[1] == "failed"
+        report = json.loads((manifest_path(row[0]).parent / "report.json").read_text())
+        assert report["status"] == "failed"
+        assert report["failure_code"] == "RuntimeError"
+        with pytest.raises(OSError):
+            await asyncio.wait_for(asyncio.open_connection("127.0.0.1", sink_port), timeout=2)
+    finally:
+        await engine.dispose()
