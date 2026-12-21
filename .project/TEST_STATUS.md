@@ -20,3 +20,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-02-02 P02-003, previous dbcf086 dirty, PostgreSQL 18.7 55432: check RL-02-02 2 passed, no failure or skip; previous revision 0001 → head → 0001 → head in migration-only profile. API scope reset after transaction, cross-schema privileges denied, evaluator read-only; demo upgraded to 0002_identity. Ruff/mypy passed.
 
 - RL-02-03 P02-005, b604f37 dirty: first collection failed missing greenlet; added SQLAlchemy async extra and locked greenlet 3.5.6. Next test ready failed because Windows Proactor loop is incompatible with psycopg; switched test and uvicorn to selector loop. Rerun check RL-02-03: 5 passed, 0 failed/skipped including actual managed process. Ruff/mypy pass.
+
+- RL-02-04 P02-008: gh repo view verified PRIVATE and intended owner, first git push succeeded, git ls-remote matched full local HEAD 24005b2. CI not configured or run.

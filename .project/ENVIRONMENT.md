@@ -23,3 +23,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - PostgreSQL 18.7 EDB native binaries downloaded from official vendor archive, SHA256 matched publisher checksum, extracted under ignored project storage. Created isolated SCRAM-authenticated cluster; pg_isready reports accepting connections on 127.0.0.1:55432. Unrelated PostgreSQL 19 service untouched. Source: https://www.enterprisedb.com/download-postgresql-binaries
 
 - Local profiles demo and migration bootstrapped with marked DBs and five separate restricted service logins each. Demo head 0002_identity; migration profile dedicated to rollback checks. Bootstrap and role credentials under ignored local storage.
+
+- Confirmed owner-approved named GitHub repository PRIVATE. origin main matched local commit 24005b2 after first push. No workflows or deployment configured.
