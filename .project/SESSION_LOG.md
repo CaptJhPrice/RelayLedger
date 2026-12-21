@@ -97,3 +97,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-02-01: VERIFIED. Fresh pinned Python lock and npm ci passed. CLI doctor and check passed including two pytest cases, format, lint, type checks. PostgreSQL 18.7 isolated cluster accepting on 55432.
 - Previous HEAD: 79f093e. Branch: main.
 - Next: RL-02-02. Implement profile-restricted PostgreSQL roles, independent schemas and real Alembic upgrade/rollback tests.
+
+## P02-003 • 2026-12-21T14:43:23+00:00
+
+- RL-02-02: IN_PROGRESS. Toolchain verified; isolated PostgreSQL 18.7 ready. No project roles or DB yet.
+- Previous HEAD: dbcf086. Branch: main.
+- Next: RL-02-02. Implement safe bootstrap profiles, two foundation migrations and real permission tests.
+
+## P02-004 • 2026-12-21T14:46:13+00:00
+
+- RL-02-02: VERIFIED. Real PostgreSQL 18.7 migration test 2 passed; independent schemas, scoped credentials, role grants and rollback/upgrade verified on migration-only profile. Demo at 0002_identity.
+- Previous HEAD: dbcf086. Branch: main.
+- Next: RL-02-03. Implement typed profile settings, FastAPI health, local launch and real DB readiness fixtures.

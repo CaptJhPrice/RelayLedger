@@ -21,3 +21,5 @@ Verified on target Windows host (native PowerShell), 2026-12-21 UTC.
 Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --version, npm.cmd --version, psql --version (explicit installed path), Get-Service, Get-NetTCPConnection, Get-CimInstance, Get-PSDrive, gh auth status (filtered), gh api user and gh repo view (private account confirmation). Use native Windows tooling, no GPU or elevation.
 
 - PostgreSQL 18.7 EDB native binaries downloaded from official vendor archive, SHA256 matched publisher checksum, extracted under ignored project storage. Created isolated SCRAM-authenticated cluster; pg_isready reports accepting connections on 127.0.0.1:55432. Unrelated PostgreSQL 19 service untouched. Source: https://www.enterprisedb.com/download-postgresql-binaries
+
+- Local profiles demo and migration bootstrapped with marked DBs and five separate restricted service logins each. Demo head 0002_identity; migration profile dedicated to rollback checks. Bootstrap and role credentials under ignored local storage.

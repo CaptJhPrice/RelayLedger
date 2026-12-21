@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P02-002 • 2026-12-21T14:43:20+00:00. Task transitions below.
+Checkpoint P02-004 • 2026-12-21T14:46:13+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -76,11 +76,11 @@ Checkpoint P02-002 • 2026-12-21T14:43:20+00:00. Task transitions below.
 
 - Dependencies — RL-02-01
 - Acceptance — Fresh upgrade, previous revision and disposable rollback tested with permissions
-- Status — TODO
+- Status — VERIFIED
 - Paths — migrations/ tools/db/ tests/migrations/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Bootstrap roles and independent schemas with Alembic. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:46:13+00:00. Real PostgreSQL 18.7 migration test 2 passed; independent schemas, scoped credentials, role grants and rollback/upgrade verified on migration-only profile. Demo at 0002_identity.
+- Remaining — None.
 
 ## RL-02-03 • Set up FastAPI, typed settings, health, fixtures and local launchers
 
