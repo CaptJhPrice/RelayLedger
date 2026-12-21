@@ -211,3 +211,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-04-03: VERIFIED. Manual lost-result process test passed. Real receiver commit observed independently before response discard; fresh signed resend returned stored receipt, one reservation, two observations. Child stopped.
 - Previous HEAD: 5b87161. Branch: main.
 - Next: RL-05-01. Implement worker due-job claiming and attempt creation with real row lock tests.
+
+## P05-001 • 2026-12-21T15:08:40+00:00
+
+- RL-05-01: IN_PROGRESS. Phase 4 validated and pushed. Designing bounded claims and attempt records.
+- Previous HEAD: d8e0d46. Branch: main.
+- Next: RL-05-01. Implement attempt schema, worker privileges and competing SKIP LOCKED claim tests.
+
+## P05-002 • 2026-12-21T15:11:12+00:00
+
+- RL-05-01: VERIFIED. Real PostgreSQL claim race passed. Held due job skipped, one remaining generation won, attempts persisted, future job untouched. Dedicated queue profile at 0007.
+- Previous HEAD: d8e0d46. Branch: main.
+- Next: RL-05-02. Implement bounded signed HTTPX delivery and validate receipt outside transaction.

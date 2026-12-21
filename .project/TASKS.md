@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P04-006 • 2026-12-21T15:08:34+00:00. Task transitions below.
+Checkpoint P05-002 • 2026-12-21T15:11:12+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -166,11 +166,11 @@ Checkpoint P04-006 • 2026-12-21T15:08:34+00:00. Task transitions below.
 
 - Dependencies — RL-04-03
 - Acceptance — Two connections skip held row and never concurrently own same generation
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/queue/ tests/queue/test_claim.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement bounded due-job claim and attempt creation. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:11:12+00:00. Real PostgreSQL claim race passed. Held due job skipped, one remaining generation won, attempts persisted, future job untouched. Dedicated queue profile at 0007.
+- Remaining — None.
 
 ## RL-05-02 • Run pooled HTTPX dispatch with signed immutable payload and hard deadlines
 

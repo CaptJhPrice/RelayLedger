@@ -11,7 +11,7 @@ import psycopg
 from sqlalchemy import URL
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILES = ("demo", "test", "baseline", "candidate", "migration")
+PROFILES = ("demo", "test", "baseline", "candidate", "migration", "queue")
 ROLES = ("migrator", "api", "worker", "sink", "evaluator")
 Role = Literal["migrator", "api", "worker", "sink", "evaluator"]
 PORT = 55432

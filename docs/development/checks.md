@@ -40,3 +40,5 @@ RL-04-01: migrate/seed test profile, then check RL-04-01 verifies separate crede
 RL-04-02: test profile upgraded to 0006, tools/rl.py check RL-04-02 runs three actual receipt and booking transaction cases.
 
 RL-04-03: tools/rl.py check RL-04-03 starts owned receiver process, discards first response after independent commit, retries signed immutable bytes and reconciles one reservation.
+
+RL-05-01: bootstrap/migrate/seed queue profile (disposable queue tests), then check RL-05-01 proves competing SKIP LOCKED claims and attempt persistence.
