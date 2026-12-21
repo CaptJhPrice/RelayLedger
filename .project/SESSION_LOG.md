@@ -355,3 +355,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-08-01: VERIFIED. Three lab control/scope tests passed, manifest checksum and bounded journal verified, actual owned child teardown. Dedicated lab profile at 0015.
 - Previous HEAD: deeda7a. Branch: main.
 - Next: RL-08-02. Implement real commit-aware lost-response proxy and deterministic status schedules.
+
+## P08-003 • 2026-12-21T15:51:24+00:00
+
+- RL-08-02: IN_PROGRESS. Dedicated lab scope verified. Developing commit-aware deterministic fault proxy.
+- Previous HEAD: cea75c5. Branch: main.
+- Next: RL-08-02. Build actual local protocol proxy, receipt verification before downstream loss, and real tests.
+
+## P08-004 • 2026-12-21T15:54:31+00:00
+
+- RL-08-02: VERIFIED. Three actual commit-aware proxy and status schedule tests passed. Independent receipt observed before one downstream close, and re-sign returns same receipt. No orphan children.
+- Previous HEAD: cea75c5. Branch: main.
+- Next: RL-08-03. Automate controlled fault matrix, including full lost-ack worker run and recovery combinations.

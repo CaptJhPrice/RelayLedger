@@ -62,3 +62,5 @@ RL-07-02: check RL-07-02 executes tenant isolation, safe exports, platform and r
 RL-07-03: check RL-07-03 runs noisy/quiet fairness, token bucket contention/backpressure, competing claims and actual crash recovery. Full regression after schema 0014 separately recorded.
 
 RL-08-01: bootstrap/migrate/seed lab profile, check RL-08-01 verifies disabled scope, lab role separation, owner state and process ownership.
+
+RL-08-02: check RL-08-02 starts real receiver and bounded loopback proxy with commit-aware lost result and deterministic response schedule.

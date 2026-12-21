@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P08-002 • 2026-12-21T15:51:22+00:00. Task transitions below.
+Checkpoint P08-004 • 2026-12-21T15:54:31+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -276,11 +276,11 @@ Checkpoint P08-002 • 2026-12-21T15:51:22+00:00. Task transitions below.
 
 - Dependencies — RL-08-01
 - Acceptance — Receipt confirmed upstream before downstream loss, 429 and timeout triggers recorded
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/lab/proxy.py tests/lab/test_proxy.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-08-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement commit-aware proxy and seeded status schedules. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:54:31+00:00. Three actual commit-aware proxy and status schedule tests passed. Independent receipt observed before one downstream close, and re-sign returns same receipt. No orphan children.
+- Remaining — None.
 
 ## RL-08-03 • Automate full fault matrix including restart and compound races
 
