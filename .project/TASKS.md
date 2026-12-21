@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P00-006 • 2026-12-21T14:35:23+00:00. Task transitions below.
+Checkpoint P01-006 • 2026-12-21T14:36:52+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -36,31 +36,31 @@ Checkpoint P00-006 • 2026-12-21T14:35:23+00:00. Task transitions below.
 
 - Dependencies — RL-00-03
 - Acceptance — Trace booking through separate commits and identify ambiguous outcome
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/architecture/context.md docs/security/threat-model.md
 - Verification — `Get-Content docs/architecture/context.md`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Map user journeys, non-goals, threat boundaries and integration contracts. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:36:50+00:00. Reviewed separate acceptance, claim, receiver and finalize commits plus dropped response; trust boundaries, roles, non-goals and abuse checks mapped.
+- Remaining — None.
 
 ## RL-01-02 • Design relational keys, access policies, state machine and lock order
 
 - Dependencies — RL-01-01
 - Acceptance — Every transition has actor, predicate and rollback rule including stale replies
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/architecture/schema.md docs/architecture/states.md
 - Verification — `Get-Content docs/architecture/schema.md`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Design relational keys, access policies, state machine and lock order. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:36:51+00:00. Reviewed all lifecycle transitions with actor, predicate, atomic changes, rollback, stale response and consistent lock order; independent schemas and scoped uniqueness documented.
+- Remaining — None.
 
 ## RL-01-03 • Record ADRs, test IDs and API examples
 
 - Dependencies — RL-01-02
 - Acceptance — Show two-tenant examples and map every invariant to a planned test
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/architecture/decisions/ docs/api/contracts.md
 - Verification — `Get-ChildItem docs/architecture/decisions, docs/api`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Record ADRs, test IDs and API examples. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:36:52+00:00. Two tenant examples and planned check map reviewed; ADRs capture correctness tradeoffs, hardware and revisit conditions.
+- Remaining — None.
 
 ## RL-02-01 • Pin Python and frontend tools and implement verification entry point
 

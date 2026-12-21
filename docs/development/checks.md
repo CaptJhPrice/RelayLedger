@@ -1,0 +1,24 @@
+# Planned verification mapping
+
+| Invariant | Acceptance task IDs |
+|---|---|
+| Toolchain fail closed and reproducible install | RL-02-01, RL-14-03 |
+| Composite identities, roles, schema and DB isolation | RL-02-02, RL-07-02 |
+| Profile marker and readiness | RL-02-03 |
+| HMAC, freshness, nonce and bounded strict JSON | RL-03-01, RL-04-01 |
+| Durable event plus jobs, duplicate/conflict, status | RL-03-02, RL-03-03 |
+| Independent atomic receipt and business uniqueness | RL-04-02, RL-04-03 |
+| Bounded claim, no network DB transaction, fencing | RL-05-01, RL-05-02, RL-05-03 |
+| Retry budget, unknown outcome, expiry and replay | RL-06-01, RL-06-02, RL-06-03, RL-06-04 |
+| Auth, CSRF, keys, scoping and fairness | RL-07-01, RL-07-02, RL-07-03 |
+| Lab scope, controlled schedule, full scenario matrix | RL-08-01, RL-08-02, RL-08-03 |
+| Redacted telemetry, query totals and runbooks | RL-09-01, RL-09-02, RL-09-03 |
+| All console interactions and accessible state | RL-10-01 through RL-10-05, RL-13-02 |
+| Eleven facts, playback/reset, timed demos | RL-11-01 through RL-11-03 |
+| Paired manifests, validated metrics, three reference pairs | RL-12-01 through RL-12-04 |
+| Full DB and UI regressions, bounded load | RL-13-01 through RL-13-04 |
+| Local release, rollback, clean setup/offline restart | RL-14-01 through RL-14-03 |
+| Evidence doc audit and private sync | RL-15-01 through RL-15-03 |
+| Candidate freeze and explicit owner acceptance | RL-16-01 through RL-16-03 |
+
+Exact executable checks will be added to the registry as their implementation becomes available. Unknown or unavailable IDs must fail closed.

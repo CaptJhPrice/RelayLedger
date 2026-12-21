@@ -47,3 +47,39 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-00-03: VERIFIED. All tracker files and documentation indexes present; recovery drill detected incomplete note, matched checkpoint, preserved and resolved it. Private notes ignored.
 - Previous HEAD: unavailable/unborn. Branch: main.
 - Next: RL-01-01. Create context and threat boundary design from specification.
+
+## P01-001 • 2026-12-21T14:36:50+00:00
+
+- RL-01-01: IN_PROGRESS. Phase 0 committed ad76e0e; designing data flow and trust boundaries.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-01-01. Write and review booking sequence and abuse cases.
+
+## P01-002 • 2026-12-21T14:36:50+00:00
+
+- RL-01-01: VERIFIED. Reviewed separate acceptance, claim, receiver and finalize commits plus dropped response; trust boundaries, roles, non-goals and abuse checks mapped.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-01-02. Design relational keys, access and transition predicates.
+
+## P01-003 • 2026-12-21T14:36:51+00:00
+
+- RL-01-02: IN_PROGRESS. Designing relational invariants and lock order.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-01-02. Write schema and state transition contract.
+
+## P01-004 • 2026-12-21T14:36:51+00:00
+
+- RL-01-02: VERIFIED. Reviewed all lifecycle transitions with actor, predicate, atomic changes, rollback, stale response and consistent lock order; independent schemas and scoped uniqueness documented.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-01-03. Record architectural decisions and two-tenant API/test examples.
+
+## P01-005 • 2026-12-21T14:36:51+00:00
+
+- RL-01-03: IN_PROGRESS. Designing wire examples, ADRs and invariant check map.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-01-03. Create decisions, API contract and check index.
+
+## P01-006 • 2026-12-21T14:36:52+00:00
+
+- RL-01-03: VERIFIED. Two tenant examples and planned check map reviewed; ADRs capture correctness tradeoffs, hardware and revisit conditions.
+- Previous HEAD: ad76e0e. Branch: main.
+- Next: RL-02-01. Build locked toolchain, CLI registry and testable native project.

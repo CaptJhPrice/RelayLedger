@@ -10,3 +10,6 @@ Add one ADR per significant choice under docs/architecture/decisions. Mark propo
 - Decision and reason, negative consequences, alternatives rejected
 - Security, compatibility, migration and rollback consequences
 - Evidence paths and commits, conditions that warrant revisiting
+
+- ADR-001 native modular app: docs/architecture/decisions/001-native-monolith.md
+- ADR-002 commit boundaries: docs/architecture/decisions/002-commit-boundaries.md

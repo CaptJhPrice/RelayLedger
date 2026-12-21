@@ -1,0 +1,3 @@
+# ADR-001 — Native local modular application
+
+Adopted during RL-01-03. Python 3.13, FastAPI/Pydantic, SQLAlchemy async and psycopg, Alembic, PostgreSQL 17/18, HTTPX and React strict TypeScript/Vite. Use separate worker and receiver processes, small bounded pools and loopback only. A broker would add services, memory and dual-write complexity; SQLite would not verify PostgreSQL locks or RLS. Native tooling avoids VM overhead. Revisit only with measured capacity pressure or stronger deployment assumptions. Initial binaries and versions are recorded in .project/ENVIRONMENT.md; locked dependencies will be verified in RL-02-01. Existing port 5432 service is not project-owned, so isolated cluster planned on port 55432. No paid components.

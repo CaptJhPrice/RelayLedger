@@ -1,0 +1,3 @@
+# ADR-002 — Durable claims and independent receipts
+
+Adopted during RL-01-03. Event and job commit together; claim and attempt commit together; delivery HTTP occurs between claim and fenced finish; receiver commits receipt and reservation separately. Fences prevent stale state mutation but cannot prevent repeat wire calls. Unique independent receiver identity guards repeat effects; distinct business key prevents two event IDs for one booking. A distributed transaction across HTTP peers would require a different cooperating protocol and greater operational cost. Retain receipt and event keys for the namespace lifetime. Verify real PostgreSQL races before release; revisit if changing retention or adding external effects.
