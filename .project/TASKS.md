@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P10-002 • 2026-12-21T19:00:12+00:00. Task transitions below.
+Checkpoint P10-004 • 2026-12-21T19:10:51+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -336,11 +336,11 @@ Checkpoint P10-002 • 2026-12-21T19:00:12+00:00. Task transitions below.
 
 - Dependencies — RL-10-01
 - Acceptance — Live updates preserve filters and expanded trace matches DB history
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/features/events/ web/tests/events/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement overview, explorer, details and attempts. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T19:10:51+00:00. 12 scoped DB tests and real Chromium explorer passed; production build, lint, format, mypy and Ruff pass; reviewed both actual captures.
+- Remaining — None.
 
 ## RL-10-03 • Implement workers, queues and dead-letter workflows
 

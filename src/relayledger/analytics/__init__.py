@@ -24,6 +24,10 @@ class QueueSummary(BaseModel):
 
 class Summary(QueueSummary):
     events: int
+    cohort_jobs_total: int
+    cohort_delivered: int
+    cohort_dead: int
+    window_minutes: int | None
     total_attempts: int
     retries: int
     replay_attempts: int
@@ -69,11 +73,31 @@ async def queue_summary(connection: AsyncConnection, tenant: UUID) -> QueueSumma
     return QueueSummary.model_validate(row)
 
 
-async def metric_summary(connection: AsyncConnection, tenant: UUID) -> Summary:
+async def metric_summary(
+    connection: AsyncConnection, tenant: UUID, minutes: int | None = None
+) -> Summary:
     queue = await queue_summary(connection, tenant)
+    params: dict[str, object] = {"tenant": tenant}
+    clause = ""
+    if minutes is not None:
+        clause = " AND accepted_at>=clock_timestamp()-(:minutes*interval '1 minute')"
+        params["minutes"] = minutes
     result = await connection.execute(
-        text("""
-        SELECT (SELECT count(*) FROM sender.events WHERE tenant_id=:tenant) AS events,
+        text(
+            """
+        WITH cohort AS (
+            SELECT tenant_id,id FROM sender.events WHERE tenant_id=:tenant
+        """
+            + clause
+            + """
+        ), cohort_jobs AS (
+            SELECT j.tenant_id,j.id,j.state FROM sender.jobs j JOIN cohort e
+                ON (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+        )
+        SELECT (SELECT count(*) FROM cohort) AS events,
+               (SELECT count(*) FROM cohort_jobs) AS cohort_jobs_total,
+               (SELECT count(*) FROM cohort_jobs WHERE state='delivered') AS cohort_delivered,
+               (SELECT count(*) FROM cohort_jobs WHERE state='dead') AS cohort_dead,
                count(*) AS total_attempts,
                count(*) FILTER(WHERE ordinal>1) AS retries,
                count(*) FILTER(WHERE cycle>1 AND ordinal=1) AS replay_attempts,
@@ -83,11 +107,12 @@ async def metric_summary(connection: AsyncConnection, tenant: UUID) -> Summary:
                percentile_cont(0.5) WITHIN GROUP(ORDER BY elapsed_ms) FILTER(WHERE dispatched_at IS NOT NULL) AS latency_p50_ms,
                percentile_cont(0.95) WITHIN GROUP(ORDER BY elapsed_ms) FILTER(WHERE dispatched_at IS NOT NULL) AS latency_p95_ms,
                percentile_cont(0.99) WITHIN GROUP(ORDER BY elapsed_ms) FILTER(WHERE dispatched_at IS NOT NULL) AS latency_p99_ms
-        FROM sender.attempts WHERE tenant_id=:tenant
-    """),
-        {"tenant": tenant},
+        FROM sender.attempts a JOIN cohort_jobs j ON (a.tenant_id,a.job_id)=(j.tenant_id,j.id)
+    """
+        ),
+        params,
     )
-    return Summary(**queue.model_dump(), **dict(result.mappings().one()))
+    return Summary(**queue.model_dump(), **dict(result.mappings().one()), window_minutes=minutes)
 
 
 async def sample_queues(engine: AsyncEngine) -> None:

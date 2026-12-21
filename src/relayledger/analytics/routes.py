@@ -212,11 +212,13 @@ def analytics_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
             return await queue_summary(connection, tenant_id)
 
     @router.get("/metrics/summary", response_model=Summary)
-    async def summary(request: Request, tenant_id: UUID) -> Summary:
+    async def summary(
+        request: Request, tenant_id: UUID, minutes: int | None = Query(None, ge=1, le=1440)
+    ) -> Summary:
         actor = await request_actor(engine, request, settings)
         async with engine.begin() as connection:
             await require_tenant_role(connection, actor, tenant_id, "viewer")
-            return await metric_summary(connection, tenant_id)
+            return await metric_summary(connection, tenant_id, minutes)
 
     @router.get("/metrics/history", response_model=list[MinuteSample])
     async def history(

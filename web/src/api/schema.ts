@@ -652,6 +652,10 @@ export interface components {
       event_id: string;
       /** Type */
       type: string;
+      /** Producer Id */
+      producer_id: string;
+      /** Payload Sha256 */
+      payload_sha256: string;
       /**
        * Accepted At
        * Format: date-time
@@ -672,6 +676,7 @@ export interface components {
       delivery_state: string;
       /** Jobs */
       jobs: components["schemas"]["JobInfo"][];
+      receiver_evidence: components["schemas"]["ReceiverEvidence"];
     };
     /** EventPage */
     EventPage: {
@@ -718,6 +723,10 @@ export interface components {
       event_id: string;
       /** Type */
       type: string;
+      /** Producer Id */
+      producer_id: string;
+      /** Payload Sha256 */
+      payload_sha256: string;
       /**
        * Accepted At
        * Format: date-time
@@ -977,6 +986,38 @@ export interface components {
        */
       observed_at: string;
     };
+    /** ReceiverEvidence */
+    ReceiverEvidence: {
+      /** Status */
+      status: string;
+      /**
+       * Observed At
+       * Format: date-time
+       */
+      observed_at: string;
+      /** Reservations */
+      reservations: components["schemas"]["ReceiverFact"][];
+    };
+    /** ReceiverFact */
+    ReceiverFact: {
+      /** Consumer Id */
+      consumer_id: string;
+      /**
+       * Receipt Id
+       * Format: uuid
+       */
+      receipt_id: string;
+      /**
+       * Reservation Id
+       * Format: uuid
+       */
+      reservation_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
     /** ReplayBody */
     ReplayBody: {
       /** Expected Version */
@@ -1076,6 +1117,14 @@ export interface components {
       observed_at: string;
       /** Events */
       events: number;
+      /** Cohort Jobs Total */
+      cohort_jobs_total: number;
+      /** Cohort Delivered */
+      cohort_delivered: number;
+      /** Cohort Dead */
+      cohort_dead: number;
+      /** Window Minutes */
+      window_minutes: number | null;
       /** Total Attempts */
       total_attempts: number;
       /** Retries */
@@ -2293,6 +2342,7 @@ export interface operations {
     parameters: {
       query: {
         tenant_id: string;
+        minutes?: number | null;
       };
       header?: never;
       path?: never;

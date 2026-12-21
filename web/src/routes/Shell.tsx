@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
+  Webhook,
   BookOpen,
   LogOut,
   Menu,
@@ -45,7 +46,10 @@ export function RequireAuth() {
 const navigation = [
   {
     heading: "Workspace",
-    items: [{ to: "/overview", label: "Overview", icon: LayoutDashboard }],
+    items: [
+      { to: "/overview", label: "Overview", icon: LayoutDashboard },
+      { to: "/events", label: "Events", icon: Webhook },
+    ],
   },
   {
     heading: "Resources",

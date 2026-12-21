@@ -1,0 +1,170 @@
+"""Create and clean uniquely named disposable UI test data via the actual API."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import socket
+import subprocess
+import sys
+import time
+from uuid import UUID
+
+import httpx
+
+from relayledger.credentials import resolve_secret
+from relayledger.processes import stop_owned_process
+from relayledger.profiles import Profile
+from relayledger.signing import sign
+from tools.producer import booking_bytes
+
+
+def scope(event_id: str) -> None:
+    if not event_id.startswith("ui-") or len(event_id) > 64:
+        raise ValueError("UI fixture requires uniquely named ui- event")
+
+
+def submit(event_id: str, deliver: bool) -> dict[str, object]:
+    scope(event_id)
+    profile = Profile("test")
+    key = "test-a-ingest"
+    body = booking_bytes(event_id)
+    path = "/api/v1/events"
+    headers = {
+        "Content-Type": "application/json",
+        **sign(resolve_secret(profile, key), "ingest", "POST", path, key, body),
+    }
+    response = httpx.post(
+        "http://127.0.0.1:8000" + path, headers=headers, content=body, trust_env=False, timeout=5
+    )
+    if response.status_code != 202:
+        raise RuntimeError("UI test fixture was not newly accepted")
+    event_ref = response.json()["event_ref"]
+    result: dict[str, object] = {"event_id": event_id, "event_ref": event_ref}
+    if not deliver:
+        return result
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    children = []
+    try:
+        receiver = subprocess.Popen(
+            [sys.executable, "-m", "tools.receiver", "--profile", "test", "--port", str(port)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        children.append(receiver)
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            if receiver.poll() is not None:
+                raise RuntimeError("Fixture receiver exited")
+            try:
+                if (
+                    httpx.get(
+                        f"http://127.0.0.1:{port}/health/ready", timeout=1, trust_env=False
+                    ).status_code
+                    == 200
+                ):
+                    break
+            except httpx.HTTPError:
+                pass
+            time.sleep(0.1)
+        else:
+            raise TimeoutError("Fixture receiver readiness timed out")
+        worker = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "tools.worker",
+                "--profile",
+                "test",
+                "--sink-port",
+                str(port),
+                "--concurrency",
+                "1",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        children.append(worker)
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            if worker.poll() is not None:
+                raise RuntimeError("Fixture worker exited")
+            with profile.connect("evaluator") as db:
+                delivered = db.execute(
+                    """
+                    SELECT id,state,receipt_id,generation FROM sender.jobs WHERE event_id=%s
+                """,
+                    (UUID(event_ref),),
+                ).fetchone()
+            if delivered and delivered[1] == "delivered":
+                result.update(
+                    job_id=str(delivered[0]), receipt_id=str(delivered[2]), generation=delivered[3]
+                )
+                return result
+            time.sleep(0.2)
+        raise TimeoutError("Fixture delivery timed out")
+    finally:
+        for child in reversed(children):
+            stop_owned_process(child)
+
+
+def cleanup(event_id: str) -> None:
+    scope(event_id)
+    profile = Profile("test")
+    with profile.connect("migrator") as db:
+        tenant = db.execute("SELECT id FROM sender.tenants WHERE slug='synthetic-a'").fetchone()
+        if tenant is None:
+            raise RuntimeError("Test tenant absent")
+        params = (tenant[0], event_id)
+        for table in ("replay_commands", "late_observations", "attempts", "transitions"):
+            db.execute(
+                f"""
+                DELETE FROM sender.{table} c USING sender.jobs j,sender.events e
+                WHERE (c.tenant_id,c.job_id)=(j.tenant_id,j.id) AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+                  AND e.tenant_id=%s AND e.external_event_id=%s
+            """,
+                params,
+            )
+        db.execute(
+            """
+            DELETE FROM sender.audit c USING sender.jobs j,sender.events e
+            WHERE (c.tenant_id,c.target_id)=(j.tenant_id,j.id) AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+              AND e.tenant_id=%s AND e.external_event_id=%s
+        """,
+            params,
+        )
+        db.execute(
+            """
+            DELETE FROM sender.jobs j USING sender.events e WHERE (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+              AND e.tenant_id=%s AND e.external_event_id=%s
+        """,
+            params,
+        )
+        db.execute("DELETE FROM sender.events WHERE tenant_id=%s AND external_event_id=%s", params)
+        for table in ("observations", "reservations"):
+            db.execute(
+                f"""
+                DELETE FROM sink.{table} c USING sink.receipts r WHERE (c.tenant_id,c.receipt_id)=(r.tenant_id,r.receipt_id)
+                  AND r.tenant_id=%s AND r.external_event_id=%s
+            """,
+                params,
+            )
+        db.execute("DELETE FROM sink.receipts WHERE tenant_id=%s AND external_event_id=%s", params)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("submit", "cleanup"))
+    parser.add_argument("--event-id", required=True)
+    parser.add_argument("--deliver", action="store_true")
+    args = parser.parse_args()
+    if args.action == "submit":
+        print(json.dumps(submit(args.event_id, args.deliver)))
+    else:
+        cleanup(args.event_id)
+
+
+if __name__ == "__main__":
+    main()

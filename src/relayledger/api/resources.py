@@ -13,9 +13,11 @@ from uuid import UUID
 from fastapi import APIRouter, Header, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from relayledger.auth import request_actor, require_tenant_role
+from relayledger.database import make_engine, verify_profile
 from relayledger.policies import safe_csv_cell
 from relayledger.replay import replay_job
 from relayledger.settings import Settings
@@ -26,6 +28,8 @@ class EventSummary(BaseModel):
     event_ref: UUID
     event_id: str
     type: str
+    producer_id: str
+    payload_sha256: str
     accepted_at: datetime
     jobs_total: int
     delivered: int
@@ -66,8 +70,22 @@ class JobInfo(BaseModel):
     completed_at: datetime | None
 
 
+class ReceiverFact(BaseModel):
+    consumer_id: str
+    receipt_id: UUID
+    reservation_id: UUID
+    created_at: datetime
+
+
+class ReceiverEvidence(BaseModel):
+    status: str
+    observed_at: datetime
+    reservations: list[ReceiverFact]
+
+
 class EventDetail(EventSummary):
     jobs: list[JobInfo]
+    receiver_evidence: ReceiverEvidence
 
 
 class DeadLetterInfo(BaseModel):
@@ -130,7 +148,7 @@ def decode_cursor(tenant: UUID, cursor: str) -> tuple[datetime, UUID]:
 
 
 SUMMARY_SELECT = """
-    SELECT e.id AS event_ref,e.external_event_id AS event_id,e.type,e.accepted_at,e.summary->>'booking_ref' AS booking_ref,
+    SELECT e.id AS event_ref,e.external_event_id AS event_id,e.type,e.producer_id,e.sha256 AS payload_sha256,e.accepted_at,e.summary->>'booking_ref' AS booking_ref,
         count(j.id) AS jobs_total,
         count(j.id) FILTER(WHERE j.state='delivered') AS delivered,
         count(j.id) FILTER(WHERE j.state='dead') AS dead
@@ -200,6 +218,39 @@ async def events_page(
         else None,
         observed_at=datetime.now(UTC),
     )
+
+
+async def receiver_evidence(
+    settings: Settings, tenant: UUID, event_id: str, producer: str
+) -> ReceiverEvidence:
+    evaluator = None
+    try:
+        evaluator = make_engine(settings.database, "evaluator")
+        if not await verify_profile(evaluator, settings.database):
+            raise ValueError("Profile mismatch")
+        async with evaluator.connect() as connection:
+            result = await connection.execute(
+                text("""
+                SELECT r.consumer_id,r.receipt_id,b.id AS reservation_id,r.created_at
+                FROM sink.receipts r JOIN sink.reservations b
+                  ON (r.tenant_id,r.receipt_id)=(b.tenant_id,b.receipt_id)
+                WHERE r.tenant_id=:tenant AND r.external_event_id=:event AND r.producer_id=:producer
+                ORDER BY r.consumer_id
+            """),
+                {"tenant": tenant, "event": event_id, "producer": producer},
+            )
+            return ReceiverEvidence(
+                status="observed",
+                observed_at=datetime.now(UTC),
+                reservations=[ReceiverFact.model_validate(dict(row)) for row in result.mappings()],
+            )
+    except (SQLAlchemyError, OSError, ValueError):
+        return ReceiverEvidence(
+            status="unavailable", observed_at=datetime.now(UTC), reservations=[]
+        )
+    finally:
+        if evaluator is not None:
+            await evaluator.dispose()
 
 
 def resource_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
@@ -281,9 +332,12 @@ def resource_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
             """),
                 params,
             )
-            return EventDetail(
-                **dict(row), jobs=[JobInfo.model_validate(dict(job)) for job in jobs.mappings()]
-            )
+            selected = dict(row)
+            details = [JobInfo.model_validate(dict(job)) for job in jobs.mappings()]
+        evidence = await receiver_evidence(
+            settings, tenant_id, selected["event_id"], selected["producer_id"]
+        )
+        return EventDetail(**selected, jobs=details, receiver_evidence=evidence)
 
     @router.get("/dead-letters", response_model=DeadLetterPage)
     async def dead_letters(

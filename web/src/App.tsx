@@ -4,7 +4,10 @@ import { ThemeProvider } from "./design/theme";
 import { Landing } from "./routes/Landing";
 import { Login } from "./routes/Login";
 import { ApiDocs } from "./routes/ApiDocs";
-import { Overview } from "./routes/Overview";
+import { Events } from "./features/events/Events";
+import { EventDetail } from "./features/events/EventDetail";
+import { Attempts } from "./features/events/Attempts";
+import { Overview } from "./features/events/Overview";
 import { RequireAuth, Shell } from "./routes/Shell";
 
 export function App() {
@@ -23,6 +26,9 @@ export function App() {
               <Route element={<RequireAuth />}>
                 <Route element={<Shell />}>
                   <Route path="/overview" element={<Overview />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/events/:id" element={<EventDetail />} />
+                  <Route path="/events/:id/attempts" element={<Attempts />} />
                 </Route>
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

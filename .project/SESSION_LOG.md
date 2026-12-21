@@ -435,3 +435,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-10-01: VERIFIED. Actual responsive original shell and typed client built; fresh npm ci, build and Chromium 2 tests passed. Landing screenshot visually reviewed. TypeScript 5.9 pin resolved generator peer.
 - Previous HEAD: 341cd5f. Branch: main.
 - Next: RL-10-02. Build real overview dashboard, event search/details/attempts and live polling.
+
+## P10-003 • 2026-12-21T19:00:15+00:00
+
+- RL-10-02: IN_PROGRESS. Console shell and browser tests verified. Implementing data-rich overview and event investigation screens.
+- Previous HEAD: 7e0e4fd. Branch: main.
+- Next: RL-10-02. Extend actual scoped API evidence and build overview, event explorer, detail and attempts with polling and browser checks.
+
+## P10-004 • 2026-12-21T19:10:51+00:00
+
+- RL-10-02: VERIFIED. 12 scoped DB tests and real Chromium explorer passed; production build, lint, format, mypy and Ruff pass; reviewed both actual captures.
+- Previous HEAD: 7e0e4fd. Branch: main.
+- Next: RL-10-03. Implement scoped workers, ready/delayed queue drilldown and confirmed idempotent quarantine replay; verify actual browser workflow.
