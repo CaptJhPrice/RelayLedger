@@ -73,6 +73,15 @@ def seed(profile: Profile) -> None:
             )
             db.execute(
                 """
+                INSERT INTO sender.delivery_credentials
+                    (tenant_id,key_id,producer_id,consumer_id,valid_until)
+                VALUES (%s,%s,'producer','bookings',now()+interval '365 days')
+                ON CONFLICT(tenant_id,key_id) DO NOTHING
+                """,
+                (tenant, deliver_key),
+            )
+            db.execute(
+                """
                 INSERT INTO sender.destinations
                     (id,tenant_id,consumer_id,alias,version,signing_key_ref)
                 VALUES (%s,%s,'bookings','receiver',1,%s)

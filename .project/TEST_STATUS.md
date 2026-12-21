@@ -44,3 +44,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-06-01 P06-001, previous 472a437 dirty: check RL-06-01 36 passed (30 retry/rate-limit boundaries, actual persisted Retry-After and no early claim then generation 2, five ingestion/overload cases). Ruff/mypy passed.
 
 - RL-06-02 P06-003, previous 8da024f dirty: 3 real recovery tests passed (repeat passed). Owned child exited after claim with no dispatch; lease expired and was reclaimed, generation 2 claimed. Two reapers raced, one succeeded, old acknowledgment after generation 2 delivered changed no authoritative state. Actual child exited after receiving committed receiver receipt, replacement recovered same receipt and evaluator found one reservation. Child processes stopped. Ruff/mypy passed.
+
+- RL-06-03 P06-005, previous d60cf98 dirty: 2 real replay tests passed, zero failures/skips. Two same-command concurrent requests one cycle and audit, stale expected version/different body conflict, generation monotonic and totals retained, revoked outbound credential blocks replay. Demo/test/queue head 0011_audit_scope; delivery key metadata seeded. Ruff/mypy passed.

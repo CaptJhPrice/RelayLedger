@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-06-03": ((PY, "-m", "pytest", "tests/worker/test_replay.py"),),
     "RL-06-02": ((PY, "-m", "pytest", "tests/worker/test_recovery.py"),),
     "RL-06-01": (
         (

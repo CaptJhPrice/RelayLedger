@@ -59,6 +59,22 @@ async def queued_fixture() -> AsyncIterator[QueueFixture]:
         yield QueueFixture(profile, owner, worker, event_id, accepted.event_ref)
     finally:
         async with owner.begin() as connection:
+            await connection.execute(
+                text("""
+                DELETE FROM sender.replay_commands c USING sender.jobs j,sender.events e
+                WHERE (c.tenant_id,c.job_id)=(j.tenant_id,j.id)
+                  AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id) AND e.external_event_id=:event
+            """),
+                {"event": event_id},
+            )
+            await connection.execute(
+                text("""
+                DELETE FROM sender.audit a USING sender.jobs j,sender.events e
+                WHERE (a.tenant_id,a.target_id)=(j.tenant_id,j.id)
+                  AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id) AND e.external_event_id=:event
+            """),
+                {"event": event_id},
+            )
             for table in ("late_observations", "attempts", "transitions"):
                 await connection.execute(
                     text(f"""

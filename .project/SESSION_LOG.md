@@ -271,3 +271,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-06-02: VERIFIED. 3 actual crash/reclaim tests passed including exit after claim, two-reaper race and old ACK, exit after committed receipt and single reservation after replacement. No child processes remain.
 - Previous HEAD: 8da024f. Branch: main.
 - Next: RL-06-03. Implement durable DLQ view and audited command-idempotent replay.
+
+## P06-005 • 2026-12-21T15:22:49+00:00
+
+- RL-06-03: IN_PROGRESS. Crash recovery tested. Implementing durable dead-letter replay and actor audit.
+- Previous HEAD: d60cf98. Branch: main.
+- Next: RL-06-03. Add replay command ledger, key checks, version predicate and race tests.
+
+## P06-006 • 2026-12-21T15:25:40+00:00
+
+- RL-06-03: VERIFIED. Two real replay tests passed, one audit/one cycle on command race, version conflict, retained attempts/generation and revoked-key denial. DB head 0011.
+- Previous HEAD: d60cf98. Branch: main.
+- Next: RL-06-04. Run full current reliability gate and record observed evidence.

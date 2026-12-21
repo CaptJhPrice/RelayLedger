@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P06-004 • 2026-12-21T15:22:47+00:00. Task transitions below.
+Checkpoint P06-006 • 2026-12-21T15:25:40+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -216,11 +216,11 @@ Checkpoint P06-004 • 2026-12-21T15:22:47+00:00. Task transitions below.
 
 - Dependencies — RL-06-02
 - Acceptance — Replay race creates one cycle and preserves old receipts and generation
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/replay.py tests/recovery/test_replay.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-06-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Add DLQ and command-idempotent audited replay. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:25:40+00:00. Two real replay tests passed, one audit/one cycle on command race, version conflict, retained attempts/generation and revoked-key denial. DB head 0011.
+- Remaining — None.
 
 ## RL-06-04 • Run first full reliability gate
 

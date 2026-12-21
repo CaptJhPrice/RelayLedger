@@ -50,3 +50,5 @@ RL-05-03: check RL-05-03 verifies unexpired fence, expired-before-reclaim reject
 RL-06-01: check RL-06-01 invokes retry/rate-limit units, schedule persisted against PostgreSQL and ingestion backpressure integration tests. Retry horizon 300 seconds; five claims per cycle and full jitter up to min(30s, 0.5s × 2^(attempt-1)).
 
 RL-06-02: check RL-06-02 runs bounded actual child crash barriers, two-reaper race and stale acknowledgment checks on queue profile.
+
+RL-06-03: check RL-06-03 exercises scoped durable DLQ, audited replay command race and revoked key denial.

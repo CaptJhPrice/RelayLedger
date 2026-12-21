@@ -46,6 +46,7 @@ async def prepare_dispatch(engine: AsyncEngine, claim: Claim) -> str | None:
         "job": claim.job_id,
         "worker": claim.worker_id,
         "generation": claim.generation,
+        "producer": claim.producer_id,
     }
     async with engine.begin() as connection:
         await connection.execute(
@@ -56,19 +57,25 @@ async def prepare_dispatch(engine: AsyncEngine, claim: Claim) -> str | None:
         )
         valid = await connection.execute(
             text("""
-            SELECT d.enabled FROM sender.jobs j JOIN sender.destinations d
+            SELECT d.enabled, k.key_id IS NOT NULL AS key_active FROM sender.jobs j JOIN sender.destinations d
               ON (j.tenant_id,j.destination_id)=(d.tenant_id,d.id)
+            LEFT JOIN sender.delivery_credentials k ON k.tenant_id=j.tenant_id
+              AND k.key_id=d.signing_key_ref AND k.consumer_id=j.consumer_id
+              AND k.producer_id=:producer AND k.revoked_at IS NULL
+              AND k.valid_from<=clock_timestamp() AND k.valid_until>clock_timestamp()
             WHERE j.tenant_id=:tenant AND j.id=:job AND j.state='leased'
               AND j.lease_owner=:worker AND j.generation=:generation
               AND j.lease_until>clock_timestamp()
         """),
             identity,
         )
-        enabled = valid.scalar_one_or_none()
-        if enabled is None:
+        route = valid.mappings().one_or_none()
+        if route is None:
             return "stale_lease"
-        if not enabled:
+        if not route["enabled"]:
             return "destination_disabled"
+        if not route["key_active"]:
+            return "delivery_key_unavailable"
         updated = await connection.execute(
             text("""
             UPDATE sender.attempts SET dispatched_at=clock_timestamp()
