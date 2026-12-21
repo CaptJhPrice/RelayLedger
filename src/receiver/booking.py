@@ -3,24 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from uuid import UUID, uuid4
+from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from receiver.auth import DeliveryCredential, load_delivery_credential, reserve_delivery_nonce
 from relayledger.signing import SignedHeaders, WireError, digest, invalid_signature
-from relayledger.wire import BookingEvent
-
-
-class Receipt(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    receipt_id: UUID
-    event_id: str
-    booking_ref: str
-    payload_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    reservation_id: UUID
+from relayledger.wire import BookingEvent, Receipt
 
 
 async def commit_booking(

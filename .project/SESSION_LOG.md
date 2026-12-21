@@ -223,3 +223,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-05-01: VERIFIED. Real PostgreSQL claim race passed. Held due job skipped, one remaining generation won, attempts persisted, future job untouched. Dedicated queue profile at 0007.
 - Previous HEAD: d8e0d46. Branch: main.
 - Next: RL-05-02. Implement bounded signed HTTPX delivery and validate receipt outside transaction.
+
+## P05-003 • 2026-12-21T15:11:14+00:00
+
+- RL-05-02: IN_PROGRESS. Bounded competing claim verified. Implementing delivery HTTP without DB transaction.
+- Previous HEAD: 612dcac. Branch: main.
+- Next: RL-05-02. Add dispatch preparation/fence, pooled bounded HTTP and real controlled peer tests.
+
+## P05-004 • 2026-12-21T15:14:14+00:00
+
+- RL-05-02: VERIFIED. Three controlled real HTTP tests passed: no sender DB transaction during slow I/O, immutable signed bytes, invalid success rejected and expired lease does not dispatch. DB head 0008.
+- Previous HEAD: 612dcac. Branch: main.
+- Next: RL-05-03. Implement fenced finalize and bounded coordinated worker drain.

@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P05-002 • 2026-12-21T15:11:12+00:00. Task transitions below.
+Checkpoint P05-004 • 2026-12-21T15:14:14+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -176,11 +176,11 @@ Checkpoint P05-002 • 2026-12-21T15:11:12+00:00. Task transitions below.
 
 - Dependencies — RL-05-01
 - Acceptance — Probe no open sender transaction during slow I/O and reject invalid response shape
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/worker/ tests/worker/test_dispatch.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-05-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Run pooled HTTPX dispatch with signed immutable payload and hard deadlines. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:14:14+00:00. Three controlled real HTTP tests passed: no sender DB transaction during slow I/O, immutable signed bytes, invalid success rejected and expired lease does not dispatch. DB head 0008.
+- Remaining — None.
 
 ## RL-05-03 • Finalize with fenced writes and coordinated shutdown
 

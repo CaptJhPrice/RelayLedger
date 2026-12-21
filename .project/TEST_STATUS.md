@@ -36,3 +36,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-04-03 P04-005, previous 5b87161 dirty: real socket/managed receiver lost-result check passed (1 passed, 0 failed/skipped). Independent evaluator observed receipt and booking before sender discarded response; retry returns exactly stored receipt, one reservation, two journal observations (new, duplicate); child stopped.
 
 - RL-05-01 P05-001, previous d8e0d46 dirty: real queue profile test 1 passed. Held oldest due job locked by independent connection, claimant skipped it and took second; after release two competing claimants yielded one winner. Future job remained ready; each leased job had one attempt/generation. Types/Ruff passed. Demo/test/queue head 0007_attempts.
+
+- RL-05-02 P05-003, previous 612dcac dirty: actual local HTTP peer tests 3 passed. Peer verified original body and signature; independent same-role pg_stat_activity saw zero open sender transactions while handling slow I/O. Valid receipt recognized, malformed success rejected, expired lease had no dispatch marker. Ruff/mypy passed. Demo/test/queue schema 0008_dispatch.

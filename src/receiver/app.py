@@ -6,12 +6,13 @@ from fastapi import FastAPI, Request, Response
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from receiver.auth import DELIVERY_PATH, authenticate_delivery
-from receiver.booking import Receipt, commit_booking
+from receiver.booking import commit_booking
 from relayledger.database import make_engine
 from relayledger.limits import AnonymousLimits
 from relayledger.service import service_app
 from relayledger.settings import Settings
 from relayledger.signing import headers_from, parse_event, read_body
+from relayledger.wire import Receipt
 
 
 def create_receiver(settings: Settings, engine: AsyncEngine | None = None) -> FastAPI:

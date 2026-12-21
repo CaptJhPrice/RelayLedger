@@ -160,7 +160,7 @@ async def read_body(request: Request) -> bytes:
     return bytes(body)
 
 
-def parse_event(body: bytes) -> BookingEvent:
+def strict_json(body: bytes) -> object:
     def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
         result: dict[str, object] = {}
         for key, value in pairs:
@@ -178,6 +178,11 @@ def parse_event(body: bytes) -> BookingEvent:
         )
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise WireError("malformed_json", 400, "Malformed JSON") from exc
+    return parsed
+
+
+def parse_event(body: bytes) -> BookingEvent:
+    parsed = strict_json(body)
     try:
         # Literal[1] alone treats True as equal to 1; enforce actual integer.
         if isinstance(parsed, dict) and type(parsed.get("schema_version")) is not int:

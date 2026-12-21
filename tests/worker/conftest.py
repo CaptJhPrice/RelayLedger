@@ -1,0 +1,79 @@
+"""Real queue fixtures scoped to the disposable queue profile."""
+
+import time
+from collections.abc import AsyncIterator
+from dataclasses import dataclass
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
+
+from relayledger.credentials import load_credential
+from relayledger.database import make_engine
+from relayledger.ingestion import accept_event
+from relayledger.profiles import Profile
+from relayledger.queue import Claim, claim_one
+from relayledger.signing import SignedHeaders, parse_event
+from tools.producer import booking_bytes
+
+
+@dataclass
+class WorkerFixture:
+    profile: Profile
+    owner: AsyncEngine
+    worker: AsyncEngine
+    claim: Claim
+
+
+@pytest.fixture
+async def worker_fixture() -> AsyncIterator[WorkerFixture]:
+    profile = Profile("queue")
+    owner, api, worker = (
+        make_engine(profile, "migrator"),
+        make_engine(profile, "api"),
+        make_engine(profile, "worker"),
+    )
+    event_id = f"worker-{uuid4().hex}"
+    try:
+        async with owner.connect() as connection:
+            assert (
+                await connection.execute(
+                    text("SELECT count(*) FROM sender.jobs WHERE state IN ('ready','retry_wait')")
+                )
+            ).scalar_one() == 0
+        async with api.begin() as connection:
+            credential = await load_credential(connection, "queue-a-ingest")
+        body = booking_bytes(event_id)
+        headers = SignedHeaders(credential.key_id, int(time.time()), uuid4().hex, "unused")
+        accepted = await accept_event(api, credential, headers, body, parse_event(body), uuid4())
+        claim = await claim_one(worker, uuid4())
+        assert claim is not None and claim.event_ref == accepted.event_ref
+        yield WorkerFixture(profile, owner, worker, claim)
+    finally:
+        async with owner.begin() as connection:
+            for table in ("attempts", "transitions"):
+                await connection.execute(
+                    text(f"""
+                    DELETE FROM sender.{table} c USING sender.jobs j,sender.events e
+                    WHERE (c.tenant_id,c.job_id)=(j.tenant_id,j.id)
+                      AND (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+                      AND e.external_event_id=:event
+                """),
+                    {"event": event_id},
+                )
+            await connection.execute(
+                text("""
+                DELETE FROM sender.jobs j USING sender.events e
+                WHERE (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+                    AND e.external_event_id=:event
+            """),
+                {"event": event_id},
+            )
+            await connection.execute(
+                text("DELETE FROM sender.events WHERE external_event_id=:event"),
+                {"event": event_id},
+            )
+        await worker.dispose()
+        await api.dispose()
+        await owner.dispose()

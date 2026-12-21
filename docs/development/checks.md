@@ -42,3 +42,5 @@ RL-04-02: test profile upgraded to 0006, tools/rl.py check RL-04-02 runs three a
 RL-04-03: tools/rl.py check RL-04-03 starts owned receiver process, discards first response after independent commit, retries signed immutable bytes and reconciles one reservation.
 
 RL-05-01: bootstrap/migrate/seed queue profile (disposable queue tests), then check RL-05-01 proves competing SKIP LOCKED claims and attempt persistence.
+
+RL-05-02: check RL-05-02 runs controlled real loopback HTTP peer with DB transaction probe and fenced dispatch.

@@ -5,8 +5,16 @@ from __future__ import annotations
 import re
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal, Self
+from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 Identifier = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
 
@@ -60,3 +68,12 @@ class BookingEvent(BaseModel):
         if parsed.tzinfo != UTC:
             raise ValueError("Expected UTC instant")
         return parsed
+
+
+class Receipt(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    receipt_id: UUID
+    event_id: Identifier
+    booking_ref: Identifier
+    payload_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    reservation_id: UUID
