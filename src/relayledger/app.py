@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from relayledger.analytics.routes import analytics_routes
 from relayledger.api import signed_routes
 from relayledger.api.resources import resource_routes
 from relayledger.auth.admin import admin_routes
@@ -19,4 +20,5 @@ def create_app(settings: Settings, engine: AsyncEngine | None = None) -> FastAPI
     app.include_router(console_routes(settings, db))
     app.include_router(admin_routes(settings, db))
     app.include_router(resource_routes(settings, db))
+    app.include_router(analytics_routes(settings, db))
     return app

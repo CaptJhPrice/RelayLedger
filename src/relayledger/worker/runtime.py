@@ -10,6 +10,7 @@ import httpx
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from relayledger.analytics import sample_queues
 from relayledger.queue import claim_one
 from relayledger.reaper import reclaim_expired
 from relayledger.retry import decide
@@ -99,6 +100,7 @@ class Worker:
         while not self.draining.is_set():
             try:
                 await heartbeat(self.engine, self.boot_id, self.settings.worker_concurrency, False)
+                await sample_queues(self.engine)
             except SQLAlchemyError:
                 pass
             try:

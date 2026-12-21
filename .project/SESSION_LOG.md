@@ -399,3 +399,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-09-01: VERIFIED. 3 real telemetry checks passed: redacted logs, boot heartbeat/stale scope, cross-process retry trace and receipt. Raw run ACL restricted, schema 0016.
 - Previous HEAD: 4f7f522. Branch: main.
 - Next: RL-09-02. Implement scoped aggregate, search and stable cursor analytics.
+
+## P09-003 • 2026-12-21T18:36:19+00:00
+
+- RL-09-02: IN_PROGRESS. Telemetry trace/heartbeat verified. Implement scoped analytics queries and current console data.
+- Previous HEAD: bf4f779. Branch: main.
+- Next: RL-09-02. Add event attempts/timeline, queue and metric aggregates, worker views, stable cursor filters and DB tests.
+
+## P09-004 • 2026-12-21T18:42:26+00:00
+
+- RL-09-02: VERIFIED. 12 analytics and isolation tests passed. Independent live totals, actual minute samples, active-insert cursors, receipt attempts/timeline and platform worker scope verified. Schema 0017.
+- Previous HEAD: bf4f779. Branch: main.
+- Next: RL-09-03. Implement resource monitoring and measured incident runbooks.

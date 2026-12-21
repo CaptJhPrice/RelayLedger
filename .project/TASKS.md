@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P09-002 • 2026-12-21T18:36:16+00:00. Task transitions below.
+Checkpoint P09-004 • 2026-12-21T18:42:26+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -306,11 +306,11 @@ Checkpoint P09-002 • 2026-12-21T18:36:16+00:00. Task transitions below.
 
 - Dependencies — RL-09-01
 - Acceptance — Independent fixture totals match, repeated pages stable with active inserts
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/analytics/ tests/analytics/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build scoped aggregates, search, stable cursors and freshness. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T18:42:26+00:00. 12 analytics and isolation tests passed. Independent live totals, actual minute samples, active-insert cursors, receipt attempts/timeline and platform worker scope verified. Schema 0017.
+- Remaining — None.
 
 ## RL-09-03 • Ship resource monitoring and incident runbooks
 

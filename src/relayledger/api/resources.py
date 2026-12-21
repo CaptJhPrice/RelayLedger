@@ -7,11 +7,11 @@ import csv
 import io
 import json
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Self
 from uuid import UUID
 
 from fastapi import APIRouter, Header, Query, Request, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
@@ -30,6 +30,19 @@ class EventSummary(BaseModel):
     jobs_total: int
     delivered: int
     dead: int
+    booking_ref: str | None = None
+
+    delivery_state: str = "pending"
+
+    @model_validator(mode="after")
+    def derive(self) -> Self:
+        if self.dead:
+            self.delivery_state = "attention"
+        elif self.jobs_total and self.delivered == self.jobs_total:
+            self.delivery_state = "delivered"
+        elif self.delivered:
+            self.delivery_state = "partial"
+        return self
 
 
 class EventPage(BaseModel):
@@ -48,10 +61,30 @@ class JobInfo(BaseModel):
     row_version: int
     receipt_id: UUID | None
     last_error_code: str | None
+    available_at: datetime
+    lease_until: datetime | None
+    completed_at: datetime | None
 
 
 class EventDetail(EventSummary):
     jobs: list[JobInfo]
+
+
+class DeadLetterInfo(BaseModel):
+    id: UUID
+    event_id: UUID
+    consumer_id: str
+    cycle: int
+    total_attempts: int
+    last_error_code: str | None
+    row_version: int
+    completed_at: datetime
+
+
+class DeadLetterPage(BaseModel):
+    items: list[DeadLetterInfo]
+    next_cursor: str | None
+    observed_at: datetime
 
 
 class ReplayBody(BaseModel):
@@ -67,11 +100,11 @@ class ReplayResponse(BaseModel):
     audit_id: int
 
 
-def make_cursor(tenant: UUID, row: EventSummary) -> str:
+def encode_cursor(tenant: UUID, stamp: datetime, reference: UUID) -> str:
     return (
         base64.urlsafe_b64encode(
             json.dumps(
-                [str(tenant), row.accepted_at.isoformat(), str(row.event_ref)],
+                [str(tenant), stamp.isoformat(), str(reference)],
                 separators=(",", ":"),
             ).encode()
         )
@@ -97,7 +130,7 @@ def decode_cursor(tenant: UUID, cursor: str) -> tuple[datetime, UUID]:
 
 
 SUMMARY_SELECT = """
-    SELECT e.id AS event_ref,e.external_event_id AS event_id,e.type,e.accepted_at,
+    SELECT e.id AS event_ref,e.external_event_id AS event_id,e.type,e.accepted_at,e.summary->>'booking_ref' AS booking_ref,
         count(j.id) AS jobs_total,
         count(j.id) FILTER(WHERE j.state='delivered') AS delivered,
         count(j.id) FILTER(WHERE j.state='dead') AS dead
@@ -112,13 +145,31 @@ async def events_page(
     cursor: str | None,
     external_id: str | None,
     state: str | None,
+    consumer: str | None = None,
+    date_from: datetime | None = None,
+    date_to: datetime | None = None,
 ) -> EventPage:
+    until = date_to or datetime.now(UTC)
+    since = date_from or until - timedelta(days=90)
+    if (
+        since.tzinfo is None
+        or until.tzinfo is None
+        or since > until
+        or until - since > timedelta(days=90)
+    ):
+        raise WireError("invalid_date_range", 400, "Expected bounded UTC date range")
     params: dict[str, object] = {
         "tenant": tenant,
         "limit": limit + 1,
-        "since": datetime.now(UTC) - timedelta(days=90),
+        "since": since,
+        "until": until,
     }
-    clauses = ["e.tenant_id=:tenant", "e.accepted_at>=:since"]
+    clauses = ["e.tenant_id=:tenant", "e.accepted_at>=:since", "e.accepted_at<=:until"]
+    if consumer is not None:
+        clauses.append(
+            "EXISTS (SELECT 1 FROM sender.jobs by_consumer WHERE (by_consumer.tenant_id,by_consumer.event_id)=(e.tenant_id,e.id) AND by_consumer.consumer_id=:consumer)"
+        )
+        params["consumer"] = consumer
     if external_id is not None:
         clauses.append("e.external_event_id=:external")
         params["external"] = external_id
@@ -144,7 +195,9 @@ async def events_page(
     rows = [EventSummary.model_validate(dict(row)) for row in result.mappings()]
     return EventPage(
         items=rows[:limit],
-        next_cursor=make_cursor(tenant, rows[limit - 1]) if len(rows) > limit else None,
+        next_cursor=encode_cursor(tenant, rows[limit - 1].accepted_at, rows[limit - 1].event_ref)
+        if len(rows) > limit
+        else None,
         observed_at=datetime.now(UTC),
     )
 
@@ -160,11 +213,24 @@ def resource_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
         cursor: str | None = None,
         external_id: str | None = Query(None, max_length=64),
         state: str | None = None,
+        consumer: str | None = Query(None, max_length=64),
+        date_from: Annotated[datetime | None, Query(alias="from")] = None,
+        date_to: Annotated[datetime | None, Query(alias="to")] = None,
     ) -> EventPage:
         actor = await request_actor(engine, request, settings)
         async with engine.begin() as connection:
             await require_tenant_role(connection, actor, tenant_id, "viewer")
-            return await events_page(connection, tenant_id, limit, cursor, external_id, state)
+            return await events_page(
+                connection,
+                tenant_id,
+                limit,
+                cursor,
+                external_id,
+                state,
+                consumer,
+                date_from,
+                date_to,
+            )
 
     @router.get("/events/export.csv")
     async def export_events(request: Request, tenant_id: UUID) -> Response:
@@ -210,7 +276,7 @@ def resource_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
                 raise WireError("not_found", 404, "Event not found")
             jobs = await connection.execute(
                 text("""
-                SELECT id,consumer_id,state,cycle,generation,total_attempts,row_version,receipt_id,last_error_code
+                SELECT id,consumer_id,state,cycle,generation,total_attempts,row_version,receipt_id,last_error_code,available_at,lease_until,completed_at
                 FROM sender.jobs WHERE tenant_id=:tenant AND event_id=:event ORDER BY consumer_id
             """),
                 params,
@@ -219,21 +285,43 @@ def resource_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
                 **dict(row), jobs=[JobInfo.model_validate(dict(job)) for job in jobs.mappings()]
             )
 
-    @router.get("/dead-letters")
+    @router.get("/dead-letters", response_model=DeadLetterPage)
     async def dead_letters(
-        request: Request, tenant_id: UUID, limit: int = Query(25, ge=1, le=100)
-    ) -> list[dict[str, object]]:
+        request: Request,
+        tenant_id: UUID,
+        limit: int = Query(25, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> DeadLetterPage:
         actor = await request_actor(engine, request, settings)
+        params: dict[str, object] = {"tenant": tenant_id, "limit": limit + 1}
+        predicate = ""
+        if cursor is not None:
+            stamp, ref = decode_cursor(tenant_id, cursor)
+            predicate = " AND (completed_at,id)<(:stamp,:ref)"
+            params.update(stamp=stamp, ref=ref)
         async with engine.begin() as connection:
             await require_tenant_role(connection, actor, tenant_id, "viewer")
             result = await connection.execute(
-                text("""
+                text(
+                    """
                 SELECT id,event_id,consumer_id,cycle,total_attempts,last_error_code,row_version,completed_at
-                FROM sender.dead_letters WHERE tenant_id=:tenant ORDER BY completed_at DESC,id DESC LIMIT :limit
-            """),
-                {"tenant": tenant_id, "limit": limit},
+                FROM sender.dead_letters WHERE tenant_id=:tenant
+            """
+                    + predicate
+                    + " ORDER BY completed_at DESC,id DESC LIMIT :limit"
+                ),
+                params,
             )
-            return [dict(row) for row in result.mappings()]
+            rows = [DeadLetterInfo.model_validate(dict(row)) for row in result.mappings()]
+            return DeadLetterPage(
+                items=rows[:limit],
+                next_cursor=encode_cursor(
+                    tenant_id, rows[limit - 1].completed_at, rows[limit - 1].id
+                )
+                if len(rows) > limit
+                else None,
+                observed_at=datetime.now(UTC),
+            )
 
     @router.post("/jobs/{job_id}/replay", response_model=ReplayResponse, status_code=202)
     async def replay(
