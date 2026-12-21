@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 class QueueSummary(BaseModel):
     ready: int
     due: int
+    delayed: int
     leased: int
     retry_wait: int
     dead: int
@@ -50,11 +51,14 @@ class MinuteSample(BaseModel):
     attempts: int
 
 
-async def queue_summary(connection: AsyncConnection, tenant: UUID) -> QueueSummary:
+async def queue_summary(
+    connection: AsyncConnection, tenant: UUID, consumer: str | None = None
+) -> QueueSummary:
     result = await connection.execute(
         text("""
         SELECT count(*) FILTER(WHERE state='ready') AS ready,
                count(*) FILTER(WHERE state IN ('ready','retry_wait') AND available_at<=clock_timestamp()) AS due,
+               count(*) FILTER(WHERE state IN ('ready','retry_wait') AND available_at>clock_timestamp()) AS delayed,
                count(*) FILTER(WHERE state='leased') AS leased,
                count(*) FILTER(WHERE state='retry_wait') AS retry_wait,
                count(*) FILTER(WHERE state='dead') AS dead,
@@ -63,9 +67,9 @@ async def queue_summary(connection: AsyncConnection, tenant: UUID) -> QueueSumma
                     FILTER(WHERE state IN ('ready','retry_wait') AND available_at<=clock_timestamp()))*1000))::bigint AS oldest_due_ms,
                (SELECT in_flight_limit FROM sender.scheduler WHERE tenant_id=:tenant) AS in_flight_limit,
                clock_timestamp() AS observed_at
-        FROM sender.jobs WHERE tenant_id=:tenant
+        FROM sender.jobs WHERE tenant_id=:tenant AND (CAST(:consumer AS text) IS NULL OR consumer_id=:consumer)
     """),
-        {"tenant": tenant},
+        {"tenant": tenant, "consumer": consumer},
     )
     row = dict(result.mappings().one())
     if row["due"] == 0:

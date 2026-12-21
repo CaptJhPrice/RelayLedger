@@ -8,6 +8,9 @@ import { Events } from "./features/events/Events";
 import { EventDetail } from "./features/events/EventDetail";
 import { Attempts } from "./features/events/Attempts";
 import { Overview } from "./features/events/Overview";
+import { Workers } from "./features/operations/Workers";
+import { Queues } from "./features/operations/Queues";
+import { DeadLetters } from "./features/operations/DeadLetters";
 import { RequireAuth, Shell } from "./routes/Shell";
 
 export function App() {
@@ -27,6 +30,9 @@ export function App() {
                 <Route element={<Shell />}>
                   <Route path="/overview" element={<Overview />} />
                   <Route path="/events" element={<Events />} />
+                  <Route path="/workers" element={<Workers />} />
+                  <Route path="/queues" element={<Queues />} />
+                  <Route path="/dead-letters" element={<DeadLetters />} />
                   <Route path="/events/:id" element={<EventDetail />} />
                   <Route path="/events/:id/attempts" element={<Attempts />} />
                 </Route>

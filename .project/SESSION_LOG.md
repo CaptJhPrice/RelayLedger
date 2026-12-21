@@ -447,3 +447,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-10-02: VERIFIED. 12 scoped DB tests and real Chromium explorer passed; production build, lint, format, mypy and Ruff pass; reviewed both actual captures.
 - Previous HEAD: 7e0e4fd. Branch: main.
 - Next: RL-10-03. Implement scoped workers, ready/delayed queue drilldown and confirmed idempotent quarantine replay; verify actual browser workflow.
+
+## P10-005 • 2026-12-21T19:11:01+00:00
+
+- RL-10-03: IN_PROGRESS. Event investigation verified on 8326a2c; no migration changes.
+- Previous HEAD: 8326a2c. Branch: main.
+- Next: RL-10-03. Implement operations views and scoped queue job details, then verify stale worker, delayed drilldown and confirmed replay via real Chromium.
+
+## P10-006 • 2026-12-21T19:18:54+00:00
+
+- RL-10-03: TESTED. First real Chromium operations journey passed (90s); four focused backend checks passed after correcting cross-tenant denial expectation to 404; production build, lint, Prettier validated. Registry Chromium rerun active.
+- Previous HEAD: 8326a2c. Branch: main.
+- Next: RL-10-03. Inspect registry browser result, reconcile and then commit workers, queues and dead-letter replay before RL-10-04.
+
+## P10-007 • 2026-12-21T19:19:26+00:00
+
+- RL-10-03: VERIFIED. Registry passed: 4 DB tests and real Chromium operations journey; production build and format/lint passed. Actual single replay and audit verified.
+- Previous HEAD: 8326a2c. Branch: main.
+- Next: RL-10-04. Implement scoped tenant membership, credential and route settings controls; filtered audit and offline API signing documentation; verify forbidden and persisting changes.

@@ -417,6 +417,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/queues/jobs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Queue Jobs */
+    get: operations["queue_jobs_api_v1_queues_jobs_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/metrics/summary": {
     parameters: {
       query?: never;
@@ -962,12 +979,54 @@ export interface components {
       /** Secret Hex */
       secret_hex: string;
     };
+    /** QueueJob */
+    QueueJob: {
+      /**
+       * Job Id
+       * Format: uuid
+       */
+      job_id: string;
+      /**
+       * Event Ref
+       * Format: uuid
+       */
+      event_ref: string;
+      /** Event Id */
+      event_id: string;
+      /** Consumer Id */
+      consumer_id: string;
+      /** State */
+      state: string;
+      /**
+       * Available At
+       * Format: date-time
+       */
+      available_at: string;
+      /** Lease Until */
+      lease_until: string | null;
+      /** Total Attempts */
+      total_attempts: number;
+    };
+    /** QueueJobs */
+    QueueJobs: {
+      /** Items */
+      items: components["schemas"]["QueueJob"][];
+      /** Consumers */
+      consumers: string[];
+      /**
+       * Observed At
+       * Format: date-time
+       */
+      observed_at: string;
+    };
     /** QueueSummary */
     QueueSummary: {
       /** Ready */
       ready: number;
       /** Due */
       due: number;
+      /** Delayed */
+      delayed: number;
       /** Leased */
       leased: number;
       /** Retry Wait */
@@ -1098,6 +1157,8 @@ export interface components {
       ready: number;
       /** Due */
       due: number;
+      /** Delayed */
+      delayed: number;
       /** Leased */
       leased: number;
       /** Retry Wait */
@@ -1256,6 +1317,10 @@ export interface components {
       rss_bytes?: number | null;
       /** Cpu Ms */
       cpu_ms?: number | null;
+      /** Scoped Claims */
+      scoped_claims?: number | null;
+      /** Scoped In Flight */
+      scoped_in_flight?: number | null;
     };
     /** WorkerSnapshot */
     WorkerSnapshot: {
@@ -2311,6 +2376,7 @@ export interface operations {
     parameters: {
       query: {
         tenant_id: string;
+        consumer?: string | null;
       };
       header?: never;
       path?: never;
@@ -2325,6 +2391,40 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["QueueSummary"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  queue_jobs_api_v1_queues_jobs_get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+        consumer?: string | null;
+        availability?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["QueueJobs"];
         };
       };
       /** @description Validation Error */

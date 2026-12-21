@@ -73,6 +73,25 @@ class WorkerInfo(BaseModel):
     concurrency: int | None = None
     rss_bytes: int | None = None
     cpu_ms: int | None = None
+    scoped_claims: int | None = None
+    scoped_in_flight: int | None = None
+
+
+class QueueJob(BaseModel):
+    job_id: UUID
+    event_ref: UUID
+    event_id: str
+    consumer_id: str
+    state: str
+    available_at: datetime
+    lease_until: datetime | None
+    total_attempts: int
+
+
+class QueueJobs(BaseModel):
+    items: list[QueueJob]
+    consumers: list[str]
+    observed_at: datetime
 
 
 class WorkerSnapshot(BaseModel):
@@ -205,11 +224,62 @@ def analytics_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
             )
 
     @router.get("/queues", response_model=QueueSummary)
-    async def queues(request: Request, tenant_id: UUID) -> QueueSummary:
+    async def queues(
+        request: Request, tenant_id: UUID, consumer: str | None = None
+    ) -> QueueSummary:
         actor = await request_actor(engine, request, settings)
         async with engine.begin() as connection:
             await require_tenant_role(connection, actor, tenant_id, "viewer")
-            return await queue_summary(connection, tenant_id)
+            return await queue_summary(connection, tenant_id, consumer)
+
+    @router.get("/queues/jobs", response_model=QueueJobs)
+    async def queue_jobs(
+        request: Request,
+        tenant_id: UUID,
+        consumer: str | None = None,
+        availability: str = "due",
+        limit: int = Query(25, ge=1, le=100),
+    ) -> QueueJobs:
+        predicates = {
+            "due": "j.state IN ('ready','retry_wait') AND j.available_at<=clock_timestamp()",
+            "delayed": "j.state IN ('ready','retry_wait') AND j.available_at>clock_timestamp()",
+            "leased": "j.state='leased'",
+        }
+        if availability not in predicates:
+            raise WireError("invalid_filter", 400, "Invalid availability filter")
+        actor = await request_actor(engine, request, settings)
+        async with engine.begin() as connection:
+            await require_tenant_role(connection, actor, tenant_id, "viewer")
+            rows = await connection.execute(
+                text(
+                    """
+                SELECT j.id AS job_id,j.event_id AS event_ref,e.external_event_id AS event_id,
+                       j.consumer_id,j.state,j.available_at,j.lease_until,j.total_attempts
+                FROM sender.jobs j JOIN sender.events e ON (j.tenant_id,j.event_id)=(e.tenant_id,e.id)
+                WHERE j.tenant_id=:tenant AND (CAST(:consumer AS text) IS NULL OR j.consumer_id=:consumer)
+                AND """
+                    + predicates[availability]
+                    + " ORDER BY j.available_at,j.id LIMIT :limit"
+                ),
+                {"tenant": tenant_id, "consumer": consumer, "limit": limit},
+            )
+            consumers = (
+                (
+                    await connection.execute(
+                        text("""
+                SELECT DISTINCT consumer_id FROM sender.jobs WHERE tenant_id=:tenant ORDER BY consumer_id
+            """),
+                        {"tenant": tenant_id},
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            return QueueJobs(
+                items=[QueueJob.model_validate(dict(row)) for row in rows.mappings()],
+                consumers=list(consumers),
+                observed_at=datetime.now(UTC),
+            )
 
     @router.get("/metrics/summary", response_model=Summary)
     async def summary(
@@ -251,7 +321,12 @@ def analytics_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
             else:
                 await require_tenant_role(connection, actor, tenant_id, "viewer")
                 result = await connection.execute(
-                    text("SELECT * FROM sender.tenant_workers(:tenant)"), {"tenant": tenant_id}
+                    text("""
+                        SELECT w.*, (SELECT count(*) FROM sender.attempts a WHERE a.tenant_id=:tenant AND a.worker_id=w.boot_id) AS scoped_claims,
+                            (SELECT count(*) FROM sender.jobs j WHERE j.tenant_id=:tenant AND j.lease_owner=w.boot_id AND j.state='leased') AS scoped_in_flight
+                        FROM sender.tenant_workers(:tenant) w
+                    """),
+                    {"tenant": tenant_id},
                 )
             return WorkerSnapshot(
                 items=[WorkerInfo.model_validate(dict(row)) for row in result.mappings()],

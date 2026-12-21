@@ -210,7 +210,7 @@ export function Overview() {
               <h2>Queue activity</h2>
               <p className="small-text">Recorded UTC minute snapshots</p>
             </div>
-            <Link to="/events?state=ready" className="text-link">
+            <Link to="/queues?availability=due" className="text-link">
               Inspect ready work <ArrowRight size={15} />
             </Link>
           </div>

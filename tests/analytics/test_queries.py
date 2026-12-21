@@ -173,11 +173,35 @@ async def test_scoped_aggregates_cursor_history_and_trace_details() -> None:
                 "claimed",
                 "receipt_valid",
             }
+            jobs = (
+                await client.get(
+                    "/api/v1/queues/jobs",
+                    params={"tenant_id": tenant, "availability": "due", "consumer": "bookings"},
+                )
+            ).json()
+            assert all(row["consumer_id"] == "bookings" for row in jobs["items"])
+            other_client = b if client is a else a
+            assert (
+                await other_client.get("/api/v1/queues/jobs", params={"tenant_id": tenant})
+            ).status_code == 404
+            assert (
+                await client.get(
+                    "/api/v1/queues/jobs", params={"tenant_id": tenant, "availability": "invalid"}
+                )
+            ).status_code == 400
+            missing_route = (
+                await client.get(
+                    "/api/v1/queues", params={"tenant_id": tenant, "consumer": "nonexistent"}
+                )
+            ).json()
+            assert missing_route["due"] == missing_route["delayed"] == missing_route["leased"] == 0
             tenant_workers = (
                 await client.get("/api/v1/workers", params={"tenant_id": tenant})
             ).json()["items"]
             assert any(row["boot_id"] == str(boot) for row in tenant_workers)
             assert all("process_id" not in row for row in tenant_workers)
+            observed = next(row for row in tenant_workers if row["boot_id"] == str(boot))
+            assert observed["scoped_claims"] >= 1 and observed["scoped_in_flight"] == 0
             platform_workers = (await platform.get("/api/v1/workers")).json()["items"]
             assert any(
                 row["boot_id"] == str(boot) and row["process_id"] > 0 for row in platform_workers
