@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-02-03": ((PY, "-m", "pytest", "tests/integration/test_health.py"),),
     "RL-02-02": ((PY, "-m", "pytest", "tests/migrations/test_foundation.py"),),
     "RL-02-01": (
         (PY, "-m", "pip", "check"),
@@ -64,7 +65,38 @@ def main() -> int:
     commands.add_parser("doctor")
     task_check = commands.add_parser("check")
     task_check.add_argument("task")
+    from relayledger.profiles import PROFILES
+
+    start = commands.add_parser("start", help="Run sender API in foreground; Ctrl+C stops it")
+    start.add_argument("--profile", choices=PROFILES, required=True)
+    start.add_argument("--port", type=int, default=8000)
+    db = commands.add_parser("db")
+    db.add_argument("operation", choices=("upgrade", "current"))
+    db.add_argument("--profile", choices=PROFILES, required=True)
+    status = commands.add_parser("status")
+    status.add_argument("--profile", choices=PROFILES, required=True)
+    status.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    if args.command == "start":
+        print("Sender API foreground; use a second terminal for health/status; Ctrl+C to stop.")
+        return execute(
+            (PY, "-m", "tools.server", "--profile", args.profile, "--port", str(args.port)),
+            timeout=86400,
+        )
+    if args.command == "db":
+        return execute((PY, "-m", "tools.db.migrate", args.operation, "--profile", args.profile))
+    if args.command == "status":
+        import httpx
+
+        try:
+            response = httpx.get(
+                f"http://127.0.0.1:{args.port}/health/ready", timeout=5, trust_env=False
+            )
+            print(f"HTTP {response.status_code} /health/ready")
+            return 0 if response.status_code == 200 else 1
+        except httpx.HTTPError:
+            print("Sender API unavailable", file=sys.stderr)
+            return 1
     if args.command == "check":
         return check(args.task)
     return doctor()

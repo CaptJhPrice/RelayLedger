@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P02-004 • 2026-12-21T14:46:13+00:00. Task transitions below.
+Checkpoint P02-006 • 2026-12-21T14:49:01+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -86,11 +86,11 @@ Checkpoint P02-004 • 2026-12-21T14:46:13+00:00. Task transitions below.
 
 - Dependencies — RL-02-02
 - Acceptance — Live and unavailable DB readiness differ correctly and test profiles reject unsafe DB names
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/ tests/integration/ tools/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Set up FastAPI, typed settings, health, fixtures and local launchers. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:49:01+00:00. Actual FastAPI foreground process and async database health verified: five integration tests pass. Missing async extra and Windows loop mismatch fixed. Test DB is at 0002_identity.
+- Remaining — None.
 
 ## RL-02-04 • Configure private remote and community files
 

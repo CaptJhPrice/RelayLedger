@@ -7,3 +7,6 @@
 - First failing test and data, hypotheses tested, cause and contributing conditions
 - Containment, fix, alternatives considered and regression test
 - Verified revision, commands, evidence, remaining risk and close date
+
+- BUG-001 RL-02-03 RESOLVED: SQLAlchemy async import required greenlet; requirements lock includes asyncio extra and greenlet. Actual health test passed.
+- BUG-002 RL-02-03 RESOLVED: Windows default Proactor loop rejected by psycopg. Explicit selector loop for app and pytest. API launch and actual readiness tested.

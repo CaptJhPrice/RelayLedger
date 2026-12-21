@@ -109,3 +109,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-02-02: VERIFIED. Real PostgreSQL 18.7 migration test 2 passed; independent schemas, scoped credentials, role grants and rollback/upgrade verified on migration-only profile. Demo at 0002_identity.
 - Previous HEAD: dbcf086. Branch: main.
 - Next: RL-02-03. Implement typed profile settings, FastAPI health, local launch and real DB readiness fixtures.
+
+## P02-005 • 2026-12-21T14:46:15+00:00
+
+- RL-02-03: IN_PROGRESS. Real DB foundation committed; creating typed app and health checks.
+- Previous HEAD: b604f37. Branch: main.
+- Next: RL-02-03. Implement health and local launch with scoped settings, DB readiness and test coverage.
+
+## P02-006 • 2026-12-21T14:49:01+00:00
+
+- RL-02-03: VERIFIED. Actual FastAPI foreground process and async database health verified: five integration tests pass. Missing async extra and Windows loop mismatch fixed. Test DB is at 0002_identity.
+- Previous HEAD: b604f37. Branch: main.
+- Next: RL-02-04. Create community files and verified private GitHub remote on owner-confirmed account.
