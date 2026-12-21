@@ -117,6 +117,7 @@ async def dispatch(
         return Observation(None, None, failure, 0)
     headers = sign(secret, "deliver", "POST", DELIVERY_PATH, claim.signing_key_ref, claim.body)
     headers["Content-Type"] = "application/json"
+    headers["X-RL-Trace-Id"] = str(claim.trace_id)
     started = time.monotonic()
 
     def elapsed() -> int:

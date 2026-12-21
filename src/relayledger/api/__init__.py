@@ -23,6 +23,7 @@ from relayledger.signing import (
     read_body,
     verify,
 )
+from relayledger.telemetry import process_log
 from relayledger.wire import BookingData, BookingEvent
 
 INGEST_PATH = "/api/v1/events"
@@ -140,6 +141,13 @@ def signed_routes(settings: Settings, engine: AsyncEngine) -> APIRouter:
         )
         if accepted.duplicate:
             response.status_code = 200
+        process_log("sender").emit(
+            "event_duplicate" if accepted.duplicate else "event_accepted",
+            tenant_id=credential.tenant_id,
+            request_id=request.state.request_id,
+            event_ref=accepted.event_ref,
+            status=200 if accepted.duplicate else 202,
+        )
         return AcceptedEvent(
             event_ref=accepted.event_ref,
             event_id=accepted.event_id,

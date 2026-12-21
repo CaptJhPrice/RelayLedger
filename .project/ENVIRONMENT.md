@@ -31,3 +31,5 @@ Detection: Get-Command, py -0p, py -3.13 --version, git --version, node --versio
 - Private project-local ACLs restricted to current owner and SYSTEM (no global changes); profile console credential file verified inherited only two allow grants. Demo/test/queue synthetic console accounts seeded; secrets ignored and never printed.
 
 - Dedicated lab profile with separate lab-only runtime role, independently marked database, synthetic accounts/keys, routes select fixed fault_proxy alias. Ordinary profiles disabled by default. Lab schema 0015.
+
+- Ignored runs/ ACL now restricted to local owner and SYSTEM; project-local only. Demo/test/queue/lab head 0016_worker_health. Pinned psutil type stubs for strict mypy.

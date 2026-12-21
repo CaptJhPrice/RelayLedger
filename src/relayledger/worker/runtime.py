@@ -14,6 +14,7 @@ from relayledger.queue import claim_one
 from relayledger.reaper import reclaim_expired
 from relayledger.retry import decide
 from relayledger.settings import Settings
+from relayledger.telemetry import heartbeat, process_log
 from relayledger.worker.dispatch import delivery_client, dispatch
 from relayledger.worker.finalize import finalize
 
@@ -24,6 +25,7 @@ class Worker:
         self.engine = engine
         self.boot_id = uuid4()
         self.draining = asyncio.Event()
+        self.log = process_log("worker")
 
     def request_drain(self) -> None:
         self.draining.set()
@@ -41,10 +43,42 @@ class Worker:
                 if claim is None:
                     await self.idle()
                     continue
-                observation = await dispatch(self.engine, client, self.settings, claim)
-                await finalize(
-                    self.engine, claim, observation, decide(observation, claim.cycle_attempts)
+                self.log.emit(
+                    "claimed",
+                    tenant_id=claim.tenant_id,
+                    trace_id=claim.trace_id,
+                    event_ref=claim.event_ref,
+                    job_id=claim.job_id,
+                    worker_id=claim.worker_id,
+                    generation=claim.generation,
+                    attempt=claim.cycle_attempts,
                 )
+                observation = await dispatch(self.engine, client, self.settings, claim)
+                self.log.emit(
+                    "transport_observed",
+                    tenant_id=claim.tenant_id,
+                    trace_id=claim.trace_id,
+                    event_ref=claim.event_ref,
+                    job_id=claim.job_id,
+                    worker_id=claim.worker_id,
+                    generation=claim.generation,
+                    status=observation.status_code,
+                    code=observation.error_code,
+                    elapsed_ms=observation.elapsed_ms,
+                )
+                decision = decide(observation, claim.cycle_attempts)
+                won = await finalize(self.engine, claim, observation, decision)
+                self.log.emit(
+                    "finalized" if won else "late_observation",
+                    tenant_id=claim.tenant_id,
+                    trace_id=claim.trace_id,
+                    event_ref=claim.event_ref,
+                    job_id=claim.job_id,
+                    worker_id=claim.worker_id,
+                    generation=claim.generation,
+                    code=decision.reason,
+                )
+
             except SQLAlchemyError:
                 # A committed but unresolved claim is recovered by expiry, never
                 # guessed or retried as an unbounded network operation.
@@ -61,6 +95,21 @@ class Worker:
             except TimeoutError:
                 pass
 
+    async def heartbeats(self) -> None:
+        while not self.draining.is_set():
+            try:
+                await heartbeat(self.engine, self.boot_id, self.settings.worker_concurrency, False)
+            except SQLAlchemyError:
+                pass
+            try:
+                await asyncio.wait_for(self.draining.wait(), timeout=5)
+            except TimeoutError:
+                pass
+        try:
+            await heartbeat(self.engine, self.boot_id, self.settings.worker_concurrency, True)
+        except SQLAlchemyError:
+            pass
+
     async def run(self) -> None:
         async with (
             delivery_client(self.settings.worker_concurrency) as client,
@@ -71,6 +120,7 @@ class Worker:
                 for _ in range(self.settings.worker_concurrency)
             ]
             group.create_task(self.reap())
+            group.create_task(self.heartbeats())
             await self.draining.wait()
             try:
                 async with asyncio.timeout(15):

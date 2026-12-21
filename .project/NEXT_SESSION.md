@@ -1,6 +1,6 @@
-# Next session • P08-008
-- Saved UTC — 2026-12-21T18:32:20+00:00. Branch main, previous HEAD cc0b41c.
-- Latest task RL-08-03 (VERIFIED): 19 real controlled scenarios reconciled and complete matrix verified; 8 focused tests passed plus one failure-report/teardown regression. No orphan children; demo/test/queue/lab head 0015.
-- Next candidate RL-09-01. Implement structured redacted trace events and worker health.
+# Next session • P09-002
+- Saved UTC — 2026-12-21T18:36:16+00:00. Branch main, previous HEAD 4f7f522.
+- Latest task RL-09-01 (VERIFIED): 3 real telemetry checks passed: redacted logs, boot heartbeat/stale scope, cross-process retry trace and receipt. Raw run ACL restricted, schema 0016.
+- Next candidate RL-09-02. Implement scoped aggregate, search and stable cursor analytics.
 - From repository root in PowerShell inspect git status --short --branch; git log -5 --oneline; read task acceptance and check actual environment.
 - Isolated PostgreSQL 18.7 on port 55432. Inspect actual schema revision and processes before retry. Keep teaching notes private.

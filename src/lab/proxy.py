@@ -105,7 +105,14 @@ class FaultProxy:
         event = parse_event(body)
         if not event.event_id.startswith(f"lab-{self.run_id.hex}"):
             raise WireError("lab_scope", 403, "Event is outside run namespace")
-        return {name: headers[name] for name in (*SIGNING_HEADERS, "content-type")}, body
+        forwarded = {name: headers[name] for name in (*SIGNING_HEADERS, "content-type")}
+        trace = headers.get("x-rl-trace-id")
+        if trace is not None:
+            try:
+                forwarded["x-rl-trace-id"] = str(UUID(trace))
+            except ValueError:
+                pass
+        return forwarded, body
 
     async def respond(
         self, writer: asyncio.StreamWriter, status: int, body: bytes, retry_after: str | None = None

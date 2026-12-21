@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P08-008 • 2026-12-21T18:32:20+00:00. Task transitions below.
+Checkpoint P09-002 • 2026-12-21T18:36:16+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -296,11 +296,11 @@ Checkpoint P08-008 • 2026-12-21T18:32:20+00:00. Task transitions below.
 
 - Dependencies — RL-08-03
 - Acceptance — Follow one retry across process boundaries without raw data and detect stale boot ID
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/relayledger/telemetry/ tests/telemetry/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement structured redacted trace events and worker health. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T18:36:16+00:00. 3 real telemetry checks passed: redacted logs, boot heartbeat/stale scope, cross-process retry trace and receipt. Raw run ACL restricted, schema 0016.
+- Remaining — None.
 
 ## RL-09-02 • Build scoped aggregates, search, stable cursors and freshness
 

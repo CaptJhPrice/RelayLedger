@@ -387,3 +387,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-08-03: VERIFIED. 19 real controlled scenarios reconciled and complete matrix verified; 8 focused tests passed plus one failure-report/teardown regression. No orphan children; demo/test/queue/lab head 0015.
 - Previous HEAD: cc0b41c. Branch: main.
 - Next: RL-09-01. Implement structured redacted trace events and worker health.
+
+## P09-001 • 2026-12-21T18:32:27+00:00
+
+- RL-09-01: IN_PROGRESS. Phase 8 verified 19 actual runs and private push. Implement redacted traces and heartbeat evidence.
+- Previous HEAD: 4f7f522. Branch: main.
+- Next: RL-09-01. Add worker heartbeat migration and redacted structured log writer, then trace/health tests.
+
+## P09-002 • 2026-12-21T18:36:16+00:00
+
+- RL-09-01: VERIFIED. 3 real telemetry checks passed: redacted logs, boot heartbeat/stale scope, cross-process retry trace and receipt. Raw run ACL restricted, schema 0016.
+- Previous HEAD: 4f7f522. Branch: main.
+- Next: RL-09-02. Implement scoped aggregate, search and stable cursor analytics.

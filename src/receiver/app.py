@@ -1,6 +1,7 @@
 """Receiver HTTP app, using only the independent receiver login."""
 
 import time
+from uuid import UUID
 
 from fastapi import FastAPI, Request, Response
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -12,6 +13,7 @@ from relayledger.limits import AnonymousLimits
 from relayledger.service import service_app
 from relayledger.settings import Settings
 from relayledger.signing import headers_from, parse_event, read_body
+from relayledger.telemetry import process_log
 from relayledger.wire import Receipt
 
 
@@ -29,6 +31,20 @@ def create_receiver(settings: Settings, engine: AsyncEngine | None = None) -> Fa
             credential = await authenticate_delivery(connection, settings, headers, body)
         event = parse_event(body)
         result = await commit_booking(db, credential, headers, body, event)
+        receipt = Receipt.model_validate_json(result)
+        trace_id = None
+        try:
+            trace_id = UUID(request.headers.get("x-rl-trace-id", ""))
+        except ValueError:
+            pass
+        process_log("receiver").emit(
+            "receipt_returned",
+            tenant_id=credential.tenant_id,
+            request_id=request.state.request_id,
+            trace_id=trace_id,
+            receipt_id=receipt.receipt_id,
+            status=200,
+        )
         return Response(content=result, media_type="application/json")
 
     return app

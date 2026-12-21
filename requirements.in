@@ -12,3 +12,4 @@ pytest-asyncio
 ruff
 mypy
 setuptools
+types-psutil

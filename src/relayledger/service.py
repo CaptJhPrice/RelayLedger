@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from uuid import uuid4
@@ -17,6 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from relayledger.database import verify_profile
 from relayledger.settings import Settings
 from relayledger.signing import WireError
+from relayledger.telemetry import process_log
 
 
 class Health(BaseModel):
@@ -30,6 +32,7 @@ def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
         yield
         await db.dispose()
 
+    logger = process_log("receiver" if title.endswith("receiver") else "sender")
     app = FastAPI(
         title=title,
         version="0.1.0",
@@ -45,7 +48,14 @@ def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         request.state.request_id = uuid4()
+        started = time.monotonic()
         response = await call_next(request)
+        logger.emit(
+            "http_request",
+            request_id=request.state.request_id,
+            status=response.status_code,
+            elapsed_ms=int((time.monotonic() - started) * 1000),
+        )
         response.headers["X-Request-Id"] = str(request.state.request_id)
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
