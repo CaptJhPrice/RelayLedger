@@ -14,3 +14,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 
 - P00-004 — git check-ignore verified secret/private paths and allowed sample env. PASS. No application tests yet.
 - P00-005 — Recovery rehearsal detected partial note with matching checkpoint and preserved it while appending resolution. PASS.
+
+- RL-02-01 P02-001, previous code 79f093e (dirty): fresh Python lock install in isolated venv and pip check exit 0; npm ci exit 0; CLI doctor and check RL-02-01 exit 0; Ruff format/lint, mypy, pytest 2 passed 0 failed 0 skipped, TS typecheck, ESLint, Prettier passed. Locks SHA256 Python 652D61916C56C17E677B23D86E070ACD4A66C498F10C877EF77B958CC84F942D; npm 0DDC8E621D0B5E1EAC2F3A0534188BF3D4C16FE1A063E7261D5DF9A0FCEC13FE. Vitest 5 requires a different Node major; resolved by Vitest 4.1.12 and jest-dom 6.9.1.

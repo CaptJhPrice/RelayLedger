@@ -22,3 +22,5 @@
 | Candidate freeze and explicit owner acceptance | RL-16-01 through RL-16-03 |
 
 Exact executable checks will be added to the registry as their implementation becomes available. Unknown or unavailable IDs must fail closed.
+
+RL-02-01: tools/rl.py check RL-02-01 invokes actual pip, Ruff, mypy, pytest toolchain, TypeScript, ESLint and Prettier. Additional fresh-lock install verified separately.

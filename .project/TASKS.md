@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P01-006 • 2026-12-21T14:36:52+00:00. Task transitions below.
+Checkpoint P02-002 • 2026-12-21T14:43:20+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -66,11 +66,11 @@ Checkpoint P01-006 • 2026-12-21T14:36:52+00:00. Task transitions below.
 
 - Dependencies — RL-01-03
 - Acceptance — Fresh install, format, lint, type checks and unknown check fails closed
-- Status — TODO
+- Status — VERIFIED
 - Paths — pyproject.toml requirements.lock web/package-lock.json tools/rl.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-02-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Pin Python and frontend tools and implement verification entry point. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T14:43:20+00:00. Fresh pinned Python lock and npm ci passed. CLI doctor and check passed including two pytest cases, format, lint, type checks. PostgreSQL 18.7 isolated cluster accepting on 55432.
+- Remaining — None.
 
 ## RL-02-02 • Bootstrap roles and independent schemas with Alembic
 

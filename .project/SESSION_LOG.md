@@ -83,3 +83,17 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-01-03: VERIFIED. Two tenant examples and planned check map reviewed; ADRs capture correctness tradeoffs, hardware and revisit conditions.
 - Previous HEAD: ad76e0e. Branch: main.
 - Next: RL-02-01. Build locked toolchain, CLI registry and testable native project.
+
+## P02-001 • 2026-12-21T14:37:14+00:00
+
+- RL-02-01: IN_PROGRESS. Phase 1 committed 79f093e. Building native dependency locks and verified CLI.
+- Previous HEAD: 79f093e. Branch: main.
+- Next: RL-02-01. Create venv and install toolchain; validate package locks, format, type and check behavior.
+
+- P02-001 long runs: Python dependency install completed on .venv, Node package resolution completed, Vitest 5 engine mismatch detected; pinning Vitest 4 and running npm ci. Fresh lock install in .private/verify-venv. PostgreSQL 18.7 publisher archive verified SHA256, extraction to .private/postgres/dist ongoing. Safe cancel: Ctrl+C the specific command, inspect incomplete directories and processes before retrying. No PostgreSQL cluster startup or migration yet.
+
+## P02-002 • 2026-12-21T14:43:20+00:00
+
+- RL-02-01: VERIFIED. Fresh pinned Python lock and npm ci passed. CLI doctor and check passed including two pytest cases, format, lint, type checks. PostgreSQL 18.7 isolated cluster accepting on 55432.
+- Previous HEAD: 79f093e. Branch: main.
+- Next: RL-02-02. Implement profile-restricted PostgreSQL roles, independent schemas and real Alembic upgrade/rollback tests.

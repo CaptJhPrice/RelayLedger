@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+alembic
+httpx
+argon2-cffi
+psutil
+pytest
+pytest-asyncio
+ruff
+mypy
+setuptools
