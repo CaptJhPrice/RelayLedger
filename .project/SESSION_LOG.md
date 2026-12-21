@@ -187,3 +187,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-04-01: VERIFIED. Receiver auth/health 2 passed, sender contract regression passed; separate managed receiver process verified and stopped. Demo/test schema 0005_receiver.
 - Previous HEAD: c3c6c09. Branch: main.
 - Next: RL-04-02. Implement atomic receipt, reservation, and response with duplicate/conflict race verification.
+
+## P04-003 • 2026-12-21T15:05:00+00:00
+
+- RL-04-02: IN_PROGRESS. Independent receiver role and schema verified. Implementing booking transaction.
+- Previous HEAD: 7d89847. Branch: main.
+- Next: RL-04-02. Add receipt insert race, business key conflict and deterministic response.
+
+## P04-004 • 2026-12-21T15:07:33+00:00
+
+- RL-04-02: VERIFIED. 3 receiver atomicity tests and full 38-test regression passed. Exact receipt reuse, business collision rollback and injected fault verified. Demo/test at 0006_receipt_journal.
+- Previous HEAD: 7d89847. Branch: main.
+- Next: RL-04-03. Manually demonstrate lost receiver result and re-sign resend on independent HTTP process.

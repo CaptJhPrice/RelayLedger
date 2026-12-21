@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P04-002 • 2026-12-21T15:04:58+00:00. Task transitions below.
+Checkpoint P04-004 • 2026-12-21T15:07:33+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -146,11 +146,11 @@ Checkpoint P04-002 • 2026-12-21T15:04:58+00:00. Task transitions below.
 
 - Dependencies — RL-04-01
 - Acceptance — Concurrent redelivery returns same receipt and conflicting booking rolls back both inserts
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/receiver/booking.py tests/receiver/test_atomic.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-04-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Store deterministic response and booking atomically. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T15:07:33+00:00. 3 receiver atomicity tests and full 38-test regression passed. Exact receipt reuse, business collision rollback and injected fault verified. Demo/test at 0006_receipt_journal.
+- Remaining — None.
 
 ## RL-04-03 • Prove lost result with manual resend before automation
 

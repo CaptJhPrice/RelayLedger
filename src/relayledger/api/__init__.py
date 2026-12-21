@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from collections import deque
 from datetime import datetime
 from uuid import UUID
 
@@ -14,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from relayledger.credentials import Credential, load_credential, reserve_nonce, resolve_secret
 from relayledger.ingestion import accept_event
+from relayledger.limits import AnonymousLimits
 from relayledger.settings import Settings
 from relayledger.signing import (
     SignedHeaders,
@@ -61,23 +61,6 @@ class EventStatus(BaseModel):
     accepted_at: datetime
     jobs: list[JobStatus]
     request_id: UUID
-
-
-class AnonymousLimits:
-    """Bounded local per-process ingress budget before parsing body or looking up keys."""
-
-    def __init__(self, capacity: int = 256, period: float = 1.0) -> None:
-        self.capacity = capacity
-        self.period = period
-        self.arrivals: deque[float] = deque()
-
-    def admit(self) -> None:
-        now = time.monotonic()
-        while self.arrivals and now - self.arrivals[0] >= self.period:
-            self.arrivals.popleft()
-        if len(self.arrivals) >= self.capacity:
-            raise WireError("request_limit", 429, "Request rate exceeded")
-        self.arrivals.append(now)
 
 
 async def authenticate(

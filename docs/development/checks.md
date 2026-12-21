@@ -36,3 +36,5 @@ RL-03-02: tools/rl.py check RL-03-02 runs real five-case transaction suite. Test
 RL-03-03: bootstrap/migrate/seed test then check RL-03-03 exercises signed HTTP ingestion and status with real PostgreSQL. Actual loopback CLI smoke additionally recorded.
 
 RL-04-01: migrate/seed test profile, then check RL-04-01 verifies separate credential mapping, wrong-key refusal, role isolation and receiver health; separate process launch observed.
+
+RL-04-02: test profile upgraded to 0006, tools/rl.py check RL-04-02 runs three actual receipt and booking transaction cases.
