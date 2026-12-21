@@ -14,3 +14,5 @@
 - BUG-003 RL-07-03: whole-suite collection imported two test_auth.py modules by basename. Switched pytest to importlib mode; rerun required.
 
 - BUG-003 RESOLVED: importlib pytest mode; full suite collection and 101 tests passed.
+
+- BUG-004 RL-09-03 RESOLVED: Windows virtualenv launcher and actual interpreter use different process IDs. Verified descendant snapshot and identity before owned teardown; monitored heartbeat by owned process tree. Actual stale and teardown regressions passed.

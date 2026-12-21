@@ -411,3 +411,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-09-02: VERIFIED. 12 analytics and isolation tests passed. Independent live totals, actual minute samples, active-insert cursors, receipt attempts/timeline and platform worker scope verified. Schema 0017.
 - Previous HEAD: bf4f779. Branch: main.
 - Next: RL-09-03. Implement resource monitoring and measured incident runbooks.
+
+## P09-005 • 2026-12-21T18:42:28+00:00
+
+- RL-09-03: IN_PROGRESS. Scoped analytics verified. Building resource monitor and actual outage observations.
+- Previous HEAD: 8d6195b. Branch: main.
+- Next: RL-09-03. Implement read-only monitor, measured worker stale and DB readiness test, operational runbooks.
+
+## P09-006 • 2026-12-21T18:46:46+00:00
+
+- RL-09-03: VERIFIED. 7 monitor/health/outage tests passed, actual stale after 13.11s with DB ready. Two owned lab teardown regressions passed; Windows launcher identity fix. No managed children remain.
+- Previous HEAD: 8d6195b. Branch: main.
+- Next: RL-10-01. Build original frontend design tokens, navigation, auth shell and typed OpenAPI client.

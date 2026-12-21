@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P09-004 • 2026-12-21T18:42:26+00:00. Task transitions below.
+Checkpoint P09-006 • 2026-12-21T18:46:46+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -316,11 +316,11 @@ Checkpoint P09-004 • 2026-12-21T18:42:26+00:00. Task transitions below.
 
 - Dependencies — RL-09-02
 - Acceptance — Measured worker outage and DB readiness match documented triage steps
-- Status — TODO
+- Status — VERIFIED
 - Paths — tools/monitor/ docs/development/runbooks/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-09-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Ship resource monitoring and incident runbooks. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T18:46:46+00:00. 7 monitor/health/outage tests passed, actual stale after 13.11s with DB ready. Two owned lab teardown regressions passed; Windows launcher identity fix. No managed children remain.
+- Remaining — None.
 
 ## RL-10-01 • Build original logo, tokens, navigation, auth shell and typed client
 

@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from relayledger.processes import stop_owned_process
 from relayledger.profiles import ROOT
 from relayledger.settings import Settings
 from relayledger.signing import WireError, digest
@@ -329,14 +330,7 @@ class OwnedChildren:
     def stop(self, role: ChildRole) -> None:
         if not isinstance(role, ChildRole) or role not in self.children:
             raise ValueError("Process is not owned by this run")
-        process = self.children[role]
-        if process.poll() is None:
-            process.terminate()
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait(timeout=5)
+        stop_owned_process(self.children[role])
 
     def close(self) -> None:
         failures = []
