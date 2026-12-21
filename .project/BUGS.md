@@ -16,3 +16,9 @@
 - BUG-003 RESOLVED: importlib pytest mode; full suite collection and 101 tests passed.
 
 - BUG-004 RL-09-03 RESOLVED: Windows virtualenv launcher and actual interpreter use different process IDs. Verified descendant snapshot and identity before owned teardown; monitored heartbeat by owned process tree. Actual stale and teardown regressions passed.
+
+- BUG-005 RL-10-05 RESOLVED: direct /api-docs refresh was intercepted by broad Vite /api proxy. Narrowed to /api/ and verified real navigation and 78-view matrix.
+
+- BUG-006 RL-10-05 RESOLVED: undersized event copy/link targets and inaccessible scrollable code regions detected by axe. Added target dimensions and keyboard focus; final 78 axe checks clean.
+
+- BUG-007 RL-10-05 RESOLVED: event feed labelled loading as observed before first snapshot. Added awaiting/unavailable states; actual Chromium stale and refresh/expiry journey passed.

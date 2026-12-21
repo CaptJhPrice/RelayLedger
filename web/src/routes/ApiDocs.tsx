@@ -3,9 +3,11 @@ import { BookOpen, Copy, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Brand } from "../design/brand";
 import { ThemeButton } from "../design/theme";
+import { useAuth } from "../auth/context";
 import { ErrorState, Loading, PageHeader } from "../design/ui";
 
 export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
+  const { user } = useAuth();
   const [paths, setPaths] = useState<Record<
     string,
     Record<string, unknown>
@@ -67,7 +69,7 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
             {copied ? "Copied" : "Copy JSON"}
           </button>
         </div>
-        <pre className="code-block">
+        <pre className="code-block" tabIndex={0}>
           {JSON.stringify(JSON.parse(example), null, 2)}
         </pre>
         <p className="panel-note">
@@ -84,7 +86,7 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
           the exact request bytes and creates a fresh HMAC signature for each
           submission.
         </p>
-        <pre className="code-block">
+        <pre className="code-block" tabIndex={0}>
           {
             ".\\.venv\\Scripts\\python.exe -m tools.producer --profile demo --event-id evt_demo_1"
           }
@@ -133,7 +135,7 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
                   </span>
                   <code>{path}</code>
                 </summary>
-                <pre className="code-block">
+                <pre className="code-block" tabIndex={0}>
                   {JSON.stringify(methods, null, 2)}
                 </pre>
               </details>
@@ -150,7 +152,12 @@ export function ApiDocs({ embedded = false }: { embedded?: boolean }) {
       <header className="public-nav">
         <Brand />
         <nav>
-          <Link to="/login">Sign in</Link>
+          <Link
+            className="button secondary small"
+            to={user ? "/overview" : "/login"}
+          >
+            {user ? "Console" : "Sign in"}
+          </Link>
           <ThemeButton />
         </nav>
       </header>

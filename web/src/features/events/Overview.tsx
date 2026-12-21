@@ -277,7 +277,7 @@ export function Overview() {
                       name="Retry wait"
                       stackId="queue"
                       isAnimationActive={false}
-                      fill="#dda259"
+                      fill="var(--chart-retry)"
                       onClick={(entry) =>
                         drill(entry.payload as Models["MinuteSample"])
                       }
@@ -287,7 +287,7 @@ export function Overview() {
                       name="Leased"
                       stackId="queue"
                       isAnimationActive={false}
-                      fill="#779eb9"
+                      fill="var(--chart-lease)"
                       onClick={(entry) =>
                         drill(entry.payload as Models["MinuteSample"])
                       }

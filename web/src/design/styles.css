@@ -9,6 +9,8 @@
   --accent: #087f73;
   --accent-strong: #06675d;
   --accent-soft: #e2f4ef;
+  --chart-retry: #a76417;
+  --chart-lease: #4c718e;
   --positive: #08745b;
   --positive-bg: #e5f5ee;
   --danger: #a43939;
@@ -37,6 +39,8 @@
   --accent: #5bd7bc;
   --accent-strong: #89e8d2;
   --accent-soft: #213d38;
+  --chart-retry: #dda259;
+  --chart-lease: #779eb9;
   --positive: #6cd9b3;
   --positive-bg: #1d4035;
   --danger: #ffaaaa;
@@ -710,13 +714,14 @@ pre {
   display: flex;
   flex-direction: column;
 }
-.endpoint-list > div {
+.endpoint-list > details {
   border-top: 1px solid var(--border);
   padding: 9px 0;
-  display: flex;
-  align-items: start;
-  gap: 12px;
   overflow-wrap: anywhere;
+}
+.endpoint-list > details summary {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
 }
 .method {
   background: var(--accent-soft);
@@ -1423,4 +1428,24 @@ pre {
 }
 .inline-form input {
   max-width: 100px;
+}
+
+.inline-icon {
+  min-width: 24px;
+  min-height: 24px;
+}
+.table-wrap {
+  scrollbar-width: thin;
+}
+
+.table-link {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+.inline-icon {
+  justify-content: center;
+}
+.chart .recharts-legend-item-text {
+  color: var(--text) !important;
 }

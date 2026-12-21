@@ -477,3 +477,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-10-04: VERIFIED. Registry passed: 14 real DB security tests, 3 actual Chromium journeys, production build and static checks. Tenant, membership, key rotation, audit/filter/export and direct denial proven.
 - Previous HEAD: d76295b. Branch: main.
 - Next: RL-10-05. Capture and review all implemented non-lab routes at 360/768/1440 CSS pixels, light/dark, keyboard and axe; repair findings.
+
+## P10-010 • 2026-12-21T19:27:10+00:00
+
+- RL-10-05: IN_PROGRESS. RL-10-04 verified and committed c9e768c. Review implemented non-lab console.
+- Previous HEAD: c9e768c. Branch: main.
+- Next: RL-10-05. Capture 13 actual implemented routes at 360/768/1440 light and dark; audit axe, page overflow, keyboard, loading/stale/error behaviors and document findings; fix before phase exit.
+
+## P10-011 • 2026-12-21T19:34:44+00:00
+
+- RL-10-05: TESTED. First full 78-view matrix had zero document overflow and six target-size/scroll-focus findings plus a keyboard initial-load timing race. Corrected defects and chart contrast. Rebuilt split chunks 342/439kB, no warning. Latest Chromium matrix is running.
+- Previous HEAD: c9e768c. Branch: main.
+- Next: RL-10-05. Inspect runs/captures/P10-review/findings.json and actual Playwright result; run focused stale/expiry check, inspect corrected captures, record evidence and commit only after clean verification.
+
+## P10-012 • 2026-12-21T19:39:01+00:00
+
+- RL-10-05: VERIFIED. All 78 browser configurations clean for axe and document overflow; manual captures inspected, both-theme keyboard pass; stale/expiry and explorer tests 2 pass; split production build, lint and format pass.
+- Previous HEAD: c9e768c. Branch: main.
+- Next: RL-11-01. Connect live flagship lab using dedicated profile, owner-scoped run controls and actual eleven observed causal facts; verify real Chromium run and independent receipt count.

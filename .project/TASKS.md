@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P10-009 • 2026-12-21T19:26:55+00:00. Task transitions below.
+Checkpoint P10-012 • 2026-12-21T19:39:01+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -366,11 +366,11 @@ Checkpoint P10-009 • 2026-12-21T19:26:55+00:00. Task transitions below.
 
 - Dependencies — RL-10-04
 - Acceptance — Non-lab routes reviewed at three widths, both themes and keyboard with defects recorded
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/tests/accessibility/ docs/development/ui-review.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-10-05`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Review shared states and responsive design. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-21T19:39:01+00:00. All 78 browser configurations clean for axe and document overflow; manual captures inspected, both-theme keyboard pass; stale/expiry and explorer tests 2 pass; split production build, lint and format pass.
+- Remaining — None.
 
 ## RL-11-01 • Connect lab page and one-click flagship run to real barriers
 

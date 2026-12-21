@@ -187,7 +187,9 @@ export function Events() {
             <span
               className={
                 "dot " +
-                (paused || result.stale ? "attention-dot" : "success-dot")
+                (!data || paused || result.stale
+                  ? "attention-dot"
+                  : "success-dot")
               }
             />
             <span>
@@ -195,7 +197,11 @@ export function Events() {
                 ? "Feed paused"
                 : result.stale
                   ? "Stale snapshot"
-                  : "Observed data"}
+                  : data
+                    ? "Observed data"
+                    : result.error
+                      ? "Observation unavailable"
+                      : "Awaiting observation"}
             </span>
             <span>{formatDate(data?.observed_at)}</span>
           </div>
