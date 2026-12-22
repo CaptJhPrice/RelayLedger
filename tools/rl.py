@@ -12,6 +12,25 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-13-03": (
+        (PY, "-m", "pytest", "-q", "-s", "tests/tenancy/test_fairness.py"),
+        (
+            PY,
+            "-m",
+            "tools.evaluation_report",
+            "verify",
+            "--pair-id",
+            "88308c78-6dc4-4723-b389-072c15c78524",
+        ),
+        (
+            PY,
+            "-m",
+            "tools.evaluation_report",
+            "verify",
+            "--pair-id",
+            "2661ab4f-75ec-40c0-ae30-b2e9fa1a432c",
+        ),
+    ),
     "RL-13-02": (
         (NPM, "--prefix", "web", "run", "lint"),
         (NPM, "--prefix", "web", "run", "format"),

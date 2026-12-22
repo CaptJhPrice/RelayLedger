@@ -639,3 +639,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-13-02: VERIFIED. 8 normal, 4 lab and 1 offline replay contracts passed across focused runs. 114 configurations passed; comparison keyboard scroll fixed and verified; 12 sheets inspected. Static checks pass.
 - Previous HEAD: bb7c3ca. Branch: main.
 - Next: RL-13-03. Measure sustained equal-weight claim fairness, bounded load and contention; compare plans and document measured variability.
+
+## P13-006 • 2026-12-22T15:21:45+00:00
+
+- RL-13-03: IN_PROGRESS. Measure equal-weight saturated claims using real queue profile; compare single/two-worker bounded paired workloads and claim plans.
+- Previous HEAD: f4ec37e. Branch: main.
+- Next: RL-13-03. Implement focused fixture and run measurement; retain reports and document limitations.
+
+## P13-007 • 2026-12-22T15:23:23+00:00
+
+- RL-13-03: IN_PROGRESS. Equal-cost saturated real queue fixture passed both 1/2 workers (40/40 claims, Jain 1.0 each, max gap 0.186/0.203s). Starting bounded 50 submissions/s paired stress; preserve manifests.
+- Previous HEAD: f4ec37e. Branch: main.
+- Next: RL-13-03. Wait for stress single and double worker pairs then independently verify reports; compare plans and document findings.
+
+## P13-008 • 2026-12-22T15:28:02+00:00
+
+- RL-13-03: VERIFIED. Two saturated fairness cases pass Jain 1.0 and no starvation; actual SQL plans documented. Two independently verified bounded stress pairs and scoped stress cancellation with retained disabled state. Reference performance threshold disposition recorded.
+- Previous HEAD: f4ec37e. Branch: main.
+- Next: RL-13-04. Run full regression on the verified candidate, retain unaffected reference comparison evidence, record justified fixes and limitations.

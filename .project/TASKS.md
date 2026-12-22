@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P13-005 • 2026-12-22T15:21:31+00:00. Task transitions below.
+Checkpoint P13-008 • 2026-12-22T15:28:02+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -466,11 +466,11 @@ Checkpoint P13-005 • 2026-12-22T15:21:31+00:00. Task transitions below.
 
 - Dependencies — RL-13-02
 - Acceptance — Bounded stress ends safely, compare plans and explain measured limits or regressions
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/benchmarks/analysis.md tests/load/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Measure capacity, queue contention and fairness, profile bottlenecks. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:28:02+00:00. Two saturated fairness cases pass Jain 1.0 and no starvation; actual SQL plans documented. Two independently verified bounded stress pairs and scoped stress cancellation with retained disabled state. Reference performance threshold disposition recorded.
+- Remaining — None.
 
 ## RL-13-04 • Apply justified fixes and rerun affected comparison and full suite
 

@@ -1,9 +1,9 @@
-# Current state • P13-005
-- Updated UTC — 2026-12-22T15:21:31+00:00
-- Phase — 13. Latest task RL-13-02: VERIFIED.
-- Evidence — 8 normal, 4 lab and 1 offline replay contracts passed across focused runs. 114 configurations passed; comparison keyboard scroll fixed and verified; 12 sheets inspected. Static checks pass.
-- Branch — main. Previous HEAD — bb7c3ca.
-- Next candidate — RL-13-03. Measure sustained equal-weight claim fairness, bounded load and contention; compare plans and document measured variability.
+# Current state • P13-008
+- Updated UTC — 2026-12-22T15:28:02+00:00
+- Phase — 13. Latest task RL-13-03: VERIFIED.
+- Evidence — Two saturated fairness cases pass Jain 1.0 and no starvation; actual SQL plans documented. Two independently verified bounded stress pairs and scoped stress cancellation with retained disabled state. Reference performance threshold disposition recorded.
+- Branch — main. Previous HEAD — f4ec37e.
+- Next candidate — RL-13-04. Run full regression on the verified candidate, retain unaffected reference comparison evidence, record justified fixes and limitations.
 - Gates — implementation OPEN, automated verification OPEN, owner acceptance WAITING, interview package LOCKED.
 - Remote — intended account confirmed by owner; inspect actual remote before any push.
 - Runtime — isolated PostgreSQL 18.7 on loopback 55432; existing 19 service remains unrelated. Inspect pg_ctl status before retry.
