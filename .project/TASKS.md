@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-006 • 2026-12-22T15:57:52+00:00. Task transitions below.
+Checkpoint P14-007 • 2026-12-22T15:59:14+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -499,8 +499,8 @@ Checkpoint P14-006 • 2026-12-22T15:57:52+00:00. Task transitions below.
 - Status — IN_PROGRESS
 - Paths — tools/release/ docs/development/deployment.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-02`
-- Result and evidence — 2026-12-22T15:57:52+00:00. Implemented same-origin stack and disposable release profile; actual signed duplicate smoke delivered one independent effect. Initial migrator pg_dump rejected FORCE RLS as designed; guarded bootstrap maintenance backup and first transactional restore passed. Source/package tooling ready for versioned rehearsal.
-- Remaining — Build first package from this committed revision, build distinct next revision and run real health-gated failed candidate rollback.
+- Result and evidence — 2026-12-22T15:59:14+00:00. First versioned package 0.1.0-be3aac6a5a2c built and integrity verified. Added direct Chromium production-origin contract, matching dependency-lock preflight and unique package evidence.
+- Remaining — Build next committed source and run two-package rollback rehearsal, then verify packaged origin in Chromium and stop owned stack.
 
 ## RL-14-03 • Perform clean native installation and offline restart
 

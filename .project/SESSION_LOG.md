@@ -705,3 +705,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-02: IN_PROGRESS. Implemented same-origin stack and disposable release profile; actual signed duplicate smoke delivered one independent effect. Initial migrator pg_dump rejected FORCE RLS as designed; guarded bootstrap maintenance backup and first transactional restore passed. Source/package tooling ready for versioned rehearsal.
 - Previous HEAD: 282c753. Branch: main.
 - Next: RL-14-02. Build first package from this committed revision, build distinct next revision and run real health-gated failed candidate rollback.
+
+## P14-007 • 2026-12-22T15:59:14+00:00
+
+- RL-14-02: IN_PROGRESS. First versioned package 0.1.0-be3aac6a5a2c built and integrity verified. Added direct Chromium production-origin contract, matching dependency-lock preflight and unique package evidence.
+- Previous HEAD: be3aac6. Branch: main.
+- Next: RL-14-02. Build next committed source and run two-package rollback rehearsal, then verify packaged origin in Chromium and stop owned stack.
