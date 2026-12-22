@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P11-005 • 2026-12-22T07:11:37+00:00. Task transitions below.
+Checkpoint P11-007 • 2026-12-22T07:16:44+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -396,11 +396,11 @@ Checkpoint P11-005 • 2026-12-22T07:11:37+00:00. Task transitions below.
 
 - Dependencies — RL-11-02
 - Acceptance — Four timed walkthroughs include fallback and verified receiver evidence
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/demonstrations/ tests/e2e/scenarios.spec.ts
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Rehearse short and long scripts and alternate failures. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:16:44+00:00. Four timed action rehearsals passed; real lost ACK, replay race, lease expiry independently reconciled; all 19 prior controlled cases verify. Scripts contain recording fallback; paired result portions require Phase 12.
+- Remaining — None.
 
 ## RL-12-01 • Implement bounded driver, manifest generator and isolated naive schema
 

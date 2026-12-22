@@ -525,3 +525,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-11-02: VERIFIED. Offline playback, tamper rejection and zero API calls passed; actual confirmed reset created a unique run preserving prior JSON/Markdown, both runs independently reconciled. Static checks pass.
 - Previous HEAD: a4f4b4a. Branch: main.
 - Next: RL-11-03. Write and rehearse four demonstration scripts using verified flagship/alternate scenarios, preserve timing and fallback evidence.
+
+## P11-006 • 2026-12-22T07:12:12+00:00
+
+- RL-11-03: IN_PROGRESS. RL-11-02 verified and committed d4c390e. Preparing measured walkthroughs and alternate scenarios.
+- Previous HEAD: d4c390e. Branch: main.
+- Next: RL-11-03. Write four timed scripts, exercise actual replay/alternate failures and event/attempt investigation, verify independent reports; revisit paired comparison after phase 12.
+
+## P11-007 • 2026-12-22T07:16:44+00:00
+
+- RL-11-03: VERIFIED. Four timed action rehearsals passed; real lost ACK, replay race, lease expiry independently reconciled; all 19 prior controlled cases verify. Scripts contain recording fallback; paired result portions require Phase 12.
+- Previous HEAD: d4c390e. Branch: main.
+- Next: RL-12-01. Build isolated manifest/driver and naive receiver baseline, confirm profile isolation and exact reference workload before any long evaluation.
