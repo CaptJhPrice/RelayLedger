@@ -591,3 +591,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-12-03: VERIFIED. Actual browser-started smoke pair, sealed comparison, exports and mismatch denial passed. Independent report validation, normal disabled API/browser, lock and offline paired replay passed.
 - Previous HEAD: 3580d54. Branch: main.
 - Next: RL-12-04. Preflight isolated profiles, host resources and clean tracked revision; execute three reference pairs with alternating order and immutable progress records; independently verify every pair and summarize variability.
+
+## P12-010 • 2026-12-22T07:54:41+00:00
+
+- RL-12-04: IN_PROGRESS. Preflight clean code 807f431, 6671 MiB available RAM, 116644 MiB free disk, baseline/candidate no active unresolved jobs. Three matched reference workloads precomputed, planned losses 489/413/422 for seeds 41/42/43.
+- Previous HEAD: 807f431. Branch: main.
+- Next: RL-12-04. Run .venv/Scripts/python.exe tools/rl.py bench --preset reference --paired --seeds 41 42 43. Observe runs/evaluation/pairs and each lane progress.json; avoid concurrent heavy checks. Preserve partial results; verify all pairs independently.

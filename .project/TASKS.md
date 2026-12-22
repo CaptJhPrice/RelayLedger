@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P12-009 • 2026-12-22T07:54:00+00:00. Task transitions below.
+Checkpoint P12-010 • 2026-12-22T07:54:41+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -436,11 +436,11 @@ Checkpoint P12-009 • 2026-12-22T07:54:00+00:00. Task transitions below.
 
 - Dependencies — RL-12-03
 - Acceptance — Record at least three complete pairs with actual fault counts, variability and independent outcome audits
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — docs/benchmarks/ .project/BENCHMARK_STATUS.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-04`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Execute smoke and repeated reference runs. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:54:41+00:00. Preflight clean code 807f431, 6671 MiB available RAM, 116644 MiB free disk, baseline/candidate no active unresolved jobs. Three matched reference workloads precomputed, planned losses 489/413/422 for seeds 41/42/43.
+- Remaining — Run .venv/Scripts/python.exe tools/rl.py bench --preset reference --paired --seeds 41 42 43. Observe runs/evaluation/pairs and each lane progress.json; avoid concurrent heavy checks. Preserve partial results; verify all pairs independently.
 
 ## RL-13-01 • Run exhaustive real-DB races, security, recovery and migration regression
 
