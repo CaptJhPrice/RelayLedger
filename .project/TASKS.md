@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P12-007 • 2026-12-22T07:39:43+00:00. Task transitions below.
+Checkpoint P12-009 • 2026-12-22T07:54:00+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -426,11 +426,11 @@ Checkpoint P12-007 • 2026-12-22T07:39:43+00:00. Task transitions below.
 
 - Dependencies — RL-12-02
 - Acceptance — Show provenance and real extra effect, prevent mismatched comparisons, export reports
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/features/benchmarks/ tests/e2e/comparison.spec.ts
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build benchmark and comparison pages plus paired demo lanes. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:54:00+00:00. Actual browser-started smoke pair, sealed comparison, exports and mismatch denial passed. Independent report validation, normal disabled API/browser, lock and offline paired replay passed.
+- Remaining — None.
 
 ## RL-12-04 • Execute smoke and repeated reference runs
 

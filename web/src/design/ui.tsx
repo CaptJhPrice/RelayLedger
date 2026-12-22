@@ -76,13 +76,19 @@ export function Status({ state }: { state: string }) {
     state === "delivered" ||
     state === "ready" ||
     state === "active" ||
-    state === "completed";
+    state === "completed" ||
+    state === "verified" ||
+    state === "receipt observed";
   const attention =
     state === "dead" ||
     state === "attention" ||
     state === "failed" ||
     state === "stale" ||
-    state === "disabled";
+    state === "disabled" ||
+    state === "unverified" ||
+    state === "incomplete" ||
+    state === "reply dropped" ||
+    state === "unresolved";
   const Icon = delivered
     ? CheckCircle2
     : attention

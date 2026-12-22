@@ -9,6 +9,8 @@ import { EventDetail } from "./features/events/EventDetail";
 import { Attempts } from "./features/events/Attempts";
 import { lazy, Suspense } from "react";
 import { Loading } from "./design/ui";
+import { Benchmarks } from "./features/benchmarks/Benchmarks";
+import { Compare } from "./features/benchmarks/Compare";
 import { Lab } from "./features/lab/Lab";
 import { Workers } from "./features/operations/Workers";
 import { Queues } from "./features/operations/Queues";
@@ -49,6 +51,8 @@ export function App() {
                     <Route path="/overview" element={<Overview />} />
                     <Route path="/events" element={<Events />} />
                     <Route path="/lab" element={<Lab />} />
+                    <Route path="/benchmarks" element={<Benchmarks />} />
+                    <Route path="/compare" element={<Compare />} />
                     <Route path="/workers" element={<Workers />} />
                     <Route path="/queues" element={<Queues />} />
                     <Route path="/dead-letters" element={<DeadLetters />} />

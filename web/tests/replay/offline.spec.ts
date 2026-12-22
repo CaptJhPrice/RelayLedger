@@ -14,6 +14,10 @@ test("offline immutable recording preserves order, pause and digest integrity", 
   ).toBeVisible();
   await expect(page.getByText("1 / 11 facts", { exact: true })).toBeVisible();
   await context.setOffline(true);
+  await page.getByRole("button", { name: "View paired evidence" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Same lost reply, two receivers" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Next fact" }).click();
   await expect(page.getByText("2 / 11 facts", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Resume playback" }).click();

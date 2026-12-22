@@ -33,10 +33,12 @@ class CsvLog:
         self.writer = csv.DictWriter(self.file, fieldnames=columns)
         self.writer.writeheader()
         self.file.flush()
+        self.count = 0
 
     def write(self, values: dict[str, Any]) -> None:
         self.writer.writerow(values)
         self.file.flush()
+        self.count += 1
 
     def close(self) -> None:
         self.file.close()

@@ -579,3 +579,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-12-02: VERIFIED. 5 deterministic metric/validation tests pass; actual instrumented smoke report regenerated and independently DB/raw/CSV/Markdown validated. Failed comparator visible and mismatched cohorts refused.
 - Previous HEAD: 39ab0b9. Branch: main.
 - Next: RL-12-03. Build typed benchmark and compare API/console, safe local report exports and actual paired demo evidence; verify browser journeys and mismatch denial.
+
+## P12-008 • 2026-12-22T07:41:02+00:00
+
+- RL-12-03: IN_PROGRESS. RL-12-02 committed 3580d54; actual instrumented smoke comparison and failed setup comparator validated.
+- Previous HEAD: 3580d54. Branch: main.
+- Next: RL-12-03. Expose authenticated local evaluation reports, active progress, bounded live launch and exports; implement benchmark and compare routes, paired evidence; test mismatch rejection.
+
+## P12-009 • 2026-12-22T07:54:00+00:00
+
+- RL-12-03: VERIFIED. Actual browser-started smoke pair, sealed comparison, exports and mismatch denial passed. Independent report validation, normal disabled API/browser, lock and offline paired replay passed.
+- Previous HEAD: 3580d54. Branch: main.
+- Next: RL-12-04. Preflight isolated profiles, host resources and clean tracked revision; execute three reference pairs with alternating order and immutable progress records; independently verify every pair and summarize variability.

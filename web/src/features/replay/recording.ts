@@ -18,7 +18,7 @@ function string(value: unknown, max = 512): value is string {
 function digest(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 }
-function canonical(value: unknown): unknown {
+export function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);
   if (object(value))
     return Object.fromEntries(
@@ -76,12 +76,17 @@ export async function validateRecording(
     previous = fact.relative_ms;
     keys.add(fact.key);
   }
-  const bytes = new TextEncoder().encode(JSON.stringify(canonical(r)));
+  if ((await recordingDigest(r)) !== value.sha256)
+    throw new Error("Recording digest mismatch");
+  return value as unknown as Models["RecordingEnvelope"];
+}
+
+export async function recordingDigest(value: unknown): Promise<string> {
+  const bytes = new TextEncoder().encode(JSON.stringify(canonical(value)));
   const hash = Array.from(
     new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
   )
     .map((n) => n.toString(16).padStart(2, "0"))
     .join("");
-  if (hash !== value.sha256) throw new Error("Recording digest mismatch");
-  return value as unknown as Models["RecordingEnvelope"];
+  return hash;
 }

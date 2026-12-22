@@ -5,12 +5,15 @@ import asyncio
 import json
 from uuid import NAMESPACE_URL, uuid5
 
+from evaluation.coordination import available as evaluation_available
 from lab.coordinator import RunRequest, Scenario
 from lab.runner import free_ports, run_scenario
 from relayledger.settings import Settings
 
 
 async def main_async(scenario: Scenario, seed: int, timeout: int) -> None:
+    if not evaluation_available():
+        raise RuntimeError("An evaluation is already active")
     api, sink, proxy = free_ports()
     settings = Settings(
         profile="lab", lab_enabled=True, api_port=api, sink_port=sink, proxy_port=proxy

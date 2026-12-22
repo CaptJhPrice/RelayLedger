@@ -19,4 +19,8 @@ test("normal test profile cannot expose live laboratory controls", async ({
       )
     ).status(),
   ).toBe(403);
+  await page.getByRole("link", { name: "Benchmarks", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Start paired run" }),
+  ).toBeDisabled();
 });

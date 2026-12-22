@@ -13,6 +13,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from evaluation.coordination import available as evaluation_available
 from lab.coordinator import RunRequest, RunState, Scenario, create_run, ensure_lab
 from lab.presentation import RunView, project
 from lab.recording import RecordingEnvelope, load_recording, markdown
@@ -48,6 +49,8 @@ class LabController:
         await self.journal.dispose()
 
     async def launch(self, owner: UUID, request: RunRequest) -> RunState:
+        if not evaluation_available():
+            raise WireError("evaluation_busy", 409, "Local evaluation currently active")
         if not await verify_profile(
             self.journal, self.settings.database
         ) or not await verify_profile(self.evaluator, self.settings.database):

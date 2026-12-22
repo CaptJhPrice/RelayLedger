@@ -4,14 +4,22 @@ import { Mark } from "../../design/brand";
 import { ErrorState, Loading, PageHeader } from "../../design/ui";
 import type { Models } from "../../api/client";
 import { Playback } from "./Playback";
-import { validateRecording } from "./recording";
+import { validateRecording, recordingDigest } from "./recording";
 import bundled from "./flagship.recording.json";
+import paired from "./paired.recording.json";
+import { PairedLanes } from "../benchmarks/PairedLanes";
+import { IdText } from "../events/EventsTable";
 
 export function ReplayApp() {
   const [recording, setRecording] = useState<Models["RecordingEnvelope"]>();
   const [error, setError] = useState<string | null>(null);
+  const [pairedVisible, setPairedVisible] = useState(false);
+  const [pairedValid, setPairedValid] = useState(false);
   useEffect(() => {
     let active = true;
+    void recordingDigest(paired.recording).then((hash) => {
+      if (active) setPairedValid(hash === paired.sha256);
+    });
     void validateRecording(bundled)
       .then((value) => {
         if (active) setRecording(value);
@@ -67,6 +75,51 @@ export function ReplayApp() {
             </label>
             {error && <ErrorState message={error} />}
           </section>
+          <section className="panel">
+            <div className="panel-header">
+              <div>
+                <h2>Recorded paired smoke</h2>
+                <p className="small-text">
+                  Matched synthetic receiver evidence from a verified completed
+                  pair.
+                </p>
+              </div>
+              <button
+                className="button secondary"
+                aria-expanded={pairedVisible}
+                disabled={!pairedValid}
+                onClick={() => setPairedVisible((value) => !value)}
+              >
+                {pairedVisible
+                  ? "Hide paired evidence"
+                  : "View paired evidence"}
+              </button>
+            </div>
+          </section>
+          {pairedVisible && pairedValid && (
+            <>
+              <PairedLanes demo={paired.recording.demo} />
+              <section className="panel">
+                <h2>Paired recording provenance</h2>
+                <dl className="detail-list compact">
+                  <dt>Workload hash</dt>
+                  <dd>
+                    <IdText value={paired.recording.workload_sha256} />
+                  </dd>
+                  <dt>Source report</dt>
+                  <dd>
+                    <IdText
+                      value={paired.recording.source_pair_report_sha256}
+                    />
+                  </dd>
+                  <dt>Recording digest</dt>
+                  <dd>
+                    <IdText value={paired.sha256} />
+                  </dd>
+                </dl>
+              </section>
+            </>
+          )}
           {recording ? (
             <Playback key={recording.sha256} envelope={recording} />
           ) : (

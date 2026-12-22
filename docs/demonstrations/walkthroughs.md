@@ -16,9 +16,9 @@ Fallback — load the bundled Recorded synthetic run from the local static previ
 - 0–25 s. Open Lab, choose lost ack, seed 41, and Start live run. Show the unique run identifier and live observation.
 - 25–55 s. Inspect the sender and worker track and the proxy and receiver track. Locate Booking committed and Committed reply dropped. Explain why the sender records uncertainty.
 - 55–85 s. Locate Retry durably scheduled, Duplicate recognized, Original receipt returned and Fenced success recorded. Point out the receipt reference shared across the facts.
-- 85–120 s. Show Independent reconciliation and the actual claim and reservation counts. Open Recorded playback or export evidence. Once the evaluation comparison is verified, open the paired Compare view and show how the same sender with the naive receiver creates extra effects under dropped replies.
+- 85–120 s. Show Independent reconciliation and the actual claim and reservation counts. Open Recorded playback or export evidence. Open the verified smoke pair in Benchmarks and choose Compare lanes. Show the matched lost-response identity and its actual two baseline reservations versus one candidate reservation.
 
-Fallback — select a completed owned run or the bundled recording. If comparative evidence is unavailable, identify the pending comparison and use the measured candidate history.
+Fallback — select a completed owned run or the bundled recording. In the offline recording, choose View paired evidence for the verified smoke pair.
 
 ## 5 minutes • quarantine, recovery and investigation
 

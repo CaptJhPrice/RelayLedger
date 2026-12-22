@@ -1,0 +1,60 @@
+{
+  "recording": {
+    "schema_version": 1,
+    "label": "Recorded paired synthetic run",
+    "workload_sha256": "dd22f1c75c15ad5be1622b9fc678a9a498807e049922461550378a84534accb6",
+    "source_pair_report_sha256": "70c535c63c1c92041cefdf8e8047d24fc9d5534c1c4349678d2b2cd6c5476de5",
+    "demo": {
+      "event_ref": "event-e9d57896d5a7",
+      "baseline": {
+        "variant": "same sender + naive receiver",
+        "claim_count": 2,
+        "effects": 2,
+        "calls": [
+          {
+            "call": 1,
+            "committed": true,
+            "dropped": true,
+            "receipt_ref": "receipt-16fef1b3d806",
+            "reservation_ref": "effect-9c6cc02c2b54",
+            "elapsed_ms": 66.864
+          },
+          {
+            "call": 2,
+            "committed": true,
+            "dropped": false,
+            "receipt_ref": "receipt-7af389b950c7",
+            "reservation_ref": "effect-f8853cd85846",
+            "elapsed_ms": 57.18
+          }
+        ]
+      },
+      "candidate": {
+        "variant": "RelayLedger candidate",
+        "claim_count": 2,
+        "effects": 1,
+        "calls": [
+          {
+            "call": 1,
+            "committed": true,
+            "dropped": true,
+            "receipt_ref": "receipt-debbc91d2a8c",
+            "reservation_ref": "effect-6ef250f60ae5",
+            "elapsed_ms": 49.776
+          },
+          {
+            "call": 2,
+            "committed": true,
+            "dropped": false,
+            "receipt_ref": "receipt-debbc91d2a8c",
+            "reservation_ref": "effect-6ef250f60ae5",
+            "elapsed_ms": 47.812
+          }
+        ]
+      }
+    },
+    "preset": "smoke",
+    "seed": 41
+  },
+  "sha256": "c6df321f68b5b466f46e329ce2bf4b7573d5b0f6afa15c136eaec4d350ef8ca5"
+}

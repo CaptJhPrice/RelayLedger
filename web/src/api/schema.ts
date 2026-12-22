@@ -622,6 +622,126 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/evaluation/capabilities": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Capabilities */
+    get: operations["capabilities_api_v1_evaluation_capabilities_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/pairs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Pairs */
+    get: operations["pairs_api_v1_evaluation_pairs_get"];
+    put?: never;
+    /** Launch */
+    post: operations["launch_api_v1_evaluation_pairs_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/pairs/{pair_id}/cancel": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Cancel */
+    post: operations["cancel_api_v1_evaluation_pairs__pair_id__cancel_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/pairs/{pair_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Detail */
+    get: operations["detail_api_v1_evaluation_pairs__pair_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/pairs/{pair_id}/export.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Json */
+    get: operations["export_json_api_v1_evaluation_pairs__pair_id__export_json_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/pairs/{pair_id}/export.md": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Md */
+    get: operations["export_md_api_v1_evaluation_pairs__pair_id__export_md_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/evaluation/compare": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Compare */
+    get: operations["compare_api_v1_evaluation_compare_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -741,6 +861,85 @@ export interface components {
        */
       recorded_at: string;
     };
+    /** BenchmarkRequest */
+    BenchmarkRequest: {
+      /**
+       * Preset
+       * @default smoke
+       * @enum {string}
+       */
+      preset: "smoke" | "reference";
+      /**
+       * Seed
+       * @default 41
+       */
+      seed: number;
+    };
+    /** Correctness */
+    Correctness: {
+      /** Submissions */
+      submissions: number;
+      /** Expected */
+      expected: number;
+      /** Accepted */
+      accepted: number;
+      /** Jobs */
+      jobs: number;
+      /** Delivered */
+      delivered: number;
+      /** Effects */
+      effects: number;
+      /** Identities With Effect */
+      identities_with_effect: number;
+      /** Extra Effects */
+      extra_effects: number;
+      /** Duplicate Identities */
+      duplicate_identities: number;
+      /** Missing */
+      missing: number;
+      /** Unaccepted */
+      unaccepted: number;
+      /** Accepted Missing */
+      accepted_missing: number;
+      /** Unexpected Events */
+      unexpected_events: number;
+      /** Unexpected Effects */
+      unexpected_effects: number;
+      /** Orphan Rows */
+      orphan_rows: number;
+      /** New Acceptances */
+      new_acceptances: number;
+      /** Duplicate Submissions */
+      duplicate_submissions: number;
+      /** Ingress Rejects */
+      ingress_rejects: number;
+      /** Identity Conflicts */
+      identity_conflicts: number;
+      /** Attempts */
+      attempts: number;
+      /** Proxy Calls */
+      proxy_calls: number;
+      /** Assigned Losses */
+      assigned_losses: number;
+      /** Injected Losses */
+      injected_losses: number;
+      /** Expected Baseline Extra */
+      expected_baseline_extra: number;
+      /** Dead */
+      dead: number;
+      /** Dead Entries */
+      dead_entries: number;
+      /** Pending */
+      pending: number;
+      /** Late Observations */
+      late_observations: number;
+      /** Stale Acknowledgments Accepted */
+      stale_acknowledgments_accepted: number | null;
+      /** Outstanding Leases */
+      outstanding_leases: number;
+      /** Retries Before Due */
+      retries_before_due: number;
+    };
     /** DeadLetterInfo */
     DeadLetterInfo: {
       /**
@@ -807,6 +1006,17 @@ export interface components {
       /** Retry Due */
       retry_due?: string | null;
     };
+    /** Distribution */
+    Distribution: {
+      /** Samples */
+      samples: number;
+      /** P50 Ms */
+      p50_ms: number | null;
+      /** P95 Ms */
+      p95_ms: number | null;
+      /** P99 Ms */
+      p99_ms: number | null;
+    };
     /** ErrorBody */
     ErrorBody: {
       /** Code */
@@ -820,6 +1030,13 @@ export interface components {
       request_id: string;
       /** Retryable */
       retryable: boolean;
+    };
+    /** EvaluationCapability */
+    EvaluationCapability: {
+      /** Launch Enabled */
+      launch_enabled: boolean;
+      /** Busy */
+      busy: boolean;
     };
     /** EventDetail */
     EventDetail: {
@@ -1021,6 +1238,27 @@ export interface components {
       /** Scenarios */
       scenarios: components["schemas"]["Scenario"][];
     };
+    /** LaneCard */
+    LaneCard: {
+      /** Profile */
+      profile: string;
+      /**
+       * Run Id
+       * Format: uuid
+       */
+      run_id: string;
+      /** Status */
+      status: string;
+      progress?: components["schemas"]["Progress"] | null;
+    };
+    /** LaunchResponse */
+    LaunchResponse: {
+      /**
+       * Pair Id
+       * Format: uuid
+       */
+      pair_id: string;
+    };
     /** LoginBody */
     LoginBody: {
       /** Login */
@@ -1148,6 +1386,158 @@ export interface components {
       revoked_at: string | null;
       /** Secret Hex */
       secret_hex: string;
+    };
+    /** PairCard */
+    PairCard: {
+      /**
+       * Pair Id
+       * Format: uuid
+       */
+      pair_id: string;
+      /** Preset */
+      preset: string;
+      /** Seed */
+      seed: number | null;
+      /** Status */
+      status: string;
+      /** Created At */
+      created_at: string;
+      /** Assigned Losses */
+      assigned_losses?: number | null;
+      /** Verified */
+      verified?: boolean | null;
+      /**
+       * Report Available
+       * @default false
+       */
+      report_available: boolean;
+      /** Lanes */
+      lanes: components["schemas"]["LaneCard"][];
+    };
+    /** PairDetail */
+    PairDetail: {
+      pair: components["schemas"]["PairCard"];
+      report?: components["schemas"]["PairReport"] | null;
+    };
+    /** PairReport */
+    PairReport: {
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version: 1;
+      /** Pair Id */
+      pair_id: string;
+      /** Status */
+      status: string;
+      /** Preset */
+      preset: string;
+      /** Seed */
+      seed: number;
+      /** Workload Sha256 */
+      workload_sha256: string;
+      baseline: components["schemas"]["RunReport"] | null;
+      candidate: components["schemas"]["RunReport"] | null;
+      /** Comparable */
+      comparable: boolean;
+      /** Verified */
+      verified: boolean;
+      /** Findings */
+      findings: string[];
+      /** Deltas */
+      deltas: {
+        [key: string]: number | null;
+      };
+      demo: components["schemas"]["PairedDemo"] | null;
+    };
+    /** PairedCall */
+    PairedCall: {
+      /** Call */
+      call: number;
+      /** Committed */
+      committed: boolean;
+      /** Dropped */
+      dropped: boolean;
+      /** Receipt Ref */
+      receipt_ref: string | null;
+      /** Reservation Ref */
+      reservation_ref: string | null;
+      /** Elapsed Ms */
+      elapsed_ms: number;
+    };
+    /** PairedDemo */
+    PairedDemo: {
+      /** Event Ref */
+      event_ref: string;
+      baseline: components["schemas"]["PairedLane"];
+      candidate: components["schemas"]["PairedLane"];
+    };
+    /** PairedLane */
+    PairedLane: {
+      /** Variant */
+      variant: string;
+      /** Claim Count */
+      claim_count: number;
+      /** Effects */
+      effects: number;
+      /** Calls */
+      calls: components["schemas"]["PairedCall"][];
+    };
+    /** Performance */
+    Performance: {
+      /** Elapsed Seconds */
+      elapsed_seconds: number;
+      /** Submission Seconds */
+      submission_seconds: number;
+      /** Drain Seconds */
+      drain_seconds: number;
+      /** Throughput */
+      throughput: number | null;
+      /** Offered Rate */
+      offered_rate: number | null;
+      /** Delivery Success Pct */
+      delivery_success_pct: number | null;
+      /** Effect Coverage Pct */
+      effect_coverage_pct: number | null;
+      /** Retry Amplification */
+      retry_amplification: number | null;
+      /** Retry Excess */
+      retry_excess: number | null;
+      /** Dead Letter Pct */
+      dead_letter_pct: number | null;
+      end_to_end: components["schemas"]["Distribution"];
+      api_http: components["schemas"]["Distribution"];
+      receiver_http: components["schemas"]["Distribution"];
+      claim: components["schemas"]["Distribution"];
+      pool_checkout: components["schemas"]["Distribution"];
+      schedule_drift: components["schemas"]["Distribution"];
+      retry_lateness: components["schemas"]["Distribution"];
+      /** Transient Statuses */
+      transient_statuses: {
+        [key: string]: number;
+      };
+    };
+    /** Progress */
+    Progress: {
+      /** Submitted */
+      submitted: number;
+      /** Total */
+      total: number;
+      /** Elapsed Seconds */
+      elapsed_seconds: number;
+      /** Observed At */
+      observed_at: string;
+      /** Due */
+      due: number;
+      /** Delayed */
+      delayed: number;
+      /** Leased */
+      leased: number;
+      /** Dead */
+      dead: number;
+      /** Delivered */
+      delivered: number;
     };
     /** QueueJob */
     QueueJob: {
@@ -1343,6 +1733,47 @@ export interface components {
       /** Expected Version */
       expected_version: number;
     };
+    /** Resources */
+    Resources: {
+      /** Samples */
+      samples: number;
+      /** Peak Active */
+      peak_active: number | null;
+      /** Peak Due */
+      peak_due: number | null;
+      /** Peak Delayed */
+      peak_delayed: number | null;
+      /** Peak Leased */
+      peak_leased: number | null;
+      /** Peak Dead */
+      peak_dead: number | null;
+      /** Average Host Cpu Pct */
+      average_host_cpu_pct: number | null;
+      /** Cpu Pct By Role */
+      cpu_pct_by_role: {
+        [key: string]: number | null;
+      };
+      /** Peak Rss Mib By Role */
+      peak_rss_mib_by_role: {
+        [key: string]: number | null;
+      };
+      /** Peak App Rss Mib */
+      peak_app_rss_mib: number | null;
+      /** Min Available Mib */
+      min_available_mib: number | null;
+      /** Peak Blocked */
+      peak_blocked: number | null;
+      /** Blocked Samples */
+      blocked_samples: number;
+      /** Backlog Recovery Seconds */
+      backlog_recovery_seconds?: number | null;
+      /** Worker Recovery Seconds */
+      worker_recovery_seconds?: number | null;
+      /** Tenant Fairness */
+      tenant_fairness?: number | null;
+      /** Cross Tenant Disclosures */
+      cross_tenant_disclosures?: number | null;
+    };
     /** RouteBody */
     RouteBody: {
       /** Producer Id */
@@ -1395,6 +1826,51 @@ export interface components {
       enabled: boolean;
       /** Expected Version */
       expected_version: number;
+    };
+    /** RunReport */
+    RunReport: {
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version: 1;
+      /** Run Id */
+      run_id: string;
+      /** Pair Id */
+      pair_id: string;
+      /** Profile */
+      profile: string;
+      /** Variant */
+      variant: string;
+      /** Status */
+      status: string;
+      /** Verdict */
+      verdict: string;
+      /** Workload Sha256 */
+      workload_sha256: string;
+      /** Revision */
+      revision?: string | null;
+      /** Dirty */
+      dirty?: boolean | null;
+      config?: components["schemas"]["WorkloadConfig"] | null;
+      /** Host */
+      host?: {
+        [key: string]: unknown;
+      } | null;
+      /** Database Revision */
+      database_revision?: string | null;
+      correctness?: components["schemas"]["Correctness"] | null;
+      performance?: components["schemas"]["Performance"] | null;
+      resources?: components["schemas"]["Resources"] | null;
+      /** Source Hashes */
+      source_hashes: {
+        [key: string]: string;
+      };
+      /** Findings */
+      findings: string[];
+      /** Limitations */
+      limitations: string[];
     };
     /** RunRequest */
     RunRequest: {
@@ -1660,6 +2136,60 @@ export interface components {
        * Format: date-time
        */
       observed_at: string;
+    };
+    /** WorkloadConfig */
+    WorkloadConfig: {
+      /**
+       * Preset
+       * @default smoke
+       * @enum {string}
+       */
+      preset: "smoke" | "reference";
+      /**
+       * Seed
+       * @default 41
+       */
+      seed: number;
+      /**
+       * Rate
+       * @default 20
+       */
+      rate: number;
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number;
+      /**
+       * Workers
+       * @default 2
+       */
+      workers: number;
+      /**
+       * Slots
+       * @default 2
+       */
+      slots: number;
+      /**
+       * Delay Ms
+       * @default 20
+       */
+      delay_ms: number;
+      /**
+       * Jitter Ms
+       * @default 0
+       */
+      jitter_ms: number;
+      /**
+       * Loss Rate
+       * @default 0.05
+       */
+      loss_rate: number;
+      /**
+       * Drain Seconds
+       * @default 180
+       */
+      drain_seconds: number;
     };
   };
   responses: never;
@@ -3142,6 +3672,262 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  capabilities_api_v1_evaluation_capabilities_get: {
+    parameters: {
+      query?: {
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EvaluationCapability"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  pairs_api_v1_evaluation_pairs_get: {
+    parameters: {
+      query?: {
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PairCard"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  launch_api_v1_evaluation_pairs_post: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["BenchmarkRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LaunchResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  cancel_api_v1_evaluation_pairs__pair_id__cancel_post: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        pair_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  detail_api_v1_evaluation_pairs__pair_id__get: {
+    parameters: {
+      query?: {
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path: {
+        pair_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PairDetail"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_json_api_v1_evaluation_pairs__pair_id__export_json_get: {
+    parameters: {
+      query?: {
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path: {
+        pair_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_md_api_v1_evaluation_pairs__pair_id__export_md_get: {
+    parameters: {
+      query?: {
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path: {
+        pair_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  compare_api_v1_evaluation_compare_get: {
+    parameters: {
+      query: {
+        baseline_id: string;
+        candidate_id: string;
+        tenant_id?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PairReport"];
+        };
       };
       /** @description Validation Error */
       422: {

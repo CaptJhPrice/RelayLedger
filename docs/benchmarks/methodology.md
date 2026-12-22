@@ -14,3 +14,5 @@ In PowerShell from the repository root:
     .\.venv\Scripts\python.exe -m tools.evaluation_report verify --pair-id 883b1a2c-0880-4fdf-a690-e18d55dfcf2e
 
 The verified instrumented smoke pair has 90 expected identities and four realized drops per lane. Baseline has 94 independent effects and four extra; candidate has 90 and zero extra. Both have zero missing identities and 94 claims. The small smoke run checks wiring and reconciliation. Repeated reference results are required before interpreting performance variability.
+
+The Benchmarks page reads actual local pair metadata, progress samples and sealed reports. Authenticated workspaces may inspect the aggregate synthetic reports. Launch and cancellation require the explicit dedicated lab profile, operator role and an owned process. One local lock prevents overlapping evaluations. The Compare route refuses wrong receiver variants and unmatched pair provenance. JSON and Markdown downloads come from the verified report. The static replay includes a sanitized paired smoke recording with its own digest.

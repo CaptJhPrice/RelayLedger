@@ -4,6 +4,8 @@ import {
   LayoutDashboard,
   Webhook,
   FlaskConical,
+  ChartNoAxesCombined,
+  GitCompareArrows,
   Users,
   ScrollText,
   Settings,
@@ -76,7 +78,11 @@ const navigation = [
   },
   {
     heading: "Demonstration",
-    items: [{ to: "/lab", label: "Lab", icon: FlaskConical }],
+    items: [
+      { to: "/lab", label: "Lab", icon: FlaskConical },
+      { to: "/benchmarks", label: "Benchmarks", icon: ChartNoAxesCombined },
+      { to: "/compare", label: "Compare", icon: GitCompareArrows },
+    ],
   },
   {
     heading: "Resources",

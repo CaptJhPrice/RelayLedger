@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from evaluation.artifacts import CsvLog, atomic_json, now, provenance, snapshot
+from evaluation.coordination import cancel_path
 from evaluation.manifest import Identity, Submission, Workload, canonical
 from evaluation.namespace import Namespace, disable, provision
 from evaluation.proxy import Allowed, EvaluationProxy
@@ -113,6 +114,10 @@ async def sample(
     start: float,
     guard: Guard,
     log: CsvLog,
+    submissions: CsvLog,
+    directory: Path,
+    pair_id: UUID,
+    total: int,
 ) -> None:
     pressure = 0
     psutil.cpu_percent()
@@ -143,6 +148,18 @@ async def sample(
                 **observed,
             }
         )
+        atomic_json(
+            directory / "progress.json",
+            {
+                "submitted": submissions.count,
+                "total": total,
+                "elapsed_seconds": round(time.monotonic() - start, 3),
+                "observed_at": now(),
+                **queue,
+            },
+        )
+        if cancel_path(pair_id).is_file():
+            guard.reason = "cancel_requested"
         if available < 1024 or rss > 6144:
             pressure += 1
         else:
@@ -284,11 +301,13 @@ async def drain(engine: AsyncEngine, tenant: UUID, deadline: float, guard: Guard
     return row
 
 
-async def run_lane(profile_name: str, workload: Workload, pair_id: UUID) -> Path:
+async def run_lane(
+    profile_name: str, workload: Workload, pair_id: UUID, run_id: UUID | None = None
+) -> Path:
     if profile_name not in ("baseline", "candidate"):
         raise ValueError("Dedicated benchmark profile required")
     profile = Profile(profile_name)
-    run_id = uuid4()
+    run_id = run_id or uuid4()
     directory = ROOT / "runs" / "evaluation" / str(run_id)
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "workload.json").write_bytes(canonical(workload))
@@ -435,6 +454,9 @@ async def run_lane(profile_name: str, workload: Workload, pair_id: UUID) -> Path
             if warm_state["delivered"] != len(warm_plans) or active(warm_state):
                 raise RuntimeError("Warmup could not reconcile")
             disable(profile, warm)
+            if cancel_path(pair_id).is_file():
+                guard.reason = "cancel_requested"
+                raise RuntimeError("Evaluation cancelled")
             result["warmup_delivered"] = warm_state["delivered"]
             result["warmup_finished_at"] = now()
             submission_log = CsvLog(directory / "submissions.csv", SUBMISSION_COLUMNS)
@@ -447,7 +469,18 @@ async def run_lane(profile_name: str, workload: Workload, pair_id: UUID) -> Path
                 {"run_id": str(run_id), "status": "running", "updated_at": now()},
             )
             sample_task = asyncio.create_task(
-                sample(evaluator, measured.tenant_id, children, started, guard, sample_log)
+                sample(
+                    evaluator,
+                    measured.tenant_id,
+                    children,
+                    started,
+                    guard,
+                    sample_log,
+                    submission_log,
+                    directory,
+                    pair_id,
+                    len(workload.submissions),
+                )
             )
 
             def sample_finished(task: asyncio.Task[None]) -> None:
@@ -500,7 +533,7 @@ async def run_lane(profile_name: str, workload: Workload, pair_id: UUID) -> Path
         psycopg.Error,
         subprocess.SubprocessError,
     ) as error:
-        failure = type(error).__name__
+        failure = guard.reason or type(error).__name__
     finally:
         guard.stop.set()
         if sample_task:

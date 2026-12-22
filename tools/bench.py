@@ -5,19 +5,30 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-from uuid import uuid4
+import sys
+from uuid import UUID, uuid4
 
 from evaluation.artifacts import atomic_json, now
+from evaluation.coordination import EvaluationBusy, cancel_path, evaluation_lock
 from evaluation.driver import run_lane
 from evaluation.manifest import WorkloadConfig, canonical, generate
 from evaluation.reports.pairs import build_pair
 from evaluation.reports.reconcile import ReportError
-from relayledger.profiles import ROOT
+from relayledger.profiles import ROOT, Profile
 
 
 async def main_async(args: argparse.Namespace) -> int:
     seeds = args.seeds or ([41] if args.preset == "smoke" else [41, 42, 43])
     failed = False
+    if args.pair_id and len(seeds) != 1:
+        raise ValueError("Explicit pair identity requires a single seed")
+    lab = Profile("lab")
+    if lab.credential_path.is_file():
+        with lab.connect("lab") as db:
+            if db.execute(
+                "SELECT 1 FROM lab.control WHERE status IN ('created','running','paused') LIMIT 1"
+            ).fetchone():
+                raise EvaluationBusy("Controlled lab run is active")
     for index, seed in enumerate(seeds):
         config = WorkloadConfig(
             preset=args.preset,
@@ -32,7 +43,7 @@ async def main_async(args: argparse.Namespace) -> int:
             drain_seconds=args.drain_seconds,
         )
         workload = generate(config)
-        pair_id = uuid4()
+        pair_id = args.pair_id or uuid4()
         directory = ROOT / "runs" / "evaluation" / "pairs" / str(pair_id)
         directory.mkdir(parents=True, exist_ok=False)
         (directory / "workload.json").write_bytes(canonical(workload))
@@ -55,16 +66,21 @@ async def main_async(args: argparse.Namespace) -> int:
             flush=True,
         )
         for lane in order:
-            run = await run_lane(lane, workload, pair_id)
+            if cancel_path(pair_id).is_file():
+                break
+            lane_id = uuid4()
+            lane_record = {"profile": lane, "run_id": str(lane_id), "status": "preparing"}
+            record["lanes"].append(lane_record)
+            atomic_json(directory / "pair.json", record)
+            run = await run_lane(lane, workload, pair_id, lane_id)
             execution = json.loads((run / "execution.json").read_text())
-            record["lanes"].append(
-                {"profile": lane, "run_id": run.name, "status": execution["status"]}
-            )
+            lane_record["status"] = execution["status"]
             atomic_json(directory / "pair.json", record)
             print(f"{lane}: {run.name} {execution['status']}", flush=True)
         record["status"] = (
             "completed"
-            if all(row["status"] == "completed" for row in record["lanes"])
+            if len(record["lanes"]) == 2
+            and all(row["status"] == "completed" for row in record["lanes"])
             else "incomplete"
         )
         record["finished_at"] = now()
@@ -89,6 +105,7 @@ def main() -> int:
     parser.add_argument("--preset", choices=("smoke", "reference"), required=True)
     parser.add_argument("--paired", action="store_true", required=True)
     parser.add_argument("--seeds", type=int, nargs="+")
+    parser.add_argument("--pair-id", type=UUID)
     parser.add_argument("--rate", type=int, default=20)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--slots", type=int, default=2)
@@ -98,7 +115,12 @@ def main() -> int:
     parser.add_argument("--loss-rate", type=float, default=0.05)
     parser.add_argument("--drain-seconds", type=int, default=180)
     args = parser.parse_args()
-    return asyncio.run(main_async(args), loop_factory=asyncio.SelectorEventLoop)
+    try:
+        with evaluation_lock():
+            return asyncio.run(main_async(args), loop_factory=asyncio.SelectorEventLoop)
+    except EvaluationBusy as error:
+        print(str(error), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
