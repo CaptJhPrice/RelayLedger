@@ -1558,3 +1558,34 @@ pre {
     margin-right: 16px;
   }
 }
+.playback-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 0;
+}
+.playback-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.playback-controls select {
+  padding: 8px;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.playback-progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 8px;
+  margin: 0 0 14px;
+}
+.metric-card strong.playback-outcome {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}

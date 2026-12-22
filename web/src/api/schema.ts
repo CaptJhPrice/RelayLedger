@@ -554,6 +554,74 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/lab/runs/{run_id}/reset": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Reset */
+    post: operations["reset_api_v1_lab_runs__run_id__reset_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/lab/runs/{run_id}/recording": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Recording */
+    get: operations["recording_api_v1_lab_runs__run_id__recording_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/lab/runs/{run_id}/export.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Json */
+    get: operations["export_json_api_v1_lab_runs__run_id__export_json_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/lab/runs/{run_id}/export.md": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Export Markdown */
+    get: operations["export_markdown_api_v1_lab_runs__run_id__export_md_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1179,6 +1247,76 @@ export interface components {
        */
       created_at: string;
     };
+    /** RecordedFact */
+    RecordedFact: {
+      /** Key */
+      key: string;
+      /** Track */
+      track: string;
+      /** Title */
+      title: string;
+      /** Detail */
+      detail: string;
+      /** Relative Ms */
+      relative_ms: number;
+      /** Receipt Ref */
+      receipt_ref?: string | null;
+      /** Worker Ref */
+      worker_ref?: string | null;
+      /** Generation */
+      generation?: number | null;
+      /** Attempt */
+      attempt?: number | null;
+      /** Retry Due Ms */
+      retry_due_ms?: number | null;
+    };
+    /** Recording */
+    Recording: {
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version: 1;
+      /**
+       * Label
+       * @default Recorded synthetic run
+       * @constant
+       */
+      label: "Recorded synthetic run";
+      /** Run Ref */
+      run_ref: string;
+      /** Scenario */
+      scenario: string;
+      /** Seed */
+      seed: number;
+      /** Status */
+      status: string;
+      /** Revision */
+      revision: string;
+      /** Dirty */
+      dirty: boolean;
+      /** Source Report Sha256 */
+      source_report_sha256: string;
+      /** Source Manifest Sha256 */
+      source_manifest_sha256: string;
+      /** Events */
+      events: number;
+      /** Attempts */
+      attempts: number;
+      /** Delivered */
+      delivered: number;
+      /** Reservations */
+      reservations: number;
+      /** Facts */
+      facts: components["schemas"]["RecordedFact"][];
+    };
+    /** RecordingEnvelope */
+    RecordingEnvelope: {
+      recording: components["schemas"]["Recording"];
+      /** Sha256 */
+      sha256: string;
+    };
     /** ReplayBody */
     ReplayBody: {
       /** Expected Version */
@@ -1199,6 +1337,11 @@ export interface components {
       row_version: number;
       /** Audit Id */
       audit_id: number;
+    };
+    /** ResetBody */
+    ResetBody: {
+      /** Expected Version */
+      expected_version: number;
     };
     /** RouteBody */
     RouteBody: {
@@ -2867,6 +3010,138 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["RunView"];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  reset_api_v1_lab_runs__run_id__reset_post: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ResetBody"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunState"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  recording_api_v1_lab_runs__run_id__recording_get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RecordingEnvelope"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_json_api_v1_lab_runs__run_id__export_json_get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_markdown_api_v1_lab_runs__run_id__export_md_get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

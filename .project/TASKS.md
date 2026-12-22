@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P11-003 • 2026-12-22T07:03:43+00:00. Task transitions below.
+Checkpoint P11-005 • 2026-12-22T07:11:37+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -386,11 +386,11 @@ Checkpoint P11-003 • 2026-12-22T07:03:43+00:00. Task transitions below.
 
 - Dependencies — RL-11-01
 - Acceptance — Pause and resume preserve ordering, owned reset safe, offline replay makes no backend calls
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/features/replay/ tools/export/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement replay controls, reset and sanitized exports. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:11:37+00:00. Offline playback, tamper rejection and zero API calls passed; actual confirmed reset created a unique run preserving prior JSON/Markdown, both runs independently reconciled. Static checks pass.
+- Remaining — None.
 
 ## RL-11-03 • Rehearse short and long scripts and alternate failures
 

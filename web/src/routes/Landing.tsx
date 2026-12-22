@@ -49,13 +49,14 @@ export function Landing() {
                 Open operator console
                 <ArrowRight size={19} />
               </Link>
-              <Link className="button secondary large" to="/api-docs">
-                Explore the API
-              </Link>
+              <a className="button secondary large" href="/replay.html">
+                Watch recorded run
+              </a>
             </div>
             <div className="local-note">
               <ShieldCheck size={17} />
-              Local synthetic environment
+              Local synthetic environment �{" "}
+              <Link to="/api-docs">API reference</Link>
             </div>
           </div>
           <div className="architecture" aria-label="Architecture preview">

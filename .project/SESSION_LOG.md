@@ -513,3 +513,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-11-01: VERIFIED. Real Chromium live lab run displayed 11 causal facts; independent report/DB confirms 2 claims 1 reservation stable receipt, cross-owner and disabled profile denied; static checks and scope tests pass.
 - Previous HEAD: b1de075. Branch: main.
 - Next: RL-11-02. Implement immutable recording projection, sanitized JSON/Markdown exports, offline local replay with playback controls and run-scoped confirmed reset.
+
+## P11-004 • 2026-12-22T07:04:04+00:00
+
+- RL-11-02: IN_PROGRESS. RL-11-01 committed a4f4b4a; actual flagship evidence verified.
+- Previous HEAD: a4f4b4a. Branch: main.
+- Next: RL-11-02. Project verified persisted report into sanitized immutable recording and JSON/Markdown downloads; implement offline replay and confirmed new namespace reset; test ordering and no backend calls.
+
+## P11-005 • 2026-12-22T07:11:37+00:00
+
+- RL-11-02: VERIFIED. Offline playback, tamper rejection and zero API calls passed; actual confirmed reset created a unique run preserving prior JSON/Markdown, both runs independently reconciled. Static checks pass.
+- Previous HEAD: a4f4b4a. Branch: main.
+- Next: RL-11-03. Write and rehearse four demonstration scripts using verified flagship/alternate scenarios, preserve timing and fallback evidence.

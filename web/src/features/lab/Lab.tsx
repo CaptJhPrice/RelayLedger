@@ -15,10 +15,46 @@ import {
 import { ActionFeedback, useAction } from "../admin/shared";
 import { IdText } from "../events/EventsTable";
 import { RunFacts } from "./RunFacts";
+import { Playback } from "../replay/Playback";
+import { validateRecording } from "../replay/recording";
 
 const terminal = (status: string) =>
   ["completed", "failed", "cancelled"].includes(status);
-function RunDetails({ tenantId, runId }: { tenantId: string; runId: string }) {
+function RecordedRun({ tenantId, runId }: { tenantId: string; runId: string }) {
+  const result = useResource(
+    async (signal) =>
+      validateRecording(
+        unwrap(
+          await api.GET("/api/v1/lab/runs/{run_id}/recording", {
+            params: { query: { tenant_id: tenantId }, path: { run_id: runId } },
+            signal,
+          }),
+        ),
+      ),
+    tenantId + ":" + runId,
+  );
+  if (result.loading) return <Loading label="Verifying persisted recording" />;
+  if (!result.data)
+    return (
+      <ErrorState
+        message={result.error ?? "Recording unavailable"}
+        retry={result.refresh}
+      />
+    );
+  return <Playback key={result.data.sha256} envelope={result.data} />;
+}
+function RunDetails({
+  tenantId,
+  runId,
+  onReset,
+  resetPending,
+}: {
+  tenantId: string;
+  runId: string;
+  onReset: (run: Models["RunState"]) => void;
+  resetPending: boolean;
+}) {
+  const [playback, setPlayback] = useState(false);
   const result = useResource(
     async (signal) =>
       unwrap(
@@ -49,6 +85,51 @@ function RunDetails({ tenantId, runId }: { tenantId: string; runId: string }) {
           </div>
           <Status state={data.run.status} />
         </div>
+        {terminal(data.run.status) && (
+          <div className="page-actions lab-actions">
+            <button
+              className="button secondary"
+              disabled={resetPending}
+              onClick={() => onReset(data.run)}
+            >
+              Reset to new run
+            </button>
+            {data.run.status !== "cancelled" && (
+              <>
+                <button
+                  className="button secondary"
+                  aria-expanded={playback}
+                  onClick={() => setPlayback((value) => !value)}
+                >
+                  {playback ? "Show observed timeline" : "Recorded playback"}
+                </button>
+                <a
+                  className="button secondary"
+                  href={
+                    "/api/v1/lab/runs/" +
+                    runId +
+                    "/export.json?tenant_id=" +
+                    tenantId
+                  }
+                >
+                  Export JSON
+                </a>
+                <a
+                  className="button secondary"
+                  href={
+                    "/api/v1/lab/runs/" +
+                    runId +
+                    "/export.md?tenant_id=" +
+                    tenantId
+                  }
+                >
+                  Export Markdown
+                </a>
+              </>
+            )}
+          </div>
+        )}
+
         <div className="freshness">
           <span
             className={
@@ -97,12 +178,17 @@ function RunDetails({ tenantId, runId }: { tenantId: string; runId: string }) {
             retry={result.refresh}
           />
         )}
-        <div className="panel-header">
-          <h2>Observed timeline</h2>
-          <span className="small-text">{data.facts.length} facts</span>
-        </div>
-        <RunFacts facts={data.facts} />
+        {!playback && (
+          <>
+            <div className="panel-header">
+              <h2>Observed timeline</h2>
+              <span className="small-text">{data.facts.length} facts</span>
+            </div>
+            <RunFacts facts={data.facts} />
+          </>
+        )}
       </section>
+      {playback && <RecordedRun tenantId={tenantId} runId={runId} />}
     </>
   );
 }
@@ -130,6 +216,29 @@ function LiveLab({
     2000,
   );
   const activeRun = runs.data?.find((run) => !terminal(run.status));
+  async function reset(run: Models["RunState"]) {
+    if (
+      !window.confirm(
+        "Create a fresh run from " +
+          run.run_id.slice(0, 8) +
+          "? Existing evidence is retained.",
+      )
+    )
+      return;
+    await action.run(async () => {
+      const created = unwrap(
+        await api.POST("/api/v1/lab/runs/{run_id}/reset", {
+          params: {
+            path: { run_id: run.run_id },
+            query: { tenant_id: tenantId },
+          },
+          body: { expected_version: run.control_version },
+        }),
+      );
+      setParams({ run: created.run_id });
+      runs.refresh();
+    }, "Fresh owned namespace created.");
+  }
   async function start() {
     await action.run(async () => {
       const run = unwrap(
@@ -243,7 +352,13 @@ function LiveLab({
         </label>
       </section>
       {runId ? (
-        <RunDetails key={runId} tenantId={tenantId} runId={runId} />
+        <RunDetails
+          key={runId}
+          tenantId={tenantId}
+          runId={runId}
+          onReset={(run) => void reset(run)}
+          resetPending={action.pending}
+        />
       ) : (
         <Empty
           title="Choose a run"
@@ -282,6 +397,9 @@ export function Lab() {
               ".\\.venv\\Scripts\\python.exe -m tools.server --profile lab --lab"
             }
           </pre>
+          <a className="button secondary" href="/replay.html">
+            Open recorded replay
+          </a>
         </section>
       ) : tenant && (tenant.role === "admin" || tenant.role === "operator") ? (
         <LiveLab
