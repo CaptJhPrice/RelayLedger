@@ -15,7 +15,12 @@ const python = path.join(
     ? ".venv/Scripts/python.exe"
     : ".venv/bin/python",
 );
-const captureDir = path.join(root, "runs", "captures", "P13-review");
+const captureDir = path.join(
+  root,
+  "runs",
+  "captures",
+  "review-" + new Date().toISOString().replaceAll(/[:.]/g, "-"),
+);
 type Finding = {
   route: string;
   width: number;
@@ -112,13 +117,13 @@ test("review every implemented console route at three widths and both themes", a
       ["compare", "/compare", "Compare"],
     ];
     for (const theme of ["light", "dark"]) {
-      const context = await browser.newContext({
-        colorScheme: theme as "light" | "dark",
-        reducedMotion: "reduce",
-      });
-      try {
-        const page = await context.newPage();
-        for (const width of [360, 768, 1440]) {
+      for (const width of [360, 768, 1440]) {
+        const context = await browser.newContext({
+          colorScheme: theme as "light" | "dark",
+          reducedMotion: "reduce",
+        });
+        try {
+          const page = await context.newPage();
           findings.push(
             await inspect(
               page,
@@ -128,40 +133,43 @@ test("review every implemented console route at three widths and both themes", a
               width,
               theme,
             ),
-          );
-          findings.push(
             await inspect(page, "login", "/login", "Sign in", width, theme),
           );
-        }
-        await signIn(page);
-        for (const width of [360, 768, 1440]) {
-          for (const [route, url, heading] of routes)
+          await signIn(page);
+          for (const [route, url, heading] of routes) {
             findings.push(
               await inspect(page, route, url, heading, width, theme),
             );
+          }
+          if (width === 360) {
+            await page.goto("/overview");
+            await expect(
+              page.getByRole("heading", { name: "Overview", exact: true }),
+            ).toBeVisible();
+            await page.keyboard.press("Tab");
+            await expect(
+              page.getByRole("link", { name: "Skip to content" }),
+            ).toBeFocused();
+            await page.keyboard.press("Enter");
+            const menu = page.getByRole("button", {
+              name: "Toggle navigation",
+            });
+            await menu.focus();
+            await page.keyboard.press("Enter");
+            const events = page.getByRole("link", {
+              name: "Events",
+              exact: true,
+            });
+            await events.focus();
+            await page.keyboard.press("Enter");
+            await expect(
+              page.getByRole("heading", { name: "Events" }),
+            ).toBeVisible();
+            await expect(menu).toHaveAttribute("aria-expanded", "false");
+          }
+        } finally {
+          await context.close();
         }
-        await page.setViewportSize({ width: 360, height: 800 });
-        await page.goto("/overview");
-        await expect(
-          page.getByRole("heading", { name: "Overview", exact: true }),
-        ).toBeVisible();
-        await page.keyboard.press("Tab");
-        await expect(
-          page.getByRole("link", { name: "Skip to content" }),
-        ).toBeFocused();
-        await page.keyboard.press("Enter");
-        const menu = page.getByRole("button", { name: "Toggle navigation" });
-        await menu.focus();
-        await page.keyboard.press("Enter");
-        const events = page.getByRole("link", { name: "Events", exact: true });
-        await events.focus();
-        await page.keyboard.press("Enter");
-        await expect(
-          page.getByRole("heading", { name: "Events" }),
-        ).toBeVisible();
-        await expect(menu).toHaveAttribute("aria-expanded", "false");
-      } finally {
-        await context.close();
       }
     }
     expect(findings).toHaveLength(96);
@@ -178,6 +186,7 @@ test("review every implemented console route at three widths and both themes", a
       })),
     ).toEqual([]);
   } finally {
+    console.log("Responsive review evidence: " + captureDir);
     await writeFile(
       path.join(captureDir, "findings.json"),
       JSON.stringify(findings, null, 2),

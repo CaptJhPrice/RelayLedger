@@ -18,6 +18,8 @@ if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expectedHas
 }
 Push-Location (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $started = $false
+$previousPipCache = $env:PIP_NO_CACHE_DIR
+$previousNpmCache = $env:npm_config_cache
 try {
     if (Test-Path -LiteralPath '.private') { throw 'Fresh setup requires a checkout without .private. Existing data was preserved.' }
     if (Get-NetTCPConnection -LocalPort 55432 -State Listen -ErrorAction SilentlyContinue) {
@@ -42,6 +44,8 @@ try {
     Add-Content -LiteralPath (Join-Path $data 'postgresql.conf') -Value @("listen_addresses = '127.0.0.1'", 'port = 55432') -Encoding ASCII
     Invoke-Checked (Join-Path $bin 'pg_ctl.exe') @('start', '-D', $data, '-l', (Join-Path $cluster 'postgres.log'), '-w', '-t', '30')
     $started = $true
+    $env:PIP_NO_CACHE_DIR = '1'
+    $env:npm_config_cache = Join-Path $private 'npm-cache'
     Invoke-Checked 'py.exe' @('-3.13', '-m', 'venv', '.venv')
     $python = (Resolve-Path '.venv/Scripts/python.exe').Path
     Invoke-Checked $python @('-m', 'pip', 'install', '-r', 'requirements.lock')
@@ -61,4 +65,8 @@ try {
 } catch {
     if ($started) { & (Join-Path $PSScriptRoot 'stop_native_db.ps1') }
     throw
-} finally { Pop-Location }
+} finally {
+    $env:PIP_NO_CACHE_DIR = $previousPipCache
+    $env:npm_config_cache = $previousNpmCache
+    Pop-Location
+}

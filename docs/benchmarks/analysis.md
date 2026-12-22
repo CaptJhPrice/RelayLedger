@@ -11,7 +11,7 @@ Seed 71, smoke preset, 100 submissions (90 unique, 10 repeats), 7 assigned and r
 | 2 | Baseline | 36.16 | 13.82 | 3945.16 | 38.17 | 65 | 2 | 53 / 4 | 3 | 36.76 |
 | 2 | Candidate | 31.37 | 12.96 | 3807.18 | 73.11 | 77 | 1 | 57 / 4 | 2 | 48.80 |
 
-The backlog drained in 9.22/10.52 s (one worker baseline/candidate) and 6.51/6.95 s (two). Two workers raised observed delivered throughput in both variants, with more claim contention and host load. Candidate peak RSS 384/480 MiB. Blocked samples 3/2 and 2/2 for baseline/candidate at one/two workers; no incomplete lane or persistent blocking. The driver could not achieve the requested arrival rate: candidate schedule drift P95 499/955 ms. The nominal rate is not measured sustained capacity. The workload's delay and four-slot ceiling bound concurrency; receiver transport timing includes commit, excludes injected proxy delay. Pool checkout remains 1–2 ms. No universal performance claim is supported.
+Total measured elapsed time was 9.22/10.52 s (one worker baseline/candidate) and 6.51/6.95 s (two); post-submission drain took 6.75/7.85 s and 3.75/3.76 s respectively. Two workers raised observed delivered throughput in both variants, with more claim contention and host load. Candidate peak RSS 384/480 MiB. Blocked samples 3/2 and 2/2 for baseline/candidate at one/two workers; no incomplete lane or persistent blocking. The driver could not achieve the requested arrival rate: candidate schedule drift P95 499/955 ms. The nominal rate is not measured sustained capacity. The workload's delay and four-slot ceiling bound concurrency; receiver transport timing includes commit, excludes injected proxy delay. Pool checkout remains 1–2 ms. No universal performance claim is supported.
 
 Pair IDs and report SHA-256:
 

@@ -681,3 +681,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-01: IN_PROGRESS. Private Actions enabled, zero registered runners and no remote runs; manual workflow is guarded false in both self-hosted jobs. YAML and PowerShell syntax verified; native pipeline running. Remote execution remains dormant.
 - Previous HEAD: 5ac1cdd. Branch: main.
 - Next: RL-14-01. Wait for P14-local-ci.log completion, verify status and checkpoint. Provisioning runtime tested during clean native installation.
+
+## P14-003 • 2026-12-22T15:47:17+00:00
+
+- RL-14-01: IN_PROGRESS. Local combined backend, component, static and 7 normal browser pass; renderer crash after 70 configurations, isolated context retry passed all 96. Unique evidence directories now prevent overwritten review captures. Lab/replay running.
+- Previous HEAD: 0466a38. Branch: main.
+- Next: RL-14-01. Poll runs/P14-ci-lab.log and P14-ci-replay.log; validate static edits and private remote, then verify task.

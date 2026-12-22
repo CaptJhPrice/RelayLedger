@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-002 • 2026-12-22T15:39:57+00:00. Task transitions below.
+Checkpoint P14-003 • 2026-12-22T15:47:17+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -489,8 +489,8 @@ Checkpoint P14-002 • 2026-12-22T15:39:57+00:00. Task transitions below.
 - Status — IN_PROGRESS
 - Paths — .github/workflows/ tools/rl.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-01`
-- Result and evidence — 2026-12-22T15:39:57+00:00. Private Actions enabled, zero registered runners and no remote runs; manual workflow is guarded false in both self-hosted jobs. YAML and PowerShell syntax verified; native pipeline running. Remote execution remains dormant.
-- Remaining — Wait for P14-local-ci.log completion, verify status and checkpoint. Provisioning runtime tested during clean native installation.
+- Result and evidence — 2026-12-22T15:47:17+00:00. Local combined backend, component, static and 7 normal browser pass; renderer crash after 70 configurations, isolated context retry passed all 96. Unique evidence directories now prevent overwritten review captures. Lab/replay running.
+- Remaining — Poll runs/P14-ci-lab.log and P14-ci-replay.log; validate static edits and private remote, then verify task.
 
 ## RL-14-02 • Build versioned distribution, health-gated switch and rollback
 

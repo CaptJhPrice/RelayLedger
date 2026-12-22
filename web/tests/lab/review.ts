@@ -6,9 +6,13 @@ import path from "node:path";
 export async function reviewLivePage(page: Page, route: string) {
   const captures = path.resolve(
     import.meta.dirname,
-    "../../../runs/captures/P13-review",
+    "../../../runs/captures/" +
+      route +
+      "-" +
+      new Date().toISOString().replaceAll(/[:.]/g, "-"),
   );
   await mkdir(captures, { recursive: true });
+  console.log("Populated review evidence: " + captures);
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
