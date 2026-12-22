@@ -597,3 +597,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-12-04: IN_PROGRESS. Preflight clean code 807f431, 6671 MiB available RAM, 116644 MiB free disk, baseline/candidate no active unresolved jobs. Three matched reference workloads precomputed, planned losses 489/413/422 for seeds 41/42/43.
 - Previous HEAD: 807f431. Branch: main.
 - Next: RL-12-04. Run .venv/Scripts/python.exe tools/rl.py bench --preset reference --paired --seeds 41 42 43. Observe runs/evaluation/pairs and each lane progress.json; avoid concurrent heavy checks. Preserve partial results; verify all pairs independently.
+
+## P12-011 • 2026-12-22T14:46:56+00:00
+
+- RL-12-04: IN_PROGRESS. Three reference pairs finished: seeds 42 and 43 verified. Seed 41 baseline had one producer ReadError, 8999 accepted and 488 realized drops; failed report retained. Candidate passed. Investigate and repeat matched seed 41.
+- Previous HEAD: 0bfd465. Branch: main.
+- Next: RL-12-04. Run fresh seed 41 paired reference using tools/rl.py bench --preset reference --paired --seeds 41; monitor process and preserve both failed and replacement evidence.
+
+## P12-012 • 2026-12-22T15:06:13+00:00
+
+- RL-12-04: VERIFIED. Three complete matched reference pairs independently verified, 27000 identities per variant, baseline 1324 extra effects, candidate zero; zero missing. Measured P95 deterioration flagged for Phase 13.
+- Previous HEAD: 0bfd465. Branch: main.
+- Next: RL-13-01. Execute full real-DB integration, race, security, migration and recovery regression; map acceptance and resolve failures.
