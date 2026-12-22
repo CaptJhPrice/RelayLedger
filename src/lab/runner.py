@@ -25,6 +25,7 @@ from lab.coordinator import (
     OwnedChildren,
     RunControl,
     RunRequest,
+    RunState,
     Scenario,
     control_run,
     create_run,
@@ -189,7 +190,9 @@ def write_report(run_id: UUID, report: dict[str, object]) -> Path:
     return path
 
 
-async def run_scenario(settings: Settings, owner: UUID, request: RunRequest) -> dict[str, object]:
+async def run_scenario(
+    settings: Settings, owner: UUID, request: RunRequest, existing: RunState | None = None
+) -> dict[str, object]:
     ensure_lab(settings)
     supported = {
         Scenario.LOST_ACK,
@@ -215,7 +218,7 @@ async def run_scenario(settings: Settings, owner: UUID, request: RunRequest) -> 
         raise ValueError("Scenario requires the dedicated barrier check")
     journal = make_engine(settings.database, "lab")
     evaluator = make_engine(settings.database, "evaluator")
-    run = None
+    run = existing
     children = None
     complete = False
     report: dict[str, object] = {}
@@ -230,7 +233,10 @@ async def run_scenario(settings: Settings, owner: UUID, request: RunRequest) -> 
             ).scalar_one()
         if active:
             raise RuntimeError("Lab contains unresolved prior work; recover owned run first")
-        run = await create_run(settings, journal, owner, request)
+        if run is None:
+            run = await create_run(settings, journal, owner, request)
+        elif run.owner_id != owner or run.scenario != request.scenario or run.seed != request.seed:
+            raise ValueError("Run identity mismatch")
         run = await control_run(
             settings,
             journal,

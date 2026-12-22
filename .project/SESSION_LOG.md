@@ -495,3 +495,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-10-05: VERIFIED. All 78 browser configurations clean for axe and document overflow; manual captures inspected, both-theme keyboard pass; stale/expiry and explorer tests 2 pass; split production build, lint and format pass.
 - Previous HEAD: c9e768c. Branch: main.
 - Next: RL-11-01. Connect live flagship lab using dedicated profile, owner-scoped run controls and actual eleven observed causal facts; verify real Chromium run and independent receipt count.
+
+## P11-001 • 2026-12-21T19:39:20+00:00
+
+- RL-11-01: IN_PROGRESS. Phase 10 verified, commit b1de075 pushed to PRIVATE CaptJhPrice/RelayLedger. Implement live one-click lab and real fact playback.
+- Previous HEAD: b1de075. Branch: main.
+- Next: RL-11-01. Add owner-scoped lab run API with default disabled capability and managed runner, actual read-only evidence projection and console UI, then real lab browser test.
+
+## P11-002 • 2026-12-22T06:59:03+00:00
+
+- RL-11-01: IN_PROGRESS. Recovered b1de075 and uncommitted owner-scoped lab API. Isolated PostgreSQL was stopped; restarted owned cluster, schema 0017_samples, no active lab runs or unresolved jobs. Static checks pass.
+- Previous HEAD: b1de075. Branch: main.
+- Next: RL-11-01. Build Lab UI and launch actual controlled run from authenticated browser; verify 11 facts and independent receipt.
+
+## P11-003 • 2026-12-22T07:03:43+00:00
+
+- RL-11-01: VERIFIED. Real Chromium live lab run displayed 11 causal facts; independent report/DB confirms 2 claims 1 reservation stable receipt, cross-owner and disabled profile denied; static checks and scope tests pass.
+- Previous HEAD: b1de075. Branch: main.
+- Next: RL-11-02. Implement immutable recording projection, sanitized JSON/Markdown exports, offline local replay with playback controls and run-scoped confirmed reset.

@@ -25,12 +25,23 @@ class Health(BaseModel):
     status: str
 
 
-def service_app(title: str, settings: Settings, db: AsyncEngine) -> FastAPI:
+def service_app(
+    title: str,
+    settings: Settings,
+    db: AsyncEngine,
+    on_shutdown: Callable[[], Awaitable[None]] | None = None,
+) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-        yield
-        await db.dispose()
+        try:
+            yield
+        finally:
+            try:
+                if on_shutdown:
+                    await on_shutdown()
+            finally:
+                await db.dispose()
 
     logger = process_log("receiver" if title.endswith("receiver") else "sender")
     app = FastAPI(

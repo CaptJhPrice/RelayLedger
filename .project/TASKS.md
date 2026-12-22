@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P10-012 • 2026-12-21T19:39:01+00:00. Task transitions below.
+Checkpoint P11-003 • 2026-12-22T07:03:43+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -376,11 +376,11 @@ Checkpoint P10-012 • 2026-12-21T19:39:01+00:00. Task transitions below.
 
 - Dependencies — RL-10-05
 - Acceptance — Eleven observed facts, stable receipt and single reservation on clean run
-- Status — TODO
+- Status — VERIFIED
 - Paths — web/src/features/lab/ tests/e2e/demo.spec.ts
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-11-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Connect lab page and one-click flagship run to real barriers. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:03:43+00:00. Real Chromium live lab run displayed 11 causal facts; independent report/DB confirms 2 claims 1 reservation stable receipt, cross-owner and disabled profile denied; static checks and scope tests pass.
+- Remaining — None.
 
 ## RL-11-02 • Implement replay controls, reset and sanitized exports
 

@@ -1,9 +1,9 @@
-# Current state • P10-012
-- Updated UTC — 2026-12-21T19:39:01+00:00
-- Phase — 10. Latest task RL-10-05: VERIFIED.
-- Evidence — All 78 browser configurations clean for axe and document overflow; manual captures inspected, both-theme keyboard pass; stale/expiry and explorer tests 2 pass; split production build, lint and format pass.
-- Branch — main. Previous HEAD — c9e768c.
-- Next candidate — RL-11-01. Connect live flagship lab using dedicated profile, owner-scoped run controls and actual eleven observed causal facts; verify real Chromium run and independent receipt count.
+# Current state • P11-003
+- Updated UTC — 2026-12-22T07:03:43+00:00
+- Phase — 11. Latest task RL-11-01: VERIFIED.
+- Evidence — Real Chromium live lab run displayed 11 causal facts; independent report/DB confirms 2 claims 1 reservation stable receipt, cross-owner and disabled profile denied; static checks and scope tests pass.
+- Branch — main. Previous HEAD — b1de075.
+- Next candidate — RL-11-02. Implement immutable recording projection, sanitized JSON/Markdown exports, offline local replay with playback controls and run-scoped confirmed reset.
 - Gates — implementation OPEN, automated verification OPEN, owner acceptance WAITING, interview package LOCKED.
 - Remote — intended account confirmed by owner; inspect actual remote before any push.
 - Runtime — isolated PostgreSQL 18.7 on loopback 55432; existing 19 service remains unrelated. Inspect pg_ctl status before retry.

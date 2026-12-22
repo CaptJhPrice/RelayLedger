@@ -15,8 +15,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=PROFILES, required=True)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--lab",
+        action="store_true",
+        help="Enable owned laboratory controls only on the lab profile",
+    )
     args = parser.parse_args()
-    settings = Settings(profile=args.profile, api_port=args.port)
+    settings = Settings(profile=args.profile, api_port=args.port, lab_enabled=args.lab)
     uvicorn.run(
         create_app(settings),
         host="127.0.0.1",

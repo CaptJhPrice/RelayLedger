@@ -1449,3 +1449,112 @@ pre {
 .chart .recharts-legend-item-text {
   color: var(--text) !important;
 }
+.lab-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.lab-heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lab-heading svg {
+  color: var(--accent);
+}
+.lab-intro p {
+  max-width: 680px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.lab-metrics {
+  margin: 20px 0;
+}
+.lab-metrics .metric-card {
+  box-shadow: none;
+  background: var(--surface-alt);
+}
+.run-select {
+  display: grid;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+}
+.run-select select {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.lab-timeline {
+  display: grid;
+  gap: 10px;
+}
+.lab-lane-heading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab-lane-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.lab-fact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab-fact {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  min-width: 0;
+  background: var(--surface-alt);
+  overflow-wrap: anywhere;
+}
+.lab-fact.receiver {
+  grid-column: 2;
+  border-left-color: var(--chart-lease);
+}
+.lab-fact-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  text-transform: capitalize;
+  font-size: 12px;
+}
+.lab-fact h3 {
+  font-weight: 650;
+  font-size: 15px;
+  margin: 6px 0;
+}
+.lab-fact p {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .lab-intro {
+    flex-direction: column;
+  }
+  .lab-lane-heading {
+    display: none;
+  }
+  .lab-fact-row {
+    display: block;
+  }
+  .lab-fact.receiver {
+    margin-left: 16px;
+  }
+  .lab-fact.sender {
+    margin-right: 16px;
+  }
+}

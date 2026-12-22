@@ -502,6 +502,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/lab/capabilities": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Capability */
+    get: operations["capability_api_v1_lab_capabilities_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/lab/runs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Runs */
+    get: operations["runs_api_v1_lab_runs_get"];
+    put?: never;
+    /** Launch */
+    post: operations["launch_api_v1_lab_runs_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/lab/runs/{run_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** View */
+    get: operations["view_api_v1_lab_runs__run_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -660,6 +712,32 @@ export interface components {
        * Format: date-time
        */
       observed_at: string;
+    };
+    /** DemoFact */
+    DemoFact: {
+      /** Key */
+      key: string;
+      /** Track */
+      track: string;
+      /** Title */
+      title: string;
+      /**
+       * Observed At
+       * Format: date-time
+       */
+      observed_at: string;
+      /** Detail */
+      detail: string;
+      /** Receipt Id */
+      receipt_id?: string | null;
+      /** Generation */
+      generation?: number | null;
+      /** Attempt */
+      attempt?: number | null;
+      /** Worker Id */
+      worker_id?: string | null;
+      /** Retry Due */
+      retry_due?: string | null;
     };
     /** ErrorBody */
     ErrorBody: {
@@ -867,6 +945,13 @@ export interface components {
       valid_until: string;
       /** Revoked At */
       revoked_at: string | null;
+    };
+    /** LabCapability */
+    LabCapability: {
+      /** Enabled */
+      enabled: boolean;
+      /** Scenarios */
+      scenarios: components["schemas"]["Scenario"][];
     };
     /** LoginBody */
     LoginBody: {
@@ -1168,6 +1253,90 @@ export interface components {
       /** Expected Version */
       expected_version: number;
     };
+    /** RunRequest */
+    RunRequest: {
+      scenario: components["schemas"]["Scenario"];
+      /**
+       * Seed
+       * @default 41
+       */
+      seed: number;
+      /**
+       * Timeout Seconds
+       * @default 60
+       */
+      timeout_seconds: number;
+    };
+    /** RunState */
+    RunState: {
+      /**
+       * Run Id
+       * Format: uuid
+       */
+      run_id: string;
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      scenario: components["schemas"]["Scenario"];
+      /** Seed */
+      seed: number;
+      /** Status */
+      status: string;
+      /** Control Version */
+      control_version: number;
+      /** Step Cursor */
+      step_cursor: number;
+      /** Step Requested */
+      step_requested: boolean;
+      /** Timeout Seconds */
+      timeout_seconds: number;
+      /** Manifest Hash */
+      manifest_hash: string;
+    };
+    /** RunView */
+    RunView: {
+      run: components["schemas"]["RunState"];
+      /** Facts */
+      facts: components["schemas"]["DemoFact"][];
+      /**
+       * Observed At
+       * Format: date-time
+       */
+      observed_at: string;
+      /** Events */
+      events: number;
+      /** Attempts */
+      attempts: number;
+      /** Delivered */
+      delivered: number;
+      /** Reservations */
+      reservations: number;
+    };
+    /**
+     * Scenario
+     * @enum {string}
+     */
+    Scenario:
+      | "lost_ack"
+      | "network_timeout"
+      | "crash_after_claim"
+      | "crash_after_commit"
+      | "outage"
+      | "slow_reply"
+      | "duplicates"
+      | "rate_limit"
+      | "server_error"
+      | "lease_expiry"
+      | "invalid_signature"
+      | "conflicting_id"
+      | "restart"
+      | "atomicity"
+      | "replay_race"
+      | "tenant_contention"
+      | "lost_ack_crash"
+      | "rate_limit_restart";
     /** Summary */
     Summary: {
       /** Ready */
@@ -2578,6 +2747,125 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["WorkerSnapshot"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  capability_api_v1_lab_capabilities_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LabCapability"];
+        };
+      };
+    };
+  };
+  runs_api_v1_lab_runs_get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunState"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  launch_api_v1_lab_runs_post: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RunRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunState"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  view_api_v1_lab_runs__run_id__get: {
+    parameters: {
+      query: {
+        tenant_id: string;
+      };
+      header?: never;
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunView"];
         };
       };
       /** @description Validation Error */

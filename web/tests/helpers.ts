@@ -2,12 +2,16 @@ import { expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export async function signIn(page: Page, account = "test-a-admin") {
+export async function signIn(
+  page: Page,
+  account = "test-a-admin",
+  profile = "test",
+) {
   const passwords = JSON.parse(
     await readFile(
       path.resolve(
         import.meta.dirname,
-        "../../.private/profiles/test.console.json",
+        "../../.private/profiles/" + profile + ".console.json",
       ),
       "utf8",
     ),

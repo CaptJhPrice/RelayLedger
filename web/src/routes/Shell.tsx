@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Webhook,
+  FlaskConical,
   Users,
   ScrollText,
   Settings,
@@ -72,6 +73,10 @@ const navigation = [
       { to: "/audit", label: "Audit", icon: ScrollText },
       { to: "/settings", label: "Settings", icon: Settings },
     ],
+  },
+  {
+    heading: "Demonstration",
+    items: [{ to: "/lab", label: "Lab", icon: FlaskConical }],
   },
   {
     heading: "Resources",

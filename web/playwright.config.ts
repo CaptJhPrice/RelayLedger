@@ -3,6 +3,7 @@ import path from "node:path";
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/lab/**",
   fullyParallel: false,
   workers: 1,
   timeout: 45_000,
