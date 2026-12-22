@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P11-007 • 2026-12-22T07:16:44+00:00. Task transitions below.
+Checkpoint P12-005 • 2026-12-22T07:31:20+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -406,11 +406,11 @@ Checkpoint P11-007 • 2026-12-22T07:16:44+00:00. Task transitions below.
 
 - Dependencies — RL-11-03
 - Acceptance — Exactly 10000 inputs and 9000 identities, identical paired schedules and no baseline route in normal profile
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/evaluation/ tests/evaluation/test_manifest.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement bounded driver, manifest generator and isolated naive schema. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:31:20+00:00. Reference manifest exact 10000/9000 identities and matched hashes; baseline-only schema, 6 manifest/proxy checks, 4 regressions and two actual smoke pairs with 4 drops and baseline 94 vs candidate 90 effects. Instrumented final pair complete.
+- Remaining — None.
 
 ## RL-12-02 • Implement metrics, reconciliation and output validators
 

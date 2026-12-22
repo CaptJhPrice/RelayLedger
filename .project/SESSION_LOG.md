@@ -537,3 +537,33 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-11-03: VERIFIED. Four timed action rehearsals passed; real lost ACK, replay race, lease expiry independently reconciled; all 19 prior controlled cases verify. Scripts contain recording fallback; paired result portions require Phase 12.
 - Previous HEAD: d4c390e. Branch: main.
 - Next: RL-12-01. Build isolated manifest/driver and naive receiver baseline, confirm profile isolation and exact reference workload before any long evaluation.
+
+## P12-001 • 2026-12-22T07:18:47+00:00
+
+- RL-12-01: IN_PROGRESS. Phase 11 verified and pushed ef9c332. Benchmark profiles absent; plan additive baseline-only schema, fresh per-run namespaces and deterministic paired schedule.
+- Previous HEAD: ef9c332. Branch: main.
+- Next: RL-12-01. Create manifest generator, baseline-only migration, naive receiver/proxy/driver. Bootstrap isolated baseline/candidate profiles and verify migration and exact workload.
+
+## P12-002 • 2026-12-22T07:20:11+00:00
+
+- RL-12-01: IN_PROGRESS. Deterministic reference manifest and baseline-only schema authored; 2 manifest/scope tests pass. Prepare owned benchmark profiles.
+- Previous HEAD: ef9c332. Branch: main.
+- Next: RL-12-01. Bootstrap baseline and candidate, apply additive revision 0018_naive_fixture, verify ordinary profile has no naive relation; then implement bounded actual driver.
+
+## P12-003 • 2026-12-22T07:27:03+00:00
+
+- RL-12-01: TESTED. Schema isolation verified across 7 profiles, revision 0018; 6 manifest and proxy checks passed; bounded actual driver authored. Starting isolated paired smoke.
+- Previous HEAD: ef9c332. Branch: main.
+- Next: RL-12-01. Run .venv/Scripts/python.exe tools/rl.py bench --preset smoke --paired; inspect runs/evaluation/pairs and per-lane status and raw rows before retry.
+
+## P12-004 • 2026-12-22T07:30:06+00:00
+
+- RL-12-01: TESTED. First smoke setup failure preserved (evaluator lacks Alembic metadata privilege); repaired read-only setup provenance. Successful pair a53a11b2-8d75-441c-80e7-faeff15207d5: 90 accepted identities, 10 repeats, 4 realized drops each, baseline 94 effects, candidate 90. Added claim/pool and upstream timing instrumentation for reference.
+- Previous HEAD: ef9c332. Branch: main.
+- Next: RL-12-01. Run final instrumented smoke pair; verify scoped raw counts, timing columns and no owned children remain.
+
+## P12-005 • 2026-12-22T07:31:20+00:00
+
+- RL-12-01: VERIFIED. Reference manifest exact 10000/9000 identities and matched hashes; baseline-only schema, 6 manifest/proxy checks, 4 regressions and two actual smoke pairs with 4 drops and baseline 94 vs candidate 90 effects. Instrumented final pair complete.
+- Previous HEAD: ef9c332. Branch: main.
+- Next: RL-12-02. Derive correctness/performance/resource metrics from raw CSV and immutable workload, independently validate DB snapshots and comparison compatibility; generate JSON/CSV/Markdown outputs.

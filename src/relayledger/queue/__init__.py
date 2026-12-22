@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4
@@ -30,6 +31,7 @@ class Claim:
     worker_id: UUID
     lease_until: datetime
     trace_id: UUID
+    pool_checkout_ms: int = 0
 
 
 async def claim_one(
@@ -38,7 +40,9 @@ async def claim_one(
     if not 0 < lease_seconds <= 120:
         raise ValueError("Lease duration outside bounded policy")
     trace = uuid4()
+    checkout_started = time.monotonic()
     async with engine.begin() as connection:
+        pool_checkout_ms = int((time.monotonic() - checkout_started) * 1000)
         skipped: list[UUID] = []
         due = None
         for _ in range(8):
@@ -161,4 +165,5 @@ async def claim_one(
             worker_id=worker_id,
             lease_until=lease["lease_until"],
             trace_id=trace,
+            pool_checkout_ms=pool_checkout_ms,
         )

@@ -1,0 +1,92 @@
+"""Run deterministic paired local evaluation, preserving every partial run."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+from uuid import uuid4
+
+from evaluation.artifacts import atomic_json, now
+from evaluation.driver import run_lane
+from evaluation.manifest import WorkloadConfig, canonical, generate
+from relayledger.profiles import ROOT
+
+
+async def main_async(args: argparse.Namespace) -> int:
+    seeds = args.seeds or ([41] if args.preset == "smoke" else [41, 42, 43])
+    failed = False
+    for index, seed in enumerate(seeds):
+        config = WorkloadConfig(
+            preset=args.preset,
+            seed=seed,
+            rate=args.rate,
+            workers=args.workers,
+            slots=args.slots,
+            concurrency=args.concurrency,
+            delay_ms=args.delay_ms,
+            jitter_ms=args.jitter_ms,
+            loss_rate=args.loss_rate,
+            drain_seconds=args.drain_seconds,
+        )
+        workload = generate(config)
+        pair_id = uuid4()
+        directory = ROOT / "runs" / "evaluation" / "pairs" / str(pair_id)
+        directory.mkdir(parents=True, exist_ok=False)
+        (directory / "workload.json").write_bytes(canonical(workload))
+        order = ["baseline", "candidate"] if index % 2 == 0 else ["candidate", "baseline"]
+        record = {
+            "schema_version": 1,
+            "pair_id": str(pair_id),
+            "workload_sha256": workload.sha256,
+            "seed": seed,
+            "preset": args.preset,
+            "order": order,
+            "assigned_losses": workload.assigned_losses,
+            "created_at": now(),
+            "status": "running",
+            "lanes": [],
+        }
+        atomic_json(directory / "pair.json", record)
+        print(
+            f"Pair {pair_id} seed {seed}, inputs {len(workload.submissions)}, assigned losses {workload.assigned_losses}",
+            flush=True,
+        )
+        for lane in order:
+            run = await run_lane(lane, workload, pair_id)
+            execution = json.loads((run / "execution.json").read_text())
+            record["lanes"].append(
+                {"profile": lane, "run_id": run.name, "status": execution["status"]}
+            )
+            atomic_json(directory / "pair.json", record)
+            print(f"{lane}: {run.name} {execution['status']}", flush=True)
+        record["status"] = (
+            "completed"
+            if all(row["status"] == "completed" for row in record["lanes"])
+            else "incomplete"
+        )
+        record["finished_at"] = now()
+        atomic_json(directory / "pair.json", record)
+        failed = failed or record["status"] != "completed"
+    return int(failed)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preset", choices=("smoke", "reference"), required=True)
+    parser.add_argument("--paired", action="store_true", required=True)
+    parser.add_argument("--seeds", type=int, nargs="+")
+    parser.add_argument("--rate", type=int, default=20)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--slots", type=int, default=2)
+    parser.add_argument("--concurrency", type=int, default=8)
+    parser.add_argument("--delay-ms", type=int, default=20)
+    parser.add_argument("--jitter-ms", type=int, default=0)
+    parser.add_argument("--loss-rate", type=float, default=0.05)
+    parser.add_argument("--drain-seconds", type=int, default=180)
+    args = parser.parse_args()
+    return asyncio.run(main_async(args), loop_factory=asyncio.SelectorEventLoop)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

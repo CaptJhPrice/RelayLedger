@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import time
 from uuid import uuid4
 
 import httpx
@@ -40,6 +41,7 @@ class Worker:
     async def slot(self, client: httpx.AsyncClient) -> None:
         while not self.draining.is_set():
             try:
+                started = time.monotonic()
                 claim = await claim_one(self.engine, self.boot_id)
                 if claim is None:
                     await self.idle()
@@ -53,6 +55,8 @@ class Worker:
                     worker_id=claim.worker_id,
                     generation=claim.generation,
                     attempt=claim.cycle_attempts,
+                    elapsed_ms=int((time.monotonic() - started) * 1000),
+                    pool_checkout_ms=claim.pool_checkout_ms,
                 )
                 observation = await dispatch(self.engine, client, self.settings, claim)
                 self.log.emit(

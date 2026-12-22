@@ -12,6 +12,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-12-01": (
+        (PY, "-m", "pytest", "tests/evaluation/test_manifest.py", "tests/lab/test_proxy.py"),
+        (
+            PY,
+            "-m",
+            "ruff",
+            "check",
+            "src/evaluation",
+            "tools/bench.py",
+            "tools/evaluation_receiver.py",
+        ),
+    ),
     "RL-11-03": (
         (PY, "-m", "tools.lab_matrix", "verify"),
         (
@@ -257,9 +269,14 @@ def doctor() -> int:
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["bench"]:
+        return execute((PY, "-m", "tools.bench", *sys.argv[2:]), timeout=7200)
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
+    commands.add_parser(
+        "bench", help="Run paired isolated evaluation; bench --help for bounded options"
+    )
     task_check = commands.add_parser("check")
     task_check.add_argument("task")
     from relayledger.profiles import PROFILES

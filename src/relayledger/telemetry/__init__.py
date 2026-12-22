@@ -76,6 +76,7 @@ class EventLog:
         code: str | None = None,
         status: int | None = None,
         elapsed_ms: int | None = None,
+        pool_checkout_ms: int | None = None,
     ) -> None:
         fields: dict[str, object] = {
             "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
@@ -100,6 +101,7 @@ class EventLog:
             ("attempt", attempt),
             ("status", status),
             ("elapsed_ms", elapsed_ms),
+            ("pool_checkout_ms", pool_checkout_ms),
         ):
             if number is not None and 0 <= number <= 2**63 - 1:
                 fields[name] = number

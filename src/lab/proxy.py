@@ -21,6 +21,58 @@ from relayledger.worker.dispatch import DELIVERY_PATH, MAX_RECEIPT
 SIGNING_HEADERS = ("x-rl-key-id", "x-rl-timestamp", "x-rl-nonce", "x-rl-signature")
 
 
+async def read_signed_request(reader: asyncio.StreamReader) -> tuple[dict[str, str], bytes]:
+    raw = await reader.readuntil(b"\r\n\r\n")
+    if len(raw) > 16384:
+        raise WireError("headers_too_large", 413, "Header limit")
+    lines = raw.decode("ascii").split("\r\n")
+    if lines[0] != f"POST {DELIVERY_PATH} HTTP/1.1":
+        raise WireError("invalid_target", 400, "Unsupported proxy target")
+    headers: dict[str, str] = {}
+    for line in lines[1:]:
+        if not line:
+            continue
+        name, separator, value = line.partition(":")
+        name = name.lower()
+        if not separator or name in headers:
+            raise WireError("invalid_headers", 400, "Duplicate or malformed header")
+        headers[name] = value.strip()
+    length = headers.get("content-length", "")
+    if not length.isdecimal() or len(length) > 6 or int(length) > MAX_BODY:
+        raise WireError("invalid_length", 413, "Invalid body length")
+    if "transfer-encoding" in headers or "content-encoding" in headers:
+        raise WireError("invalid_encoding", 415, "Unsupported encoding")
+    if headers.get("content-type") != "application/json" or any(
+        name not in headers for name in SIGNING_HEADERS
+    ):
+        raise WireError("invalid_headers", 400, "Missing signed headers")
+    body = await reader.readexactly(int(length))
+    forwarded = {name: headers[name] for name in (*SIGNING_HEADERS, "content-type")}
+    trace = headers.get("x-rl-trace-id")
+    if trace is not None:
+        try:
+            forwarded["x-rl-trace-id"] = str(UUID(trace))
+        except ValueError:
+            pass
+    return forwarded, body
+
+
+async def write_proxy_response(
+    writer: asyncio.StreamWriter, status: int, body: bytes, retry_after: str | None = None
+) -> None:
+    phrase = HTTPStatus(status).phrase if status in HTTPStatus._value2member_map_ else "Response"
+    lines = [
+        f"HTTP/1.1 {status} {phrase}",
+        "Content-Type: application/json",
+        f"Content-Length: {len(body)}",
+        "Connection: close",
+    ]
+    if retry_after is not None:
+        lines.append(f"Retry-After: {retry_after}")
+    writer.write(("\r\n".join(lines) + "\r\n\r\n").encode() + body)
+    await writer.drain()
+
+
 class FaultProxy:
     def __init__(
         self,
@@ -77,59 +129,16 @@ class FaultProxy:
         await self.client.aclose()
 
     async def read_request(self, reader: asyncio.StreamReader) -> tuple[dict[str, str], bytes]:
-        raw = await reader.readuntil(b"\r\n\r\n")
-        if len(raw) > 16384:
-            raise WireError("headers_too_large", 413, "Header limit")
-        lines = raw.decode("ascii").split("\r\n")
-        if lines[0] != f"POST {DELIVERY_PATH} HTTP/1.1":
-            raise WireError("invalid_target", 400, "Unsupported proxy target")
-        headers: dict[str, str] = {}
-        for line in lines[1:]:
-            if not line:
-                continue
-            name, separator, value = line.partition(":")
-            name = name.lower()
-            if not separator or name in headers:
-                raise WireError("invalid_headers", 400, "Duplicate or malformed header")
-            headers[name] = value.strip()
-        length = headers.get("content-length", "")
-        if not length.isdecimal() or len(length) > 6 or int(length) > MAX_BODY:
-            raise WireError("invalid_length", 413, "Invalid body length")
-        if "transfer-encoding" in headers or "content-encoding" in headers:
-            raise WireError("invalid_encoding", 415, "Unsupported encoding")
-        if headers.get("content-type") != "application/json" or any(
-            name not in headers for name in SIGNING_HEADERS
-        ):
-            raise WireError("invalid_headers", 400, "Missing signed headers")
-        body = await reader.readexactly(int(length))
+        headers, body = await read_signed_request(reader)
         event = parse_event(body)
         if not event.event_id.startswith(f"lab-{self.run_id.hex}"):
             raise WireError("lab_scope", 403, "Event is outside run namespace")
-        forwarded = {name: headers[name] for name in (*SIGNING_HEADERS, "content-type")}
-        trace = headers.get("x-rl-trace-id")
-        if trace is not None:
-            try:
-                forwarded["x-rl-trace-id"] = str(UUID(trace))
-            except ValueError:
-                pass
-        return forwarded, body
+        return headers, body
 
     async def respond(
         self, writer: asyncio.StreamWriter, status: int, body: bytes, retry_after: str | None = None
     ) -> None:
-        phrase = (
-            HTTPStatus(status).phrase if status in HTTPStatus._value2member_map_ else "Response"
-        )
-        lines = [
-            f"HTTP/1.1 {status} {phrase}",
-            "Content-Type: application/json",
-            f"Content-Length: {len(body)}",
-            "Connection: close",
-        ]
-        if retry_after is not None:
-            lines.append(f"Retry-After: {retry_after}")
-        writer.write(("\r\n".join(lines) + "\r\n\r\n").encode() + body)
-        await writer.drain()
+        await write_proxy_response(writer, status, body, retry_after)
 
     async def valid_committed_receipt(self, body: bytes, response: bytes) -> Receipt | None:
         try:
