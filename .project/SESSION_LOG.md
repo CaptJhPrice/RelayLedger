@@ -711,3 +711,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-02: IN_PROGRESS. First versioned package 0.1.0-be3aac6a5a2c built and integrity verified. Added direct Chromium production-origin contract, matching dependency-lock preflight and unique package evidence.
 - Previous HEAD: be3aac6. Branch: main.
 - Next: RL-14-02. Build next committed source and run two-package rollback rehearsal, then verify packaged origin in Chromium and stop owned stack.
+
+## P14-008 • 2026-12-22T16:03:28+00:00
+
+- RL-14-02: IN_PROGRESS. Versioned A/C rollback passed with restored matching durable rows and package integrity. Packaged Chromium login/navigation/logout and owned stop passed; repaired direct script module shadowing and serialized stack/maintenance. Final corrected package rehearsal pending.
+- Previous HEAD: 41ac6e8. Branch: main.
+- Next: RL-14-02. Build final package from this checkpoint; repeat rollback against prior candidate; verify direct native browser, lock and teardown.

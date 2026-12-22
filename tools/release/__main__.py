@@ -19,7 +19,7 @@ import psycopg
 from evaluation.artifacts import atomic_json
 from lab.runner import free_ports
 from relayledger.profiles import DATA_ROOT, PORT, ROOT, Profile
-from tools.release.stack import Stack
+from tools.release.stack import Stack, release_lock
 
 RELEASES = DATA_ROOT / "runs" / "releases"
 BACKUPS = DATA_ROOT / ".private" / "release-backups"
@@ -311,27 +311,28 @@ def main() -> int:
     recover.add_argument("--backup", type=Path, required=True)
     recover.add_argument("--confirm-profile", required=True)
     args = parser.parse_args()
-    if args.command == "build":
-        print(build())
-    elif args.command == "verify-rehearsal":
-        report = json.loads((RELEASES / "rehearsal.json").read_text(encoding="utf-8"))
-        release_source(report["prior"])
-        release_source(report["candidate"])
-        if (
-            active_release() != report["prior"]
-            or snapshot(Profile("release")) != report["restored"]
-        ):
-            raise RuntimeError("Rehearsal evidence no longer matches the disposable profile")
-        print("Rehearsal package integrity and restored database verified")
-    elif args.command == "activate":
-        return 0 if activate(args.release_id) else 1
-    elif args.command == "rehearse":
-        rehearse(args.good, args.candidate)
-    elif args.command == "backup":
-        print(backup(Profile(args.profile)))
-    elif args.command == "restore":
-        restore(Profile(args.profile), args.backup, args.confirm_profile)
-        print("Snapshot restored and verified")
+    with release_lock():
+        if args.command == "build":
+            print(build())
+        elif args.command == "verify-rehearsal":
+            report = json.loads((RELEASES / "rehearsal.json").read_text(encoding="utf-8"))
+            release_source(report["prior"])
+            release_source(report["candidate"])
+            if (
+                active_release() != report["prior"]
+                or snapshot(Profile("release")) != report["restored"]
+            ):
+                raise RuntimeError("Rehearsal evidence no longer matches the disposable profile")
+            print("Rehearsal package integrity and restored database verified")
+        elif args.command == "activate":
+            return 0 if activate(args.release_id) else 1
+        elif args.command == "rehearse":
+            rehearse(args.good, args.candidate)
+        elif args.command == "backup":
+            print(backup(Profile(args.profile)))
+        elif args.command == "restore":
+            restore(Profile(args.profile), args.backup, args.confirm_profile)
+            print("Snapshot restored and verified")
     return 0
 
 

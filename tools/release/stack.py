@@ -8,6 +8,8 @@ import socket
 import subprocess
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Self
 from uuid import uuid4
@@ -20,6 +22,37 @@ from relayledger.processes import stop_owned_process
 from relayledger.profiles import DATA_ROOT, ROOT, Profile
 from relayledger.signing import sign
 from tools.producer import booking_bytes
+
+
+@contextmanager
+def release_lock() -> Iterator[None]:
+    path = DATA_ROOT / ".private" / "release-operation.lock"
+    with path.open("a+b") as stream:
+        if stream.tell() == 0:
+            stream.write(b"\0")
+            stream.flush()
+        stream.seek(0)
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise RuntimeError(
+                "An owned stack or release maintenance operation is active"
+            ) from error
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            if sys.platform == "win32":
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
 
 def require_free(port: int) -> None:

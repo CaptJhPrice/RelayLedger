@@ -9,6 +9,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Support the documented direct script entry point and workspace-local tooling.
+if Path(sys.path[0]).resolve() == ROOT / "tools":
+    sys.path[0] = str(ROOT)
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
@@ -472,15 +475,16 @@ def main() -> int:
         if args.stack:
             from relayledger.profiles import Profile
             from tools.release.__main__ import active_release, release_source
-            from tools.release.stack import serve
+            from tools.release.stack import release_lock, serve
 
-            active = active_release()
-            serve(
-                Profile(args.profile),
-                release_source(active) if active else ROOT,
-                args.port,
-                args.sink_port,
-            )
+            with release_lock():
+                active = active_release()
+                serve(
+                    Profile(args.profile),
+                    release_source(active) if active else ROOT,
+                    args.port,
+                    args.sink_port,
+                )
             return 0
         print("Sender API foreground; use a second terminal for health/status; Ctrl+C to stop.")
         return execute(
