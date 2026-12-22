@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { signIn } from "../helpers";
+import { reviewLivePage } from "./review";
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
 
@@ -7,7 +8,7 @@ test("one-click lost acknowledgment shows the eleven independently observed fact
   page,
   browser,
 }) => {
-  test.setTimeout(100000);
+  test.setTimeout(150000);
   await signIn(page, "lab-a-operator", "lab");
   await page.getByRole("link", { name: "Lab", exact: true }).click();
   await expect(page.getByText("Lab enabled", { exact: true })).toBeVisible();
@@ -68,6 +69,7 @@ test("one-click lost acknowledgment shows the eleven independently observed fact
     path: path.join(capture, "P11-live-lab.png"),
     fullPage: true,
   });
+  await reviewLivePage(page, "lab-completed");
   const other = await browser.newContext();
   try {
     const otherPage = await other.newPage();

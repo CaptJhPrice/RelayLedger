@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P13-002 • 2026-12-22T15:09:33+00:00. Task transitions below.
+Checkpoint P13-004 • 2026-12-22T15:14:52+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -456,11 +456,11 @@ Checkpoint P13-002 • 2026-12-22T15:09:33+00:00. Task transitions below.
 
 - Dependencies — RL-13-01
 - Acceptance — Screens reviewed and all actions, errors, focus, dark theme and small widths work
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — tests/e2e/ docs/development/ui-review.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Review all 16 pages, browser contracts and accessibility. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:14:52+00:00. 96 normal-profile configurations passed at 360/768/1440px, light and dark, zero axe violations or document overflow; six sheets inspected. Lint, formatting and build pass. Remaining 7 normal contracts, live lab and replay running.
+- Remaining — Inspect actual running browser log, complete enabled lab captures and replay, then verify task.
 
 ## RL-13-03 • Measure capacity, queue contention and fairness, profile bottlenecks
 

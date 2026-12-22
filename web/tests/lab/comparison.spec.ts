@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { signIn } from "../helpers";
+import { reviewLivePage } from "./review";
 
 test("start bounded paired smoke, inspect actual reports and refuse wrong lanes", async ({
   page,
 }) => {
-  test.setTimeout(160000);
+  test.setTimeout(240000);
   await signIn(page, "lab-a-operator", "lab");
   await page.getByRole("link", { name: "Benchmarks", exact: true }).click();
   await expect(
@@ -38,6 +39,7 @@ test("start bounded paired smoke, inspect actual reports and refuse wrong lanes"
     "/api/v1/evaluation/pairs/" + pairId + "/export.md?tenant_id=" + tenantId,
   );
   expect(await markdown.text()).toContain(detail.report.workload_sha256);
+  await reviewLivePage(page, "benchmark-completed");
   await page.getByRole("link", { name: "Compare lanes" }).click();
   await expect(
     page.getByRole("heading", { name: "Same lost reply, two receivers" }),
@@ -47,6 +49,7 @@ test("start bounded paired smoke, inspect actual reports and refuse wrong lanes"
   ).toBeVisible();
   expect(detail.report.demo.baseline.effects).toBe(2);
   expect(detail.report.demo.candidate.effects).toBe(1);
+  await reviewLivePage(page, "compare-completed");
   const wrong =
     "/compare?baseline=" +
     detail.report.candidate.run_id +

@@ -12,6 +12,23 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-13-02": (
+        (NPM, "--prefix", "web", "run", "lint"),
+        (NPM, "--prefix", "web", "run", "format"),
+        (NPM, "--prefix", "web", "run", "build"),
+        (NPM, "--prefix", "web", "run", "test:e2e"),
+        (NPM, "--prefix", "web", "run", "test:e2e", "--", "--config", "playwright.lab.config.ts"),
+        (
+            NPM,
+            "--prefix",
+            "web",
+            "run",
+            "test:e2e",
+            "--",
+            "--config",
+            "playwright.replay.config.ts",
+        ),
+    ),
     "RL-13-01": (
         (PY, "-m", "pytest", "-q", "--tb=short"),
         (PY, "-m", "tools.lab_matrix", "verify"),

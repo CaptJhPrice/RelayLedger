@@ -621,3 +621,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-13-01: VERIFIED. 126 backend tests passed; 19 lab reports independently verified; Ruff/mypy pass. Security, race, migration and recovery mapping recorded.
 - Previous HEAD: d883c2e. Branch: main.
 - Next: RL-13-02. Run actual browser flows including all 16 routes, responsive themes and accessibility; repair any defects.
+
+## P13-003 • 2026-12-22T15:10:59+00:00
+
+- RL-13-02: IN_PROGRESS. Review all sixteen routes across three widths and both themes; run browser contracts and actual lab/replay checks.
+- Previous HEAD: 1cc2e32. Branch: main.
+- Next: RL-13-02. Extend the existing accessibility matrix, run focused browser checks, inspect captures, then verify the suites.
+
+## P13-004 • 2026-12-22T15:14:52+00:00
+
+- RL-13-02: IN_PROGRESS. 96 normal-profile configurations passed at 360/768/1440px, light and dark, zero axe violations or document overflow; six sheets inspected. Lint, formatting and build pass. Remaining 7 normal contracts, live lab and replay running.
+- Previous HEAD: 1cc2e32. Branch: main.
+- Next: RL-13-02. Inspect actual running browser log, complete enabled lab captures and replay, then verify task.

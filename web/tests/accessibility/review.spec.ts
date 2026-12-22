@@ -15,7 +15,7 @@ const python = path.join(
     ? ".venv/Scripts/python.exe"
     : ".venv/bin/python",
 );
-const captureDir = path.join(root, "runs", "captures", "P10-review");
+const captureDir = path.join(root, "runs", "captures", "P13-review");
 type Finding = {
   route: string;
   width: number;
@@ -107,6 +107,9 @@ test("review every implemented console route at three widths and both themes", a
       ["audit", "/audit", "Audit"],
       ["api-docs", "/api-docs", "API reference"],
       ["settings", "/settings", "Settings"],
+      ["lab", "/lab", "Lab"],
+      ["benchmarks", "/benchmarks", "Benchmarks"],
+      ["compare", "/compare", "Compare"],
     ];
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({
@@ -161,7 +164,7 @@ test("review every implemented console route at three widths and both themes", a
         await context.close();
       }
     }
-    expect(findings).toHaveLength(78);
+    expect(findings).toHaveLength(96);
     const defects = findings.filter(
       (item) => item.overflow > 1 || item.violations.length,
     );

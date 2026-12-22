@@ -19,3 +19,7 @@ The first complete matrix captured 78 real pages with zero document overflow; si
 
 
 The recovery-state browser test identified a false freshness label before the first response. The console now distinguishes awaiting observation and unavailable observation from successful observation. It passed stale feed, refresh recovery, cookie expiry redirect and chart keyboard table checks. The event investigation regression also passed. The production built chunks are about 342 and 439 kB uncompressed. This review is an engineering assessment of implemented routes and automated/manual observations, with release review remaining for the lab, benchmark, and comparison journeys.
+
+## Phase 13 route matrix
+
+The expanded normal-profile matrix passed all 96 configurations (16 routes at 360, 768 and 1440 pixels in both themes). No document-level overflow or axe violations were found. Six contact sheets were inspected: narrow tables and commands retain contained scrolling, headings and navigation remain visible and the disabled lab and empty comparison states are clear. Findings JSON SHA-256: 35116D2B02954F2258931F6F78475612DB84AD9AA0730AFF975D39D6150E7E26. Full populated Lab, Benchmarks and Compare review is pending.
