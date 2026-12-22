@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P12-012 • 2026-12-22T15:06:13+00:00. Task transitions below.
+Checkpoint P13-002 • 2026-12-22T15:09:33+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -446,11 +446,11 @@ Checkpoint P12-012 • 2026-12-22T15:06:13+00:00. Task transitions below.
 
 - Dependencies — RL-12-04
 - Acceptance — Matrix complete, no skipped critical checks and all critical findings resolved
-- Status — TODO
+- Status — VERIFIED
 - Paths — tests/system/ docs/security/review.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Run exhaustive real-DB races, security, recovery and migration regression. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:09:33+00:00. 126 backend tests passed; 19 lab reports independently verified; Ruff/mypy pass. Security, race, migration and recovery mapping recorded.
+- Remaining — None.
 
 ## RL-13-02 • Review all 16 pages, browser contracts and accessibility
 

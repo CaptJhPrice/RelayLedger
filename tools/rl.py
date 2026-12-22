@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-13-01": (
+        (PY, "-m", "pytest", "-q", "--tb=short"),
+        (PY, "-m", "tools.lab_matrix", "verify"),
+        (PY, "-m", "ruff", "check", "src", "tools", "tests", "migrations"),
+        (PY, "-m", "mypy", "src", "tools"),
+    ),
     "RL-12-04": (
         (
             PY,

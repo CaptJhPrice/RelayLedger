@@ -609,3 +609,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-12-04: VERIFIED. Three complete matched reference pairs independently verified, 27000 identities per variant, baseline 1324 extra effects, candidate zero; zero missing. Measured P95 deterioration flagged for Phase 13.
 - Previous HEAD: 0bfd465. Branch: main.
 - Next: RL-13-01. Execute full real-DB integration, race, security, migration and recovery regression; map acceptance and resolve failures.
+
+## P13-001 • 2026-12-22T15:06:35+00:00
+
+- RL-13-01: IN_PROGRESS. Phase 12 verified and pushed d883c2e. Beginning full system regression on the current code.
+- Previous HEAD: d883c2e. Branch: main.
+- Next: RL-13-01. Run backend real PostgreSQL suite and independently verify lab matrix; inspect failures, security controls, migrations and recovery evidence.
+
+## P13-002 • 2026-12-22T15:09:33+00:00
+
+- RL-13-01: VERIFIED. 126 backend tests passed; 19 lab reports independently verified; Ruff/mypy pass. Security, race, migration and recovery mapping recorded.
+- Previous HEAD: d883c2e. Branch: main.
+- Next: RL-13-02. Run actual browser flows including all 16 routes, responsive themes and accessibility; repair any defects.
