@@ -16,7 +16,7 @@ import psutil
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from relayledger.profiles import ROOT
+from relayledger.profiles import DATA_ROOT
 
 SAFE_CODE = re.compile(r"[a-z0-9_]{1,64}\Z")
 OBSERVATION_CODES = {
@@ -47,7 +47,7 @@ class EventLog:
         if component not in ("sender", "receiver", "worker", "lab"):
             raise ValueError("Invalid component")
         self.component = component
-        folder = root if root is not None else ROOT / "runs" / "logs"
+        folder = root if root is not None else DATA_ROOT / "runs" / "logs"
         folder.mkdir(parents=True, exist_ok=True)
         instance = uuid4().hex
         self.path = folder / f"{component}-{os.getpid()}-{instance}.jsonl"

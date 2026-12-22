@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -11,7 +12,8 @@ import psycopg
 from sqlalchemy import URL
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILES = ("demo", "test", "baseline", "candidate", "migration", "queue", "lab")
+DATA_ROOT = Path(os.environ.get("RL_DATA_ROOT", str(ROOT))).resolve()
+PROFILES = ("demo", "test", "baseline", "candidate", "migration", "queue", "lab", "release")
 ROLES = ("migrator", "api", "worker", "sink", "evaluator")
 Role = Literal["migrator", "api", "worker", "sink", "evaluator", "lab"]
 PORT = 55432
@@ -31,7 +33,7 @@ class Profile:
 
     @property
     def credential_path(self) -> Path:
-        return ROOT / ".private" / "profiles" / f"{self.name}.json"
+        return DATA_ROOT / ".private" / "profiles" / f"{self.name}.json"
 
     @property
     def roles(self) -> tuple[str, ...]:

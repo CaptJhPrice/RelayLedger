@@ -55,7 +55,7 @@ try {
         $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $private 'playwright'
         Invoke-Checked (Resolve-Path 'web/node_modules/.bin/playwright.cmd').Path @('install', 'chromium')
     }
-    foreach ($profile in @('demo', 'test', 'baseline', 'candidate', 'migration', 'queue', 'lab')) {
+    foreach ($profile in @('demo', 'test', 'baseline', 'candidate', 'migration', 'queue', 'lab', 'release')) {
         Invoke-Checked $python @('-m', 'tools.db.bootstrap', '--profile', $profile)
         Invoke-Checked $python @('-m', 'tools.db.migrate', 'upgrade', '--profile', $profile)
         if ($profile -ne 'migration') { Invoke-Checked $python @('-m', 'tools.seed', '--profile', $profile) }

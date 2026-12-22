@@ -693,3 +693,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-01: VERIFIED. Local pipeline checks all pass across initial and focused recoveries; GitHub recognizes dormant manual workflow, private with zero registered runners and zero runs. Remote dispatch remains unavailable under zero-cost constraints.
 - Previous HEAD: e2828d8. Branch: main.
 - Next: RL-14-02. Build versioned native release package, integrated launch and stop, DB snapshot and verified rollback rehearsal with a dedicated disposable synthetic profile.
+
+## P14-005 • 2026-12-22T15:50:09+00:00
+
+- RL-14-02: IN_PROGRESS. Implement native versioned package, same-origin static console, owned service stack and profile-scoped backup/restore. Exercise intentionally failed candidate in dedicated synthetic release profile.
+- Previous HEAD: 282c753. Branch: main.
+- Next: RL-14-02. Implement and validate release tooling, then build two versioned packages and test health-gated rollback.
+
+## P14-006 • 2026-12-22T15:57:52+00:00
+
+- RL-14-02: IN_PROGRESS. Implemented same-origin stack and disposable release profile; actual signed duplicate smoke delivered one independent effect. Initial migrator pg_dump rejected FORCE RLS as designed; guarded bootstrap maintenance backup and first transactional restore passed. Source/package tooling ready for versioned rehearsal.
+- Previous HEAD: 282c753. Branch: main.
+- Next: RL-14-02. Build first package from this committed revision, build distinct next revision and run real health-gated failed candidate rollback.

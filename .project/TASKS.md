@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-004 • 2026-12-22T15:49:55+00:00. Task transitions below.
+Checkpoint P14-006 • 2026-12-22T15:57:52+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -496,11 +496,11 @@ Checkpoint P14-004 • 2026-12-22T15:49:55+00:00. Task transitions below.
 
 - Dependencies — RL-14-01
 - Acceptance — Fail a smoke test deliberately and restore matching prior code and DB snapshot
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — tools/release/ docs/development/deployment.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Build versioned distribution, health-gated switch and rollback. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:57:52+00:00. Implemented same-origin stack and disposable release profile; actual signed duplicate smoke delivered one independent effect. Initial migrator pg_dump rejected FORCE RLS as designed; guarded bootstrap maintenance backup and first transactional restore passed. Source/package tooling ready for versioned rehearsal.
+- Remaining — Build first package from this committed revision, build distinct next revision and run real health-gated failed candidate rollback.
 
 ## RL-14-03 • Perform clean native installation and offline restart
 

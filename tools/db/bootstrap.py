@@ -11,11 +11,11 @@ from typing import cast
 import psycopg
 from psycopg import sql
 
-from relayledger.profiles import PORT, PROFILES, ROOT, Profile, Role
+from relayledger.profiles import DATA_ROOT, PORT, PROFILES, Profile, Role
 
 
 def bootstrap(profile: Profile) -> None:
-    cluster = ROOT / ".private" / "postgres"
+    cluster = DATA_ROOT / ".private" / "postgres"
     password = (cluster / "bootstrap.pw").read_text(encoding="ascii").strip()
     with psycopg.connect(
         host="127.0.0.1",

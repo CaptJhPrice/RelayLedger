@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-14-02": ((PY, "-m", "tools.release", "verify-rehearsal"),),
     "RL-14-01": (
         ("node", "tools/check_ci.cjs"),
         (PY, "tools/rl.py", "verify", "--suite", "full"),
@@ -384,6 +385,8 @@ def doctor() -> int:
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["release"]:
+        return execute((PY, "-m", "tools.release", *sys.argv[2:]), timeout=7200)
     if sys.argv[1:2] == ["bench"]:
         return execute((PY, "-m", "tools.bench", *sys.argv[2:]), timeout=7200)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -399,6 +402,12 @@ def main() -> int:
     start = commands.add_parser("start", help="Run sender API in foreground; Ctrl+C stops it")
     start.add_argument("--profile", choices=PROFILES, required=True)
     start.add_argument("--port", type=int, default=8000)
+    start.add_argument(
+        "--stack", action="store_true", help="Launch the owned integrated console stack"
+    )
+    start.add_argument("--sink-port", type=int, default=8001)
+    stop = commands.add_parser("stop", help="Drain and stop the owned integrated stack")
+    stop.add_argument("--profile", choices=PROFILES, required=True)
     db = commands.add_parser("db")
     db.add_argument("operation", choices=("upgrade", "current"))
     db.add_argument("--profile", choices=PROFILES, required=True)
@@ -453,7 +462,26 @@ def main() -> int:
         return result or check("RL-13-02")
     if args.command == "seed":
         return execute((PY, "-m", "tools.seed", "--profile", args.profile))
+    if args.command == "stop":
+        from relayledger.profiles import Profile
+        from tools.release.stack import stop as stop_stack
+
+        stop_stack(Profile(args.profile))
+        return 0
     if args.command == "start":
+        if args.stack:
+            from relayledger.profiles import Profile
+            from tools.release.__main__ import active_release, release_source
+            from tools.release.stack import serve
+
+            active = active_release()
+            serve(
+                Profile(args.profile),
+                release_source(active) if active else ROOT,
+                args.port,
+                args.sink_port,
+            )
+            return 0
         print("Sender API foreground; use a second terminal for health/status; Ctrl+C to stop.")
         return execute(
             (PY, "-m", "tools.server", "--profile", args.profile, "--port", str(args.port)),
