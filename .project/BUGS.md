@@ -22,3 +22,7 @@
 - BUG-006 RL-10-05 RESOLVED: undersized event copy/link targets and inaccessible scrollable code regions detected by axe. Added target dimensions and keyboard focus; final 78 axe checks clean.
 
 - BUG-007 RL-10-05 RESOLVED: event feed labelled loading as observed before first snapshot. Added awaiting/unavailable states; actual Chromium stale and refresh/expiry journey passed.
+
+- BUG-008 RL-13-02 RESOLVED: Landing gained a second legitimate API reference link; unscoped shell test failed Playwright strict mode. Scoped the locator to Public navigation. Focused retry passed (12.1s), other six normal contracts passed.
+
+- BUG-009 RL-13-02 RESOLVED: axe found the populated Compare metric table scrolling region lacked a keyboard focus target at 360px. Labelled it as a focusable region; ArrowRight and all six populated Compare axe/overflow configurations passed.

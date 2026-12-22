@@ -220,7 +220,12 @@ function ComparisonResult({
         <div className="panel-header table-heading">
           <h2>Measured comparison</h2>
         </div>
-        <div className="table-wrap">
+        <div
+          className="table-wrap"
+          role="region"
+          aria-label="Measured comparison table"
+          tabIndex={0}
+        >
           <table className="data-table">
             <thead>
               <tr>

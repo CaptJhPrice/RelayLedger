@@ -633,3 +633,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-13-02: IN_PROGRESS. 96 normal-profile configurations passed at 360/768/1440px, light and dark, zero axe violations or document overflow; six sheets inspected. Lint, formatting and build pass. Remaining 7 normal contracts, live lab and replay running.
 - Previous HEAD: 1cc2e32. Branch: main.
 - Next: RL-13-02. Inspect actual running browser log, complete enabled lab captures and replay, then verify task.
+
+## P13-005 • 2026-12-22T15:21:31+00:00
+
+- RL-13-02: VERIFIED. 8 normal, 4 lab and 1 offline replay contracts passed across focused runs. 114 configurations passed; comparison keyboard scroll fixed and verified; 12 sheets inspected. Static checks pass.
+- Previous HEAD: bb7c3ca. Branch: main.
+- Next: RL-13-03. Measure sustained equal-weight claim fairness, bounded load and contention; compare plans and document measured variability.

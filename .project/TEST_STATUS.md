@@ -115,3 +115,7 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-12-04 P12-012: three reference pair reports independently recomputed from raw artifacts and retained real DB snapshots, all PASS, seeds 41/42/43. Details and actual variability in docs/benchmarks/reference-results.md. First seed 41 failed ingress ReadError; fresh matched repetition passed. Source revision identical, replacement dirty tracking only.
 
 - RL-13-01 P13-002, previous d883c2e: full native backend real DB suite 126 passed in 131.00s, no skips/failures. Log SHA256 DD71D38C2AA327534E7A4F5029B61BCB989BD9B7EB4E9F9B0026AAFE11C6EF8A. Independent lab matrix 19 verified, Ruff/mypy passed. Evidence mapping docs/security/review.md.
+
+- RL-13-02 P13-004: normal matrix passed 96/96, no overflow or axe findings; lint, formatting, production build pass. Normal non-matrix contracts six passed, one failed on the ambiguous API link locator. Scoped public navigation retry passed. Live lab and offline replay pending.
+
+- RL-13-02 P13-005: lab suite three passed with initial Compare accessibility failure; repaired focusable comparison table, fresh matched smoke retry passed (1.2m) and verified actual 4 extra baseline/0 candidate effects. 18 enabled configurations passed across focused runs, 114 total configurations. Offline replay 1 passed (7.0s). Final lint, format and build passed. Six normal route sheets and six populated sheets inspected.

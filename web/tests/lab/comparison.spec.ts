@@ -49,6 +49,17 @@ test("start bounded paired smoke, inspect actual reports and refuse wrong lanes"
   ).toBeVisible();
   expect(detail.report.demo.baseline.effects).toBe(2);
   expect(detail.report.demo.candidate.effects).toBe(1);
+  await page.setViewportSize({ width: 360, height: 900 });
+  const comparisonTable = page.getByRole("region", {
+    name: "Measured comparison table",
+  });
+  await comparisonTable.focus();
+  await expect(comparisonTable).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect
+    .poll(() => comparisonTable.evaluate((element) => element.scrollLeft))
+    .toBeGreaterThan(0);
+  await comparisonTable.evaluate((element) => (element.scrollLeft = 0));
   await reviewLivePage(page, "compare-completed");
   const wrong =
     "/compare?baseline=" +

@@ -19,7 +19,10 @@ test("landing theme keyboard and real API reference", async ({ page }) => {
   await theme.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("link", { name: "API reference", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Public navigation" })
+    .getByRole("link", { name: "API reference", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Endpoint inventory" }),
   ).toBeVisible();
