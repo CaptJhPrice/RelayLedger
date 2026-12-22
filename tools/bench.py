@@ -10,6 +10,8 @@ from uuid import uuid4
 from evaluation.artifacts import atomic_json, now
 from evaluation.driver import run_lane
 from evaluation.manifest import WorkloadConfig, canonical, generate
+from evaluation.reports.pairs import build_pair
+from evaluation.reports.reconcile import ReportError
 from relayledger.profiles import ROOT
 
 
@@ -66,6 +68,17 @@ async def main_async(args: argparse.Namespace) -> int:
             else "incomplete"
         )
         record["finished_at"] = now()
+        atomic_json(directory / "pair.json", record)
+        try:
+            comparison = await asyncio.to_thread(build_pair, pair_id)
+            record["verification"] = "passed" if comparison.verified else "failed"
+            print(f"Pair {pair_id} verified={comparison.verified}", flush=True)
+            failed = failed or not comparison.verified
+        except (ReportError, ValueError, OSError, KeyError) as error:
+            record["verification"] = "failed"
+            record["validation_error"] = type(error).__name__
+            print(f"Pair {pair_id} report invalid ({type(error).__name__})", flush=True)
+            failed = True
         atomic_json(directory / "pair.json", record)
         failed = failed or record["status"] != "completed"
     return int(failed)

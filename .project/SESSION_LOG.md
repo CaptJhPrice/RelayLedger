@@ -567,3 +567,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-12-01: VERIFIED. Reference manifest exact 10000/9000 identities and matched hashes; baseline-only schema, 6 manifest/proxy checks, 4 regressions and two actual smoke pairs with 4 drops and baseline 94 vs candidate 90 effects. Instrumented final pair complete.
 - Previous HEAD: ef9c332. Branch: main.
 - Next: RL-12-02. Derive correctness/performance/resource metrics from raw CSV and immutable workload, independently validate DB snapshots and comparison compatibility; generate JSON/CSV/Markdown outputs.
+
+## P12-006 • 2026-12-22T07:31:32+00:00
+
+- RL-12-02: IN_PROGRESS. RL-12-01 committed 39ab0b9; verified instrumented smoke data available.
+- Previous HEAD: 39ab0b9. Branch: main.
+- Next: RL-12-02. Implement independent reconciliation and report validators, zero-denominator and hand-count tests; validate real instrumented smoke pair.
+
+## P12-007 • 2026-12-22T07:39:43+00:00
+
+- RL-12-02: VERIFIED. 5 deterministic metric/validation tests pass; actual instrumented smoke report regenerated and independently DB/raw/CSV/Markdown validated. Failed comparator visible and mismatched cohorts refused.
+- Previous HEAD: 39ab0b9. Branch: main.
+- Next: RL-12-03. Build typed benchmark and compare API/console, safe local report exports and actual paired demo evidence; verify browser journeys and mismatch denial.

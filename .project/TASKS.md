@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P12-005 • 2026-12-22T07:31:20+00:00. Task transitions below.
+Checkpoint P12-007 • 2026-12-22T07:39:43+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -416,11 +416,11 @@ Checkpoint P12-005 • 2026-12-22T07:31:20+00:00. Task transitions below.
 
 - Dependencies — RL-12-01
 - Acceptance — Hand-counted missing and extra effects, zero denominators and CSV JSON Markdown agreement pass
-- Status — TODO
+- Status — VERIFIED
 - Paths — src/evaluation/reports/ tests/evaluation/test_metrics.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-12-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Implement metrics, reconciliation and output validators. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T07:39:43+00:00. 5 deterministic metric/validation tests pass; actual instrumented smoke report regenerated and independently DB/raw/CSV/Markdown validated. Failed comparator visible and mismatched cohorts refused.
+- Remaining — None.
 
 ## RL-12-03 • Build benchmark and comparison pages plus paired demo lanes
 
