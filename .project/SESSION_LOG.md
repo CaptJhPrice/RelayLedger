@@ -723,3 +723,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-02: VERIFIED. Corrected versioned package a289ec6 retained after deliberately failed 41ac6e8; guarded transactional backup restore verified exact revision, counts and row digests. Packaged browser and owned stop pass; no managed processes remain.
 - Previous HEAD: a289ec6. Branch: main.
 - Next: RL-14-03. Perform clean checkout setup with verified PostgreSQL archive and genuinely fresh dependency caches; run full demo, snapshot/restore and offline restart without touching existing profile data.
+
+## P14-010 • 2026-12-22T16:05:49+00:00
+
+- RL-14-03: IN_PROGRESS. Rehearse clean tracked checkout using pinned PostgreSQL archive, fresh pip/npm/browser caches, new isolated databases and actual demo/restart/restore. Existing database will be stopped temporarily and restarted after rehearsal.
+- Previous HEAD: b6c7e09. Branch: main.
+- Next: RL-14-03. Prepare clean-install browser offline guard and clone checkpoint; stop verified owned DB only when ready; run fresh native setup.
+
+## P14-011 • 2026-12-22T16:06:39+00:00
+
+- RL-14-03: IN_PROGRESS. Prepared native DB restart and no-external-request packaged browser rehearsal for clean demo. Clean clone will contain tracked files only; original DB remains intact and stopped only for port isolation.
+- Previous HEAD: b6c7e09. Branch: main.
+- Next: RL-14-03. Clone committed revision and run fresh setup; if interrupted, inspect both owned pg_ctl statuses before restart.

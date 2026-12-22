@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-009 • 2026-12-22T16:05:31+00:00. Task transitions below.
+Checkpoint P14-011 • 2026-12-22T16:06:39+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -506,11 +506,11 @@ Checkpoint P14-009 • 2026-12-22T16:05:31+00:00. Task transitions below.
 
 - Dependencies — RL-14-02
 - Acceptance — Fresh dependency install, seed, demo, stop, restore, relaunch without internet and no ignored prerequisites
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — docs/development/windows.md tests/install/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Perform clean native installation and offline restart. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T16:06:39+00:00. Prepared native DB restart and no-external-request packaged browser rehearsal for clean demo. Clean clone will contain tracked files only; original DB remains intact and stopped only for port isolation.
+- Remaining — Clone committed revision and run fresh setup; if interrupted, inspect both owned pg_ctl statuses before restart.
 
 ## RL-15-01 • Produce README, Mermaid diagrams, API usage and actual captures
 
