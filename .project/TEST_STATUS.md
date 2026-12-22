@@ -127,3 +127,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-14-01 P14-003: local combined pipeline 128 backend passed/129.87s, component 3 pass, OpenAPI/format/lint/build pass. Normal browser 7 pass plus renderer crash after 70 configurations; six fresh contexts retry 96/96 pass, findings SHA256 F8E482CF09B348F8040DD232724BA01413F43EB54C4D19743371F1F299D0CFCA. Remaining lab/replay suite running.
 
 - RL-14-01 P14-004: local CI equivalent passed across the initial and focused recovery runs (128 backend, 3 components, 8 normal browser, 4 lab, 1 offline replay). Corrected matrix 96/96, actual populated 18/18, static/typecheck pass. Workflow syntax and remote recognition checked; no remote execution, no runners.
+
+- RL-14-02 P14-009: actual versioned build and rollback (prior 0.1.0-a289ec61612f, rejected 0.1.0-41ac6e858c4b), restored revision 0018_naive_fixture, counts 3 each and matching durable row digests. Concurrent maintenance rejection, packaged browser 1 passed, CLI stop and independent rehearsal verification passed. Ruff and mypy pass; OpenAPI contract unchanged.

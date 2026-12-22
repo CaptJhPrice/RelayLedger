@@ -1,9 +1,9 @@
-# Current state • P14-008
-- Updated UTC — 2026-12-22T16:03:28+00:00
-- Phase — 14. Latest task RL-14-02: IN_PROGRESS.
-- Evidence — Versioned A/C rollback passed with restored matching durable rows and package integrity. Packaged Chromium login/navigation/logout and owned stop passed; repaired direct script module shadowing and serialized stack/maintenance. Final corrected package rehearsal pending.
-- Branch — main. Previous HEAD — 41ac6e8.
-- Next candidate — RL-14-02. Build final package from this checkpoint; repeat rollback against prior candidate; verify direct native browser, lock and teardown.
+# Current state • P14-009
+- Updated UTC — 2026-12-22T16:05:31+00:00
+- Phase — 14. Latest task RL-14-02: VERIFIED.
+- Evidence — Corrected versioned package a289ec6 retained after deliberately failed 41ac6e8; guarded transactional backup restore verified exact revision, counts and row digests. Packaged browser and owned stop pass; no managed processes remain.
+- Branch — main. Previous HEAD — a289ec6.
+- Next candidate — RL-14-03. Perform clean checkout setup with verified PostgreSQL archive and genuinely fresh dependency caches; run full demo, snapshot/restore and offline restart without touching existing profile data.
 - Gates — implementation OPEN, automated verification OPEN, owner acceptance WAITING, interview package LOCKED.
 - Remote — intended account confirmed by owner; inspect actual remote before any push.
 - Runtime — isolated PostgreSQL 18.7 on loopback 55432; existing 19 service remains unrelated. Inspect pg_ctl status before retry.

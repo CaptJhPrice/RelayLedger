@@ -717,3 +717,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-02: IN_PROGRESS. Versioned A/C rollback passed with restored matching durable rows and package integrity. Packaged Chromium login/navigation/logout and owned stop passed; repaired direct script module shadowing and serialized stack/maintenance. Final corrected package rehearsal pending.
 - Previous HEAD: 41ac6e8. Branch: main.
 - Next: RL-14-02. Build final package from this checkpoint; repeat rollback against prior candidate; verify direct native browser, lock and teardown.
+
+## P14-009 • 2026-12-22T16:05:31+00:00
+
+- RL-14-02: VERIFIED. Corrected versioned package a289ec6 retained after deliberately failed 41ac6e8; guarded transactional backup restore verified exact revision, counts and row digests. Packaged browser and owned stop pass; no managed processes remain.
+- Previous HEAD: a289ec6. Branch: main.
+- Next: RL-14-03. Perform clean checkout setup with verified PostgreSQL archive and genuinely fresh dependency caches; run full demo, snapshot/restore and offline restart without touching existing profile data.
