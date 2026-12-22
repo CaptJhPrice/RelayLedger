@@ -53,7 +53,7 @@ def release_source(release_id: str) -> Path:
     ):
         raise ValueError("Distribution archive integrity verification failed")
     for lock in ("requirements.lock", "web/package-lock.json"):
-        if sha(source / lock) != sha(ROOT / lock):
+        if (source / lock).read_text(encoding="utf-8") != (ROOT / lock).read_text(encoding="utf-8"):
             raise ValueError("Selected release requires its matching locked runtime environment")
     return source
 
