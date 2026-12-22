@@ -687,3 +687,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-01: IN_PROGRESS. Local combined backend, component, static and 7 normal browser pass; renderer crash after 70 configurations, isolated context retry passed all 96. Unique evidence directories now prevent overwritten review captures. Lab/replay running.
 - Previous HEAD: 0466a38. Branch: main.
 - Next: RL-14-01. Poll runs/P14-ci-lab.log and P14-ci-replay.log; validate static edits and private remote, then verify task.
+
+## P14-004 • 2026-12-22T15:49:55+00:00
+
+- RL-14-01: VERIFIED. Local pipeline checks all pass across initial and focused recoveries; GitHub recognizes dormant manual workflow, private with zero registered runners and zero runs. Remote dispatch remains unavailable under zero-cost constraints.
+- Previous HEAD: e2828d8. Branch: main.
+- Next: RL-14-02. Build versioned native release package, integrated launch and stop, DB snapshot and verified rollback rehearsal with a dedicated disposable synthetic profile.
