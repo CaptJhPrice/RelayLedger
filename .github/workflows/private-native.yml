@@ -1,0 +1,59 @@
+name: Private native verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: relayledger-private-verification
+  cancel-in-progress: true
+jobs:
+  python:
+    # Deliberately dormant until a dedicated zero-cost runner is explicitly authorized.
+    if: ${{ false }}
+    runs-on: [self-hosted, Windows, X64, relayledger-zero-cost]
+    timeout-minutes: 35
+    env:
+      RELAYLEDGER_POSTGRES_ARCHIVE: ${{ vars.RELAYLEDGER_POSTGRES_ARCHIVE }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Provision ephemeral native PostgreSQL and locked dependencies
+        id: setup
+        shell: powershell
+        run: .\tools\setup_native.ps1 -PostgresArchive $env:RELAYLEDGER_POSTGRES_ARCHIVE -SkipBrowser
+      - name: Python and real database verification
+        shell: powershell
+        run: .\.venv\Scripts\python.exe tools/rl.py check RL-06-04
+      - name: Stop owned database
+        if: ${{ always() && steps.setup.outputs.cluster_started == 'true' }}
+        shell: powershell
+        run: .\tools\stop_native_db.ps1
+  browser:
+    if: ${{ false }}
+    runs-on: [self-hosted, Windows, X64, relayledger-zero-cost]
+    timeout-minutes: 35
+    env:
+      RELAYLEDGER_POSTGRES_ARCHIVE: ${{ vars.RELAYLEDGER_POSTGRES_ARCHIVE }}
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.private\playwright
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Provision ephemeral native PostgreSQL and locked dependencies
+        id: setup
+        shell: powershell
+        run: .\tools\setup_native.ps1 -PostgresArchive $env:RELAYLEDGER_POSTGRES_ARCHIVE
+      - name: Generated contract and components
+        shell: powershell
+        run: |
+          .\.venv\Scripts\python.exe -m tools.export_openapi --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm.cmd --prefix web run test
+      - name: Browser, lab and offline replay
+        shell: powershell
+        run: .\.venv\Scripts\python.exe tools/rl.py check RL-13-02
+      - name: Stop owned database
+        if: ${{ always() && steps.setup.outputs.cluster_started == 'true' }}
+        shell: powershell
+        run: .\tools\stop_native_db.ps1

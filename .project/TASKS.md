@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P13-010 • 2026-12-22T15:35:03+00:00. Task transitions below.
+Checkpoint P14-002 • 2026-12-22T15:39:57+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -486,11 +486,11 @@ Checkpoint P13-010 • 2026-12-22T15:35:03+00:00. Task transitions below.
 
 - Dependencies — RL-13-04
 - Acceptance — Pinned permissions and services, no paid runners, local pipeline passes, remote status separately verified
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — .github/workflows/ tools/rl.py
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Define minimal private workflows and local equivalent. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:39:57+00:00. Private Actions enabled, zero registered runners and no remote runs; manual workflow is guarded false in both self-hosted jobs. YAML and PowerShell syntax verified; native pipeline running. Remote execution remains dormant.
+- Remaining — Wait for P14-local-ci.log completion, verify status and checkpoint. Provisioning runtime tested during clean native installation.
 
 ## RL-14-02 • Build versioned distribution, health-gated switch and rollback
 

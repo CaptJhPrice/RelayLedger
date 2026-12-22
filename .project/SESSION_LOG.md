@@ -669,3 +669,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-13-04: VERIFIED. Full 128 backend pass, generated OpenAPI matches, 3 new web component tests pass and static checks pass. Corrected browser evidence applicable. No benchmark hot-path changes; reference and stress evidence retained with warnings.
 - Previous HEAD: d36e636. Branch: main.
 - Next: RL-14-01. Define dormant private workflow and equivalent native pipeline; verify local result and remote availability separately.
+
+## P14-001 • 2026-12-22T15:35:14+00:00
+
+- RL-14-01: IN_PROGRESS. Define and validate intentionally dormant private CI with equivalent local verification, no remote runner enrollment or dispatch.
+- Previous HEAD: 5ac1cdd. Branch: main.
+- Next: RL-14-01. Inspect private repository Actions controls and implement local workflow with explicit zero-cost guard.
+
+## P14-002 • 2026-12-22T15:39:57+00:00
+
+- RL-14-01: IN_PROGRESS. Private Actions enabled, zero registered runners and no remote runs; manual workflow is guarded false in both self-hosted jobs. YAML and PowerShell syntax verified; native pipeline running. Remote execution remains dormant.
+- Previous HEAD: 5ac1cdd. Branch: main.
+- Next: RL-14-01. Wait for P14-local-ci.log completion, verify status and checkpoint. Provisioning runtime tested during clean native installation.
