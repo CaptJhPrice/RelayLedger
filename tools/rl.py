@@ -12,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-13-04": (
+        (PY, "-m", "pip", "check"),
+        (PY, "-m", "ruff", "format", "--check", "src", "tools", "tests", "migrations"),
+        (PY, "-m", "ruff", "check", "src", "tools", "tests", "migrations"),
+        (PY, "-m", "mypy", "src", "tools"),
+        (PY, "-m", "pytest", "-q", "--tb=short"),
+        (PY, "-m", "tools.export_openapi", "--check"),
+        (NPM, "--prefix", "web", "run", "test"),
+    ),
     "RL-13-03": (
         (PY, "-m", "pytest", "-q", "-s", "tests/tenancy/test_fairness.py"),
         (
@@ -436,8 +445,8 @@ def main() -> int:
             timeout=180,
         )
     if args.command == "verify":
-        result = check("RL-06-04")
-        return result or check("RL-02-01")
+        result = check("RL-13-04")
+        return result or check("RL-13-02")
     if args.command == "seed":
         return execute((PY, "-m", "tools.seed", "--profile", args.profile))
     if args.command == "start":

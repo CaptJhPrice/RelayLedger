@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P13-008 • 2026-12-22T15:28:02+00:00. Task transitions below.
+Checkpoint P13-010 • 2026-12-22T15:35:03+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -476,11 +476,11 @@ Checkpoint P13-008 • 2026-12-22T15:28:02+00:00. Task transitions below.
 
 - Dependencies — RL-13-03
 - Acceptance — Evidence matches release candidate behavior, no unsupported improvement claims
-- Status — TODO
+- Status — VERIFIED
 - Paths — tests/regression/ docs/benchmarks/regression.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-13-04`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Apply justified fixes and rerun affected comparison and full suite. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-22T15:35:03+00:00. Full 128 backend pass, generated OpenAPI matches, 3 new web component tests pass and static checks pass. Corrected browser evidence applicable. No benchmark hot-path changes; reference and stress evidence retained with warnings.
+- Remaining — None.
 
 ## RL-14-01 • Define minimal private workflows and local equivalent
 

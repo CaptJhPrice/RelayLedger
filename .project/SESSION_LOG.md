@@ -657,3 +657,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-13-03: VERIFIED. Two saturated fairness cases pass Jain 1.0 and no starvation; actual SQL plans documented. Two independently verified bounded stress pairs and scoped stress cancellation with retained disabled state. Reference performance threshold disposition recorded.
 - Previous HEAD: f4ec37e. Branch: main.
 - Next: RL-13-04. Run full regression on the verified candidate, retain unaffected reference comparison evidence, record justified fixes and limitations.
+
+## P13-009 • 2026-12-22T15:28:57+00:00
+
+- RL-13-04: IN_PROGRESS. Reverify full backend, generated contract and web components on candidate. Existing corrected browser evidence remains applicable. Preserve matched reference data unchanged.
+- Previous HEAD: d36e636. Branch: main.
+- Next: RL-13-04. Implement generated OpenAPI drift command and full local verification entry point, run focused/full remaining checks and document regression disposition.
+
+## P13-010 • 2026-12-22T15:35:03+00:00
+
+- RL-13-04: VERIFIED. Full 128 backend pass, generated OpenAPI matches, 3 new web component tests pass and static checks pass. Corrected browser evidence applicable. No benchmark hot-path changes; reference and stress evidence retained with warnings.
+- Previous HEAD: d36e636. Branch: main.
+- Next: RL-14-01. Define dormant private workflow and equivalent native pipeline; verify local result and remote availability separately.

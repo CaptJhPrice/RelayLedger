@@ -26,3 +26,5 @@
 - BUG-008 RL-13-02 RESOLVED: Landing gained a second legitimate API reference link; unscoped shell test failed Playwright strict mode. Scoped the locator to Public navigation. Focused retry passed (12.1s), other six normal contracts passed.
 
 - BUG-009 RL-13-02 RESOLVED: axe found the populated Compare metric table scrolling region lacked a keyboard focus target at 360px. Labelled it as a focusable region; ArrowRight and all six populated Compare axe/overflow configurations passed.
+
+- BUG-010 RL-13-04 RESOLVED: default Vitest collected the Playwright specs and executed no component tests. Scoped Vitest to src and introduced three component tests; focused retry passed. A synthetic assertion literal encoding issue was corrected independently.
