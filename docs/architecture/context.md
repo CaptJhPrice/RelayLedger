@@ -2,6 +2,40 @@
 
 RelayLedger accepts signed synthetic booking events, persists jobs, and delivers to the independent booking receiver. The console observes and operates sender state. The evaluator reconciles separate commits.
 
+## Ambiguous acknowledgment sequence
+
+```mermaid
+sequenceDiagram
+  participant P as Producer
+  participant A as Sender API
+  participant S as Sender DB
+  participant W as Worker
+  participant X as Controlled proxy
+  participant R as Independent receiver
+  participant B as Sink DB
+  P->>A: Signed event and fresh nonce
+  A->>S: Commit nonce, event, jobs, journal
+  S-->>A: Commit succeeds
+  A-->>P: 202 Accepted
+  W->>S: Claim generation 1, commit attempt
+  W->>X: Signed delivery outside transaction
+  X->>R: Forward original bytes
+  R->>B: Commit receipt and reservation
+  B-->>R: Commit succeeds
+  R-->>X: Valid receipt
+  X--xW: Deliberately drop response
+  W->>S: Fence and persist retry_wait
+  W->>S: Claim generation 2
+  W->>X: Same identity, fresh nonce
+  X->>R: Forward retry
+  R->>B: Lookup stored receipt by identity
+  B-->>R: Original receipt and reservation
+  R-->>W: Return original receipt
+  W->>S: Fence and commit delivered
+```
+
+The proxy is present only in the controlled laboratory. The two database transactions are independently committed, and the reply can be lost between them.
+
 ```mermaid
 flowchart LR
   P[Producer] -->|signed bytes| A[Sender API]

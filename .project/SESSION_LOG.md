@@ -753,3 +753,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-03: VERIFIED. Clean checkout 856e5f5, fresh dependencies and eight profiles, actual packaged smoke and lost_ack, transactional restore exact rows, native and offline browser restart passed. Clean cluster stopped; original restored. Manifest integrity check passes.
 - Previous HEAD: d7ad225. Branch: main.
 - Next: RL-15-01. Produce reviewer-ready README, actual captures, architecture diagrams, API usage and verified commands.
+
+## P15-001 • 2026-12-23T05:50:16+00:00
+
+- RL-15-01: IN_PROGRESS. Prepare reviewer-ready README, actual sanitized UI captures and accurate architecture/API docs; validate links and commands against verified product evidence.
+- Previous HEAD: b9f2eca. Branch: main.
+- Next: RL-15-01. Copy inspected synthetic screenshots, update README and diagrams, check links and verify meaningful commands.
+
+## P15-002 • 2026-12-23T05:55:17+00:00
+
+- RL-15-01: VERIFIED. Reviewer README and original logo, three inspected actual synthetic captures, Mermaid flow/sequence/ER diagrams, signed API examples, current indexes. 54 links and capture hashes/source metrics verified; prior actual command evidence applied.
+- Previous HEAD: b9f2eca. Branch: main.
+- Next: RL-15-02. Finalize static replay bundle and sanitized case study with measured limits and private release notes; verify offline.

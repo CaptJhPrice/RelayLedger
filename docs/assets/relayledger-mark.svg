@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 40 40" fill="none" role="img" aria-label="RelayLedger mark">
+  <rect x="1" y="1" width="38" height="38" rx="11" fill="#087e75" opacity=".12"/>
+  <path d="M9 12.5h18a4.5 4.5 0 0 1 0 9h-6" stroke="#087e75" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="m24 17-4 4.5 4 4.5M9 27.5h8M9 18.5h7" stroke="#087e75" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.5 27.5h2.5" stroke="#087e75" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,3 @@
-# api
+# API
 
-Documentation will be expanded as implementation and verification evidence become available.
+Use the [signed contract and executable examples](contracts.md). The running sender exposes `/openapi.json` and the console's `/api-docs` page. The generated TypeScript client is checked for drift during local verification.

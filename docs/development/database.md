@@ -14,4 +14,4 @@ Owner-only bootstrap uses an ignored generated bootstrap password and verifies t
 
 The migration profile is dedicated to destructive migration rehearsals. The check verifies marker, upgrades the prior revision, downgrades/updates only that profile, tests default-deny credentials RLS across transaction reuse, separate sender/receiver schema privileges, and read-only evaluation. It does not destroy or reset the demo database. Additional tables and access policies arrive in feature-specific migrations.
 
-The official PostgreSQL 18.7 Windows binary ZIP was obtained from EDB and checked against its publisher SHA256. For a new host, obtain the supported architecture archive from https://www.enterprisedb.com/download-postgresql-binaries and provision a new loopback cluster (the portable setup command will be automated during tooling).
+The official PostgreSQL 18.7 Windows binary ZIP was obtained from EDB and checked against its publisher SHA256. For a new host, obtain the supported architecture archive from https://www.enterprisedb.com/download-postgresql-binaries and provision a new loopback cluster using the [native setup guide](windows.md).

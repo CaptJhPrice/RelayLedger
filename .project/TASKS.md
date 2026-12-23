@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-014 • 2026-12-23T05:49:37+00:00. Task transitions below.
+Checkpoint P15-002 • 2026-12-23T05:55:17+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -516,11 +516,11 @@ Checkpoint P14-014 • 2026-12-23T05:49:37+00:00. Task transitions below.
 
 - Dependencies — RL-14-03
 - Acceptance — Links, commands, source numbers and redactions verified with 30-second reviewer test
-- Status — TODO
+- Status — VERIFIED
 - Paths — README.md docs/api/ docs/architecture/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Produce README, Mermaid diagrams, API usage and actual captures. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T05:55:17+00:00. Reviewer README and original logo, three inspected actual synthetic captures, Mermaid flow/sequence/ER diagrams, signed API examples, current indexes. 54 links and capture hashes/source metrics verified; prior actual command evidence applied.
+- Remaining — None.
 
 ## RL-15-02 • Finalize replay bundle and sanitized case study
 

@@ -1,3 +1,4 @@
-# demonstrations
+# Demonstrations
 
-Documentation will be expanded as implementation and verification evidence become available.
+- [Recorded replay and live laboratory launch](recorded-replay.md)
+- [Operational walkthroughs](walkthroughs.md) and [controlled failure matrix](matrix.md)

@@ -12,7 +12,7 @@ Worker delivers original bytes to /internal/v1/bookings, purpose deliver, receiv
 
 Console session authorizes role for every scoped action. Replay accepts expected_version, reason and Idempotency-Key; same command returns prior result, different command at a stale version returns 409. Errors carry code, message, request_id, retryable and optional field_errors. Cursor pages use accepted_at and id with tenant filter.
 
-All examples are plans until implementation and contract tests run.
+The signed examples are covered by real PostgreSQL contract, isolation and delivery tests.
 
 ## Executable signed producer
 
@@ -20,7 +20,7 @@ After bootstrapping and upgrading the demo profile, run the local sender:
 
 ```powershell
 .\.venv\Scripts\python.exe tools/rl.py seed --profile demo
-.\.venv\Scripts\python.exe tools/rl.py start --profile demo
+.\.venv\Scripts\python.exe tools/rl.py start --profile demo --stack
 ```
 
 In a second terminal:
@@ -30,7 +30,7 @@ In a second terminal:
 .\.venv\Scripts\python.exe -m tools.producer --profile demo --event-id evt_example_1
 ```
 
-The first submission of a new ID returns 202 when its event and job commit. The next returns 200, same reference, duplicate true and zero jobs. The stored job remains ready until workers are implemented. Copy its event_ref into:
+The first submission of a new ID returns 202 when its event and job commit. The next returns 200, same reference, duplicate true and zero jobs. The integrated stack claims and delivers the stored job. Copy its event_ref into:
 
 ```powershell
 .\.venv\Scripts\python.exe -m tools.producer --profile demo --status-ref <event_ref>
