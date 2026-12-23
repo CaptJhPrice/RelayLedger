@@ -747,3 +747,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-03: IN_PROGRESS. Fresh isolated dependencies, Chromium and eight profiles provisioned; clean packaged activation and lost_ack completed; clean demo two bookings, backup, transactional restore exact rows passed. Clean PostgreSQL shutdown exceeded 30s but log and pg_ctl confirm complete after 37s. Increased native stop allowance; offline restart pending.
 - Previous HEAD: 856e5f5. Branch: main.
 - Next: RL-14-03. Start exact clean cluster, launch offline package, verify browser/replay and restored snapshot, stop clean within longer timeout, restart original and verify.
+
+## P14-014 • 2026-12-23T05:49:37+00:00
+
+- RL-14-03: VERIFIED. Clean checkout 856e5f5, fresh dependencies and eight profiles, actual packaged smoke and lost_ack, transactional restore exact rows, native and offline browser restart passed. Clean cluster stopped; original restored. Manifest integrity check passes.
+- Previous HEAD: d7ad225. Branch: main.
+- Next: RL-15-01. Produce reviewer-ready README, actual captures, architecture diagrams, API usage and verified commands.

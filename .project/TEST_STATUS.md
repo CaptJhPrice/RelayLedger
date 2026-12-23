@@ -129,3 +129,5 @@ Populate every specification section 6 scenario and compound case. Track manual 
 - RL-14-01 P14-004: local CI equivalent passed across the initial and focused recovery runs (128 backend, 3 components, 8 normal browser, 4 lab, 1 offline replay). Corrected matrix 96/96, actual populated 18/18, static/typecheck pass. Workflow syntax and remote recognition checked; no remote execution, no runners.
 
 - RL-14-02 P14-009: actual versioned build and rollback (prior 0.1.0-a289ec61612f, rejected 0.1.0-41ac6e858c4b), restored revision 0018_naive_fixture, counts 3 each and matching durable row digests. Concurrent maintenance rejection, packaged browser 1 passed, CLI stop and independent rehearsal verification passed. Ruff and mypy pass; OpenAPI contract unchanged.
+
+- RL-14-03 P14-014: clean dependencies, native PostgreSQL, eight migrated profiles, actual package activation and lost_ack run complete. Clean demo backup/restore exact durable row digests, native restart and offline Chromium replay passed. Original eight profiles restarted. Evidence manifest SHA256 38408cf83633da3362745d2c490250192e2a5d404e9aeed0f729388f4225b9ec; check RL-14-03 passed.

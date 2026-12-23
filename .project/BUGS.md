@@ -32,3 +32,5 @@
 - BUG-011 RL-14-01 RESOLVED (focused matrix): Chromium renderer crashed after 70/96 configurations during combined CI. Shortened browser context lifetime to one width/theme, retained unique evidence directories and reran all 96 configurations successfully (3.1m). Initial partial findings kept as runs/P14-review-interrupted-findings.json.
 
 - BUG-012 RL-14-02 RESOLVED: pg_dump under restricted migrator rejected FORCE RLS. Guarded workspace bootstrap maintenance retains RLS and captures all tenant rows; actual transactional restore passed. Windows CRLF versus Git-archive LF lock comparison and direct tools script module shadowing were repaired; repeated versioned rollback and packaged Chromium/stop passed.
+
+- BUG-013 RL-14-03 RESOLVED: native PostgreSQL clean shutdown took 37 seconds on the laptop, exceeding the initial 30-second command allowance. Confirmed final stop and raised bounded wait to 90 seconds, with status recheck on timeout; actual subsequent stop and original cluster restart passed.

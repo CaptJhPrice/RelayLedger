@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P14-013 • 2026-12-23T05:47:05+00:00. Task transitions below.
+Checkpoint P14-014 • 2026-12-23T05:49:37+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -506,11 +506,11 @@ Checkpoint P14-013 • 2026-12-23T05:47:05+00:00. Task transitions below.
 
 - Dependencies — RL-14-02
 - Acceptance — Fresh dependency install, seed, demo, stop, restore, relaunch without internet and no ignored prerequisites
-- Status — IN_PROGRESS
+- Status — VERIFIED
 - Paths — docs/development/windows.md tests/install/
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-14-03`
-- Result and evidence — 2026-12-23T05:47:05+00:00. Fresh isolated dependencies, Chromium and eight profiles provisioned; clean packaged activation and lost_ack completed; clean demo two bookings, backup, transactional restore exact rows passed. Clean PostgreSQL shutdown exceeded 30s but log and pg_ctl confirm complete after 37s. Increased native stop allowance; offline restart pending.
-- Remaining — Start exact clean cluster, launch offline package, verify browser/replay and restored snapshot, stop clean within longer timeout, restart original and verify.
+- Result and evidence — 2026-12-23T05:49:37+00:00. Clean checkout 856e5f5, fresh dependencies and eight profiles, actual packaged smoke and lost_ack, transactional restore exact rows, native and offline browser restart passed. Clean cluster stopped; original restored. Manifest integrity check passes.
+- Remaining — None.
 
 ## RL-15-01 • Produce README, Mermaid diagrams, API usage and actual captures
 
