@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P15-004 • 2026-12-23T05:58:31+00:00. Task transitions below.
+Checkpoint P15-005 • 2026-12-23T05:59:10+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -536,11 +536,11 @@ Checkpoint P15-004 • 2026-12-23T05:58:31+00:00. Task transitions below.
 
 - Dependencies — RL-15-02, RL-02-04
 - Acceptance — No secrets or private notes in tracked history and remote status explicitly recorded
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — SECURITY.md .project/KNOWN_ISSUES.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Audit Git history, metadata and private synchronization. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T05:59:10+00:00. Audit all reachable historical paths/blobs and actual local credential matches without exposing contents; verify metadata and private remote. Record known limitations.
+- Remaining — Run history scanner, investigate only rule/location findings, push verified safe changes and confirm private remote.
 
 ## RL-16-01 • Freeze candidate and reverify on matching revision
 

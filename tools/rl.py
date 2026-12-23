@@ -15,6 +15,7 @@ if Path(sys.path[0]).resolve() == ROOT / "tools":
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-15-03": ((PY, "-m", "tools.audit_history"),),
     "RL-15-02": (
         (NPM, "--prefix", "web", "run", "build"),
         (PY, "-m", "tools.export_replay", "export"),

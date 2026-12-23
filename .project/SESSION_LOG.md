@@ -777,3 +777,9 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-15-02: VERIFIED. Standalone static replay bundle four local assets, verified ZIP and offline Chromium playback/tamper test passed, case study and private changelog finalized. 62 local links checked.
 - Previous HEAD: b9a6fe4. Branch: main.
 - Next: RL-15-03. Audit reachable Git history, metadata and sensitive paths; verify private remote and synchronize sanitized evidence.
+
+## P15-005 • 2026-12-23T05:59:10+00:00
+
+- RL-15-03: IN_PROGRESS. Audit all reachable historical paths/blobs and actual local credential matches without exposing contents; verify metadata and private remote. Record known limitations.
+- Previous HEAD: a7bdcd5. Branch: main.
+- Next: RL-15-03. Run history scanner, investigate only rule/location findings, push verified safe changes and confirm private remote.
