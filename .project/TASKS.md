@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P15-002 • 2026-12-23T05:55:17+00:00. Task transitions below.
+Checkpoint P15-004 • 2026-12-23T05:58:31+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -526,11 +526,11 @@ Checkpoint P15-002 • 2026-12-23T05:55:17+00:00. Task transitions below.
 
 - Dependencies — RL-15-01
 - Acceptance — Static preview tested, limitations and verified evidence included without publication
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/demonstrations/ docs/benchmarks/ CHANGELOG.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-15-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Finalize replay bundle and sanitized case study. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T05:58:31+00:00. Standalone static replay bundle four local assets, verified ZIP and offline Chromium playback/tamper test passed, case study and private changelog finalized. 62 local links checked.
+- Remaining — None.
 
 ## RL-15-03 • Audit Git history, metadata and private synchronization
 

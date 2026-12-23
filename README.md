@@ -15,7 +15,7 @@ npm.cmd --prefix web run build
 .\.venv\Scripts\python.exe tools/rl.py start --profile demo --stack
 ```
 
-Open `/replay.html` and choose the paired evidence view. It shows a recorded lost response after the receiver committed, followed by a retry that returns the original receipt. The [live laboratory](docs/demonstrations/recorded-replay.md) performs the same failure against real processes and PostgreSQL. [Actual live timeline](docs/assets/lost-ack.png) · [Actual smoke comparison](docs/assets/compare.png).
+Open `/replay.html` and choose the paired evidence view. It shows a recorded lost response after the receiver committed, followed by a retry that returns the original receipt. The [live laboratory](docs/demonstrations/recorded-replay.md) performs the failure with real processes and PostgreSQL, and the same guide provides a standalone static replay. [Case study](docs/demonstrations/case-study.md) · [Actual live timeline](docs/assets/lost-ack.png) · [Actual smoke comparison](docs/assets/compare.png).
 
 **Guarantee boundary.** Accepted events and jobs commit atomically. Delivery uses bounded retries with fenced sender state and receiver-enforced idempotency for the retained identity. A timeout or dead letter leaves delivery potentially uncertain. Exactly-once transport and arbitrary remote receiver effects cannot be guaranteed.
 

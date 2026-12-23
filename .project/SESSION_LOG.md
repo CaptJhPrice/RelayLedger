@@ -765,3 +765,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-15-01: VERIFIED. Reviewer README and original logo, three inspected actual synthetic captures, Mermaid flow/sequence/ER diagrams, signed API examples, current indexes. 54 links and capture hashes/source metrics verified; prior actual command evidence applied.
 - Previous HEAD: b9f2eca. Branch: main.
 - Next: RL-15-02. Finalize static replay bundle and sanitized case study with measured limits and private release notes; verify offline.
+
+## P15-003 • 2026-12-23T05:55:27+00:00
+
+- RL-15-02: IN_PROGRESS. Finalize recorded replay and sanitized case study with actual source evidence and private release notes. Verify production static bundle locally.
+- Previous HEAD: b9a6fe4. Branch: main.
+- Next: RL-15-02. Inspect existing recording provenance, export static bundle and verify actual offline preview plus digest.
+
+## P15-004 • 2026-12-23T05:58:31+00:00
+
+- RL-15-02: VERIFIED. Standalone static replay bundle four local assets, verified ZIP and offline Chromium playback/tamper test passed, case study and private changelog finalized. 62 local links checked.
+- Previous HEAD: b9a6fe4. Branch: main.
+- Next: RL-15-03. Audit reachable Git history, metadata and sensitive paths; verify private remote and synchronize sanitized evidence.

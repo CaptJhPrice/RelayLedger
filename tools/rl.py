@@ -15,6 +15,21 @@ if Path(sys.path[0]).resolve() == ROOT / "tools":
 PY = sys.executable
 NPM = shutil.which("npm.cmd" if sys.platform == "win32" else "npm") or "npm"
 CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "RL-15-02": (
+        (NPM, "--prefix", "web", "run", "build"),
+        (PY, "-m", "tools.export_replay", "export"),
+        (
+            NPM,
+            "--prefix",
+            "web",
+            "run",
+            "test:e2e",
+            "--",
+            "--config",
+            "playwright.bundle.config.ts",
+        ),
+        (PY, "-m", "tools.export_replay", "verify"),
+    ),
     "RL-15-01": ((PY, "-m", "tools.verify_docs"),),
     "RL-14-03": ((PY, "-m", "tools.verify_install"),),
     "RL-14-02": ((PY, "-m", "tools.release", "verify-rehearsal"),),
