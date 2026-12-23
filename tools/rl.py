@@ -373,6 +373,20 @@ CHECKS: dict[str, tuple[tuple[str, ...], ...]] = {
 }
 
 
+CHECKS["RL-16-01"] = (
+    *CHECKS["RL-13-04"],
+    *CHECKS["RL-13-02"],
+    (PY, "-m", "tools.lab_matrix", "verify"),
+    *CHECKS["RL-12-04"],
+    *CHECKS["RL-13-03"][1:],  # fairness is already included in full pytest
+    *CHECKS["RL-14-02"],
+    *CHECKS["RL-14-03"],
+    *CHECKS["RL-15-01"],
+    (PY, "-m", "tools.export_replay", "verify"),
+    *CHECKS["RL-15-03"],
+)
+
+
 def execute(command: tuple[str, ...], timeout: int = 600) -> int:
     print(f"+ {subprocess.list2cmdline(command)}", flush=True)
     try:

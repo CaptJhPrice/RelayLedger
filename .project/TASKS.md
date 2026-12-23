@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P15-006 • 2026-12-23T06:01:11+00:00. Task transitions below.
+Checkpoint P16-001 • 2026-12-23T06:02:03+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -546,11 +546,11 @@ Checkpoint P15-006 • 2026-12-23T06:01:11+00:00. Task transitions below.
 
 - Dependencies — RL-15-02
 - Acceptance — All applicable checks, comparison reports, manifest hashes and clean setup evidence current
-- Status — TODO
+- Status — IN_PROGRESS
 - Paths — .project/TEST_STATUS.md .project/BENCHMARK_STATUS.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-01`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Freeze candidate and reverify on matching revision. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T06:02:03+00:00. Freeze candidate with final check entry point; build exact committed package, rehearse rollback on dedicated profile, run full local pipeline and independently reverify retained benchmark, lab and install evidence.
+- Remaining — Commit freeze check, build and activate matching package, execute final checks without modifying frozen application source.
 
 ## RL-16-02 • Deliver exact owner walkthrough and resolve reported defects
 
