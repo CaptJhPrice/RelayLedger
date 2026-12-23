@@ -735,3 +735,15 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-14-03: IN_PROGRESS. Prepared native DB restart and no-external-request packaged browser rehearsal for clean demo. Clean clone will contain tracked files only; original DB remains intact and stopped only for port isolation.
 - Previous HEAD: b6c7e09. Branch: main.
 - Next: RL-14-03. Clone committed revision and run fresh setup; if interrupted, inspect both owned pg_ctl statuses before restart.
+
+## P14-012 • 2026-12-23T05:38:57+00:00
+
+- RL-14-03: IN_PROGRESS. Clean tracked checkout 856e5f5 at D:/RelayLedger_P/RelayLedger-clean-P14. Initialized PostgreSQL 18.7 and initial startup logged; both owned servers had stopped, dependencies absent. Resuming without reinitialization.
+- Previous HEAD: 856e5f5. Branch: main.
+- Next: RL-14-03. Finish clean dependencies and profile provisioning, run demo/backup/restore/offline restart, stop clean and restart original.
+
+## P14-013 • 2026-12-23T05:47:05+00:00
+
+- RL-14-03: IN_PROGRESS. Fresh isolated dependencies, Chromium and eight profiles provisioned; clean packaged activation and lost_ack completed; clean demo two bookings, backup, transactional restore exact rows passed. Clean PostgreSQL shutdown exceeded 30s but log and pg_ctl confirm complete after 37s. Increased native stop allowance; offline restart pending.
+- Previous HEAD: 856e5f5. Branch: main.
+- Next: RL-14-03. Start exact clean cluster, launch offline package, verify browser/replay and restored snapshot, stop clean within longer timeout, restart original and verify.
