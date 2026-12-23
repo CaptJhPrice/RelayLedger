@@ -385,6 +385,7 @@ CHECKS["RL-16-01"] = (
     (PY, "-m", "tools.export_replay", "verify"),
     *CHECKS["RL-15-03"],
 )
+CHECKS["RL-16-02"] = ((PY, "-m", "tools.verify_docs"),)
 
 
 def execute(command: tuple[str, ...], timeout: int = 600) -> int:

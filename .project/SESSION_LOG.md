@@ -801,3 +801,21 @@ Append a sanitized entry after each material change and on safe handoff. Keep de
 - RL-16-01: VERIFIED. Frozen fdffe5dc41c74d1bbd5f718306417a5bad4a4690, package 0.1.0-fdffe5dc41c7. Full RL-16-01 single invocation passed 128 backend, 3 component, 13 browser, 114 views, 19 matrix and 5 pair verifications. Additional frozen package browser and rollback check passed; no managed services remain.
 - Previous HEAD: fdffe5d. Branch: main.
 - Next: RL-16-02. Deliver exact Windows owner runbook and user-action card referencing frozen package and explicit acceptance; keep Phase 17 locked.
+
+## P16-003 • 2026-12-23T06:17:13+00:00
+
+- RL-16-02: IN_PROGRESS. Frozen candidate automated verification complete. Prepare exact owner Windows walkthrough and explicit acceptance card. No Phase 17 work.
+- Previous HEAD: d579e9f. Branch: main.
+- Next: RL-16-02. Write and validate acceptance commands/checklist, mark owner confirmation blocked until explicit approval for frozen revision.
+
+## P16-004 • 2026-12-23T06:19:05+00:00
+
+- RL-16-02: VERIFIED. Exact Windows owner runbook and user action card delivered, with actual frozen candidate ID, package hash, expected observable results and defect/rejection protocol. RL-16-02 docs check passed.
+- Previous HEAD: d579e9f. Branch: main.
+- Next: RL-16-03. Wait for explicit owner acceptance or reported defects for the frozen revision; do not infer acceptance.
+
+## P16-005 • 2026-12-23T06:19:06+00:00
+
+- RL-16-03: BLOCKED. Automated verification and owner walkthrough complete. Explicit owner confirmation for frozen fdffe5dc41c74d1bbd5f718306417a5bad4a4690 has not been supplied. Phase 17 remains locked.
+- Previous HEAD: d579e9f. Branch: main.
+- Next: RL-16-03. Owner must execute acceptance walkthrough and explicitly accept tested revision or report defects. No Phase 17 expansion until confirmation.

@@ -1,6 +1,6 @@
 # Task register
 
-Checkpoint P16-002 • 2026-12-23T06:16:46+00:00. Task transitions below.
+Checkpoint P16-005 • 2026-12-23T06:19:06+00:00. Task transitions below.
 
 ## RL-00-01 • Inventory Windows tools, ports, disk, Git ownership and runtime limits
 
@@ -556,21 +556,21 @@ Checkpoint P16-002 • 2026-12-23T06:16:46+00:00. Task transitions below.
 
 - Dependencies — RL-16-01
 - Acceptance — Owner has runbook, commands and expected results. Reopen affected gates for changes
-- Status — TODO
+- Status — VERIFIED
 - Paths — docs/development/acceptance.md .project/USER_ACTIONS.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-02`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Deliver exact owner walkthrough and resolve reported defects. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T06:19:05+00:00. Exact Windows owner runbook and user action card delivered, with actual frozen candidate ID, package hash, expected observable results and defect/rejection protocol. RL-16-02 docs check passed.
+- Remaining — None.
 
 ## RL-16-03 • Record explicit owner confirmation for tested revision
 
 - Dependencies — RL-16-02, explicit owner confirmation
 - Acceptance — Dated explicit confirmation captured without private transcript. No inference from silence
-- Status — TODO
+- Status — BLOCKED
 - Paths — .project/CURRENT_STATE.md .project/USER_ACTIONS.md
 - Verification — `.\.venv\Scripts\python.exe tools/rl.py check RL-16-03`
-- Result and evidence — NOT_RUN. No commit yet.
-- Remaining — Record explicit owner confirmation for tested revision. Verify acceptance and attach evidence.
+- Result and evidence — 2026-12-23T06:19:06+00:00. Automated verification and owner walkthrough complete. Explicit owner confirmation for frozen fdffe5dc41c74d1bbd5f718306417a5bad4a4690 has not been supplied. Phase 17 remains locked.
+- Remaining — Owner must execute acceptance walkthrough and explicitly accept tested revision or report defects. No Phase 17 expansion until confirmation.
 
 ## RL-17-01 • Expand all conceptual chapters and factual implementation history
 
